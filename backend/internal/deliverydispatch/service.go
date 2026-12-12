@@ -38,7 +38,13 @@ type Service struct {
 	// only by package integration tests to control the lease-expiry boundary.
 	beforeHeartbeatLeaseUpdate func()
 	beforeProcessExpiredOffers func()
+	// cycleObserver, when set, receives one call per Start loop cycle
+	// (Phase 9B.2 observability; nil in tests that do not set it).
+	cycleObserver func(success bool)
 }
+
+// SetCycleObserver registers the 9B.2 worker-cycle observer.
+func (s *Service) SetCycleObserver(fn func(success bool)) { s.cycleObserver = fn }
 
 func (s *Service) SetCODCollectionRecorder(recorder func(context.Context, *sqlx.Tx, string, string) error) {
 	s.codCollectionRecorder = recorder
@@ -152,7 +158,11 @@ func (s *Service) Start(ctx context.Context) {
 		ticker := time.NewTicker(2 * time.Second)
 		defer ticker.Stop()
 		for {
-			if err := s.Process(ctx); err != nil {
+			err := s.Process(ctx)
+			if s.cycleObserver != nil {
+				s.cycleObserver(err == nil)
+			}
+			if err != nil {
 				var hasSchema bool
 				if schemaErr := s.db.GetContext(ctx, &hasSchema, `SELECT to_regclass('delivery_jobs') IS NOT NULL`); schemaErr == nil && hasSchema {
 					log.Printf("delivery dispatch cycle failed: %v", err)

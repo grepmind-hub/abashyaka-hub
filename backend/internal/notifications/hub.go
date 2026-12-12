@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/google/uuid"
@@ -78,15 +79,20 @@ func (c *Client) Matches(e Event) bool {
 
 // Hub manages active SSE connections and broadcasts events
 type Hub struct {
-	db                *sqlx.DB
-	clients           map[*Client]bool
-	broadcast         chan Event
-	register          chan *Client
-	unregister        chan *Client
-	mu                sync.RWMutex
-	heartbeatInterval time.Duration
-	fcmSvc            *fcm.Service
-	deviceSvc         *devices.Service
+	// Phase 9B.2 observability counters (bounded, label-free).
+	sseConnectionsTotal atomic.Uint64
+	fcmDeliveriesOK     atomic.Uint64
+	fcmDeliveriesFailed atomic.Uint64
+	fcmDeliveriesNoDev  atomic.Uint64
+	db                  *sqlx.DB
+	clients             map[*Client]bool
+	broadcast           chan Event
+	register            chan *Client
+	unregister          chan *Client
+	mu                  sync.RWMutex
+	heartbeatInterval   time.Duration
+	fcmSvc              *fcm.Service
+	deviceSvc           *devices.Service
 	// publishedEventIDs tracks recently published event IDs to prevent
 	// duplicate SSE+FCM delivery for the same logical event.
 	publishedEventIDs map[string]time.Time
@@ -155,6 +161,7 @@ func (h *Hub) run() {
 			h.mu.Lock()
 			h.clients[client] = true
 			h.mu.Unlock()
+			h.sseConnectionsTotal.Add(1)
 			log.Printf("[notifications/hub] Client connected: %s (biz: %s, req: %s, user: %s, total: %d)",
 				client.id, client.businessID, client.requestID, client.userID, len(h.clients))
 
@@ -195,7 +202,13 @@ func (h *Hub) deliverFCM(event Event) {
 	defer cancel()
 
 	regs, err := h.deviceSvc.ListActive(ctx, event.UserID)
-	if err != nil || len(regs) == 0 {
+	if err != nil {
+		h.fcmDeliveriesFailed.Add(1)
+		log.Printf("[notifications/hub] FCM: no active devices for user %s: %v", event.UserID, err)
+		return
+	}
+	if len(regs) == 0 {
+		h.fcmDeliveriesNoDev.Add(1)
 		log.Printf("[notifications/hub] FCM: no active devices for user %s: %v", event.UserID, err)
 		return
 	}
@@ -228,14 +241,25 @@ func (h *Hub) deliverFCM(event Event) {
 			AndroidChannel: channel,
 		}
 		if _, err := h.fcmSvc.Send(ctx, msg); err != nil {
+			h.fcmDeliveriesFailed.Add(1)
 			if fcm.IsInvalidToken(err) {
 				if revokeErr := h.deviceSvc.MarkTokenInvalid(ctx, reg.FCMToken); revokeErr != nil {
 					log.Printf("[notifications/hub] FCM: failed to revoke invalid token: %v", revokeErr)
 				}
 			}
 			log.Printf("[notifications/hub] FCM: send failed for device %s: %v", reg.InstallationID, err)
+		} else {
+			h.fcmDeliveriesOK.Add(1)
 		}
 	}
+}
+
+// Stats returns bounded observability counters for /metrics (Phase 9B.2).
+func (h *Hub) Stats() (active int, connections, deliveriesOK, deliveriesFailed, deliveriesNoDevices uint64) {
+	h.mu.RLock()
+	active = len(h.clients)
+	h.mu.RUnlock()
+	return active, h.sseConnectionsTotal.Load(), h.fcmDeliveriesOK.Load(), h.fcmDeliveriesFailed.Load(), h.fcmDeliveriesNoDev.Load()
 }
 
 // Publish broadcasts an event to matching subscribers and persists to DB if needed

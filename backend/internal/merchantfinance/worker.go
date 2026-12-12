@@ -8,6 +8,10 @@ import (
 	"grepmind-near/backend/pkg/database"
 )
 
+// CycleObserver, when set by the API binary, receives one call per accounting
+// worker cycle (Phase 9B.2 observability). Nil by default (tests unaffected).
+var CycleObserver func(success bool)
+
 // RunAccountingWorker processes one locked event per database transaction. A
 // cancelled call rolls back its claim and any postings together.
 func RunAccountingWorker(ctx context.Context, db *database.DB, environment string) {
@@ -21,7 +25,11 @@ func RunAccountingWorker(ctx context.Context, db *database.DB, environment strin
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			if _, err := ProcessAccountingEvent(ctx, db); err != nil && ctx.Err() == nil {
+			_, err := ProcessAccountingEvent(ctx, db)
+			if CycleObserver != nil {
+				CycleObserver(err == nil)
+			}
+			if err != nil && ctx.Err() == nil {
 				log.Printf("QA merchant accounting worker: %v", err)
 			}
 		}

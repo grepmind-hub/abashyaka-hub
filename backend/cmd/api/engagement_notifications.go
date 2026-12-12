@@ -289,8 +289,10 @@ func startEngagementReminders(ctx context.Context, db *database.DB, hub *notific
 				return
 			case <-timer.C:
 				scanDueReminders(ctx, db, hub)
+				appMetrics.WorkerCycle("engagement_reminders", true)
 			case <-ticker.C:
 				scanDueReminders(ctx, db, hub)
+				appMetrics.WorkerCycle("engagement_reminders", true)
 			}
 		}
 	}()

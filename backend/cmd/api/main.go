@@ -65,6 +65,11 @@ func main() {
 		log.Fatal().Err(err).Msg("database connect failed")
 	}
 	defer db.Close()
+	// Phase 9B.2: DB pool metrics source for /metrics (scrape-time snapshot).
+	appMetrics.dbStats = func() dbPoolStats {
+		s := db.DB.Stats()
+		return dbPoolStats{open: s.OpenConnections, inUse: s.InUse, idle: s.Idle, waitCount: s.WaitCount, waitDuration: s.WaitDuration}
+	}
 
 	authSvc := auth.NewService(db, cfg)
 	discSvc := discovery.NewService(db, cfg)
@@ -89,6 +94,7 @@ func main() {
 	}
 
 	notifHub := notifications.NewHub(db.DB)
+	appMetrics.sseStats = notifHub.Stats // Phase 9B.2 SSE/notification counters
 	opsSvc := operations.NewService(db)
 
 	// Device registration service (Phase F3).
@@ -130,6 +136,7 @@ func main() {
 	codSvc := codcash.NewService(db, cfg.SandboxCODEnabled)
 	dispatchSvc := deliverydispatch.NewService(db, notifHub, cfg, earningsSvc.RecordCompletionTx)
 	dispatchSvc.SetCODCollectionRecorder(codSvc.RecordCollectionTx)
+	dispatchSvc.SetCycleObserver(func(success bool) { appMetrics.WorkerCycle("dispatch", success) })
 	mux := setupRouter(authSvc, discSvc, modSvc, mediaSvc, notifHub, opsSvc, platformcommerce.NewService(db, cfg.SandboxCODEnabled), dispatchSvc, earningsSvc, codSvc)
 
 	// Device registration (Phase F3) - authenticated routes.
@@ -154,9 +161,13 @@ func main() {
 		handleGoogleSignIn(w, r, authSvc, deviceSvc, cfg.GoogleOAuthClientID)
 	})
 
+	// Private Prometheus exposition (Phase 9B.2). The public nginx edge does
+	// not proxy /metrics; the handler additionally rejects non-private callers.
+	mux.Handle("GET /metrics", appMetrics.Handler())
+
 	srv := &http.Server{
 		Addr:         ":" + cfg.Port,
-		Handler:      corsMiddleware(cfg.CORSOrigins, mux),
+		Handler:      corsMiddleware(cfg.CORSOrigins, observabilityMiddleware(appMetrics, mux)),
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 0, // Disabled for long-lived Server-Sent Events (SSE) streams
 		IdleTimeout:  120 * time.Second,
@@ -171,6 +182,7 @@ func main() {
 	dispatchCtx, stopDispatch := context.WithCancel(context.Background())
 	dispatchSvc.Start(dispatchCtx)
 	go merchantfinance.RunAccountingWorker(dispatchCtx, db, cfg.Env)
+	merchantfinance.CycleObserver = func(success bool) { appMetrics.WorkerCycle("accounting", success) }
 
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
