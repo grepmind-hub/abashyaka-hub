@@ -1,8 +1,8 @@
-# PHASE 9B.2 — CAPACITY REPORT (PARTIAL — baseline only)
+# PHASE 9B.2 — CAPACITY REPORT (PARTIAL — baseline + 50/100 VU executed)
 
-**Date:** 12 December 2026 · **Verdict: PARTIAL.** 25-VU baseline executed and clean;
-progressive/high-load execution awaits founder approval. **No production capacity is claimed**
-beyond what is measured below.
+**Date:** 12 December 2026 · **Verdict: PARTIAL.** 25/50 VU clean; 100 VU crossed the
+error threshold (see below). 250+ VU, write/SSE capacity **not** executed.
+**No production capacity is claimed** beyond what is measured here.
 
 ## What was run
 
@@ -40,7 +40,7 @@ Per-route `/metrics` counts corroborate: ~3,844 hits per endpoint (×2 including
   single-digit-ms median latency on a 1-core-effective api + shared-host postgres at
   fixture scale. No bottleneck saturated at 25 VU (pool ≤11/25, memory ≤16% of limits).
 - **Not demonstrated:** order-write throughput, SSE capacity (script prepared; session-bound
-  auth not executed), behavior at 50–2000 VU, behavior on prod-like data volume, cloud-instance
+  auth not executed), behavior on prod-like data volume, cloud-instance
   parity (16-core workstation ≠ pilot cloud instance).
 - **VU ≠ DAU ≠ registered users:** 25 VUs = 25 simultaneously active sessions (a busy
   pilot lunch-peak moment for one city), which typically corresponds to hundreds–thousands
@@ -48,14 +48,43 @@ Per-route `/metrics` counts corroborate: ~3,844 hits per endpoint (×2 including
 - **First bottleneck:** unknown yet — candidates when scaling: nginx proxy CPU (spike observed),
   api CPU (single-process Go + SSE ties), then DB pool (25). The 50/100 VU steps exist to find it.
 
-## Infrastructure estimate (to be confirmed at 50–100 VU before 9B.8 purchase)
+## Progressive runs (founder-approved, executed 12 Dec 2026)
 
-- Config A remains plausible for pilot: api+portals fit in ~1–2 effective cores at baseline
-  load with big memory headroom; managed PG micro/small adequate until write volume proves otherwise.
+Same isolated stack rebuilt from the verified backup (grants applied post-restore), same
+`read_mix` script/stages, fresh k6 summary per run. Abort thresholds (LOAD_TEST_PLAN)
+were monitored mid-run via `docker stats` + `/metrics`.
+
+| Run | Requests | Rate | Errors | p50 | p95 | Max | Mid-run CPU (lt-api / lt-pg / lt-nginx) | Pool evidence |
+|---|---|---|---|---|---|---|---|---|
+| 25 VU | 34,597 | 283 rps | 0% | 7.1ms | 96ms | 354ms | ~72% / ~38% / spike 204% | ≤11 conns, no waits |
+| 50 VU | 48,475 | 397 rps | **0%** | 15.9ms | 217ms | 886ms | 185% / 135% / 223% | 25 open (max), 16 waits, 0.007s total wait |
+| 100 VU | 64,000 | 522 rps | **9.72%** ✗ | 79.9ms | 317ms | 1.22s | 317% / 273% / 138% | 14,225 waits, 50.8s cumulative wait |
+
+Failure analysis at 100 VU: failures spread evenly across all 9 endpoints (9–12% each) with
+**zero 5xx recorded in the API access logs** — i.e. saturation timeouts/resets between
+nginx and clients while queued behind the DB pool (25) and CPU saturation, not application
+errors. Dev stack remained healthy throughout (healthz 200; dev containers ≈0% api CPU).
+
+**Knee finding:** sustainable read capacity on this host/shape is between 50 and 100 VU;
+50 VU is clean with pool just touching its ceiling, 100 VU breaches the 5% error threshold.
+First bottleneck = DB pool ceiling (25) interacting with api/nginx CPU. Production sizing
+must not extrapolate linearly from the 16-core workstation; 9B.6 tuning candidates
+(pool sizing vs pg max_connections, nginx worker tuning) require their own measured runs,
+and 250+ VU execution remains **not approved/executed**.
+
+## Infrastructure estimate (updated with 50/100 VU evidence)
+
+- Config A remains plausible for pilot **entry** (≈50 VU read-clean on workstation-class CPU),
+  but api consumed ~3.2 cores at 100 VU: a 2-vCPU pilot instance would saturate earlier.
+  Recommend 4 vCPU-class app host (or AWS t3.large/m6a.xlarge tier) OR measure the exact
+  purchased instance shape at 9B.8 rehearsal before committing. Managed PG micro/small
+  adequate until write volume proves otherwise; pool sizing must match PG `max_connections`.
 - Monitoring stack adds ~1.3GB RAM (template limits) — see CLOUD_MONITORING_PLAN options.
 
 ## Approval needed next
 
-Founder approval to execute 50 VU (~4m) then 100 VU (~4m) with the abort thresholds in
-LOAD_TEST_PLAN, before any 250+ VU or SSE-hold execution. No code optimization was changed
-in this phase (observability only).
+250+ VU, SSE-hold, and write-scenario execution remain **unapproved** (knee already found
+at 100 VU; higher steps measure tuning headroom, not pilot necessity). Options:
+(a) proceed to 9B.3 (cookie sessions) with capacity evidence as-is;
+(b) approve a tuning+retest cycle (9B.6 pool/nginx) then re-run 100 VU;
+(c) approve SSE-hold execution with a real isolated-stack merchant session.
