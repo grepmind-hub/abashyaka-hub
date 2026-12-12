@@ -1,91 +1,62 @@
-name: Deploy
+# Abashyaka deploy (Phase 9B.5 skeleton — ACTIVATION PENDING 9B.8).
+#
+# Safety properties (audit §11):
+# - Manual dispatch ONLY. Never auto-deploys on push.
+# - Runs in the GitHub `staging` Environment: configure required reviewers
+#   on that environment in repo settings to make founder approval the gate.
+# - Production deployment does not exist in this workflow (separate founder
+#   gate at 9B.12; intentionally no production option here).
+# - Fails fast with a clear message until staging vars/secrets are configured
+#   at 9B.8. No placeholder SSH target is ever contacted.
+name: Deploy Staging (manual)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
-      environment:
-        description: 'Environment to deploy to'
+      image_sha:
+        description: "Full commit SHA whose GHCR images to deploy"
         required: true
-        default: 'staging'
-        options:
-          - staging
-          - production
+        type: string
+
+permissions:
+  contents: read
+  packages: read
 
 jobs:
   deploy-staging:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Pull images
+      - name: Require staging configuration (9B.8 activation)
         run: |
-          docker pull ghcr.io/${{ github.repository_owner }}/grepmind-api:${{ github.sha }}
-          docker pull ghcr.io/${{ github.repository_owner }}/grepmind-admin-web:latest
-          docker pull ghcr.io/${{ github.repository_owner }}/grepmind-merchant-web:latest
+          if [ -z "${{ vars.STAGING_HOST }}" ] || [ -z "${{ vars.STAGING_URL }}" ]; then
+            echo "::error::Staging is not configured yet (vars.STAGING_HOST / vars.STAGING_URL unset). Activation happens at Phase 9B.8 — see docs/phases/phase-9b/PHASE9B_5_CICD.md."
+            exit 1
+          fi
 
-      - name: Tag images for staging
+      - name: Pull SHA-pinned images
         run: |
-          docker tag ghcr.io/${{ github.repository_owner }}/grepmind-api:${{ github.sha }} ghcr.io/${{ github.repository_owner }}/grepmind-api:staging
-          docker tag ghcr.io/${{ github.repository_owner }}/grepmind-admin-web:latest ghcr.io/${{ github.repository_owner }}/grepmind-admin-web:staging
-          docker tag ghcr.io/${{ github.repository_owner }}/grepmind-merchant-web:latest ghcr.io/${{ github.repository_owner }}/grepmind-merchant-web:staging
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          for svc in api customer merchant admin; do
+            docker pull "ghcr.io/${{ github.repository_owner }}/abashyaka-hub-${svc}:${{ inputs.image_sha }}"
+          done
 
-      - name: Deploy to staging
+      # ACTIVATION (9B.8): replace the next step with the real rollout, e.g.
+      #   ssh deploy@${{ vars.STAGING_HOST }} \
+      #     "cd /opt/abashyaka && docker compose pull && docker compose up -d --no-deps api customer merchant admin nginx"
+      # preceded by the standard pre-deploy backup + migration preflight.
+      - name: Deploy to staging (pending 9B.8 wiring)
         run: |
-          docker compose -f docker-compose.staging.yml up -d
+          echo "::error::Rollout command not wired yet — activation at 9B.8. Images verified pullable above."
+          exit 1
 
-      - name: Verify staging deployment
+      - name: Verify staging health
         run: |
-          sleep 30
-          curl -f http://localhost:8080/healthz || exit 1
-          echo "Staging deployment successful!"
-
-  deploy-production:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: [deploy-staging]
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Pull images
-        run: |
-          docker pull ghcr.io/${{ github.repository_owner }}/grepmind-api:${{ github.sha }}
-          docker pull ghcr.io/${{ github.repository_owner }}/grepmind-admin-web:${{ github.sha }}
-          docker pull ghcr.io/${{ github.repository_owner }}/grepmind-merchant-web:${{ github.sha }}
-
-      - name: Deploy to production
-        run: |
-          echo "Deploying to production..."
-          # Add production deployment commands here (e.g., kubectl apply)
-
-      - name: Verify production deployment
-        run: |
-          sleep 30
-          curl -f https://api.near.grepmind.com/healthz || exit 1
-          echo "Production deployment successful!"
-
-      - name: Notify deployment complete
-        uses: actions/github-script@v6
-        with:
-          script: |
-            console.log('Deployment to production complete!');
+          attempt=0
+          while [ $attempt -lt 6 ]; do
+            attempt=$((attempt + 1))
+            curl -fsS "${{ vars.STAGING_URL }}/healthz" && exit 0
+            echo "attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
+          exit 1
