@@ -35,7 +35,9 @@ jobs:
       # Minimal env (mirrors validated local runs): DB-backed tests self-apply
       # migrations and t.Setenv their own APP_ENV/SMS_PROVIDER cases.
       JWT_SECRET: ci-test-secret-key-min-32-chars-long
-      GREPMIND_TEST_DATABASE_URL: postgres://grepmind_test:grepmind_test@postgres:5432/grepmind_near_test?sslmode=disable
+      # 127.0.0.1 (published service port), not the `postgres` service DNS name:
+      # the Go resolver failed service-name lookup on the runner (9B.5 evidence).
+      GREPMIND_TEST_DATABASE_URL: postgres://grepmind_test:grepmind_test@127.0.0.1:5432/grepmind_near_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
