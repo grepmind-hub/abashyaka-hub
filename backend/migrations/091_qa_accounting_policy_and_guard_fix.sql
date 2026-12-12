@@ -1,15 +1,19 @@
 -- Migration 091: Enroll QA commercial commission policy in accounting worker policies
 -- and enforce complete accounting (processing_state <> 'posted') on settlement/refund guards.
+-- Phase 9B.6 repair: the original file selected from the non-existent
+-- commercial_commission_policies table and omitted the NOT NULL
+-- approval_reference; both are corrected here to the real commercial_policies
+-- schema (see migration 108 for the forward-fix twin on existing databases).
 
-INSERT INTO public.qa_worker_receipt_allocation_policies (commercial_policy_id)
-SELECT id
-FROM public.commercial_commission_policies
+INSERT INTO public.qa_worker_receipt_allocation_policies (commercial_policy_id, approval_reference)
+SELECT id, 'PHASE7A-QA-ENROLL-091'
+FROM public.commercial_policies
 WHERE id = 'f40a0000-0000-4000-8000-000000000301'
 ON CONFLICT (commercial_policy_id) DO NOTHING;
 
-INSERT INTO public.qa_cod_accounting_policies (commercial_policy_id)
-SELECT id
-FROM public.commercial_commission_policies
+INSERT INTO public.qa_cod_accounting_policies (commercial_policy_id, approval_reference)
+SELECT id, 'PHASE7A-QA-ENROLL-091'
+FROM public.commercial_policies
 WHERE id = 'f40a0000-0000-4000-8000-000000000301'
 ON CONFLICT (commercial_policy_id) DO NOTHING;
 

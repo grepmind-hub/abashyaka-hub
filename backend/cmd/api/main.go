@@ -60,7 +60,7 @@ func main() {
 		log.Fatal().Err(err).Msg("unsafe production configuration")
 	}
 
-	db, err := database.Open(cfg.DBDSN(), 25, 25, 5*time.Minute)
+	db, err := database.Open(cfg.DBDSN(), cfg.DBMaxOpenConns, cfg.DBMaxIdleConns, 5*time.Minute)
 	if err != nil {
 		log.Fatal().Err(err).Msg("database connect failed")
 	}
@@ -166,11 +166,12 @@ func main() {
 	mux.Handle("GET /metrics", appMetrics.Handler())
 
 	srv := &http.Server{
-		Addr:         ":" + cfg.Port,
-		Handler:      corsMiddleware(cfg.CORSOrigins, csrfMiddleware(observabilityMiddleware(appMetrics, mux))),
-		ReadTimeout:  15 * time.Second,
-		WriteTimeout: 0, // Disabled for long-lived Server-Sent Events (SSE) streams
-		IdleTimeout:  120 * time.Second,
+		Addr:              ":" + cfg.Port,
+		Handler:           corsMiddleware(cfg.CORSOrigins, csrfMiddleware(observabilityMiddleware(appMetrics, mux))),
+		ReadTimeout:       15 * time.Second,
+		ReadHeaderTimeout: 10 * time.Second, // 9B.6 (§3.1): slow-header protection; SSE uses WriteTimeout=0 + Flush heartbeats
+		WriteTimeout:      0,                // Disabled for long-lived Server-Sent Events (SSE) streams
+		IdleTimeout:       120 * time.Second,
 	}
 
 	go func() {

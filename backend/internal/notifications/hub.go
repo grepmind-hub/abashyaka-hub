@@ -84,15 +84,18 @@ type Hub struct {
 	fcmDeliveriesOK     atomic.Uint64
 	fcmDeliveriesFailed atomic.Uint64
 	fcmDeliveriesNoDev  atomic.Uint64
-	db                  *sqlx.DB
-	clients             map[*Client]bool
-	broadcast           chan Event
-	register            chan *Client
-	unregister          chan *Client
-	mu                  sync.RWMutex
-	heartbeatInterval   time.Duration
-	fcmSvc              *fcm.Service
-	deviceSvc           *devices.Service
+	// fcmSemaphore bounds concurrent FCM deliveries (Phase 9B.6, audit §3.3);
+	// excess events are shed and counted as failed deliveries.
+	fcmSemaphore      chan struct{}
+	db                *sqlx.DB
+	clients           map[*Client]bool
+	broadcast         chan Event
+	register          chan *Client
+	unregister        chan *Client
+	mu                sync.RWMutex
+	heartbeatInterval time.Duration
+	fcmSvc            *fcm.Service
+	deviceSvc         *devices.Service
 	// publishedEventIDs tracks recently published event IDs to prevent
 	// duplicate SSE+FCM delivery for the same logical event.
 	publishedEventIDs map[string]time.Time
@@ -109,6 +112,7 @@ func NewHub(db *sqlx.DB) *Hub {
 		unregister:        make(chan *Client),
 		heartbeatInterval: 15 * time.Second,
 		publishedEventIDs: make(map[string]time.Time),
+		fcmSemaphore:      make(chan struct{}, 32),
 	}
 	go h.run()
 	// Cleanup old event IDs every minute.
@@ -189,7 +193,15 @@ func (h *Hub) run() {
 
 			// Deliver via FCM if enabled, non-blocking with bounded retries.
 			if event.SendFCM && event.UserID != "" && h.fcmSvc != nil && h.deviceSvc != nil {
-				go h.deliverFCM(event)
+				select {
+				case h.fcmSemaphore <- struct{}{}:
+					go func() {
+						defer func() { <-h.fcmSemaphore }()
+						h.deliverFCM(event)
+					}()
+				default:
+					h.fcmDeliveriesFailed.Add(1) // shed under saturation (counted, bounded)
+				}
 			}
 		}
 	}

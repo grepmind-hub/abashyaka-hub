@@ -89,7 +89,7 @@
   "088_public_business_profile_details.sql": "12db6b7241bf3adcaea5e4dc235eef8eaa854cde7d4f7f1f8cbaa81ea6ea5954",
   "089_merchant_premises_registration.sql": "a299c69ccfeba2f70bd6c64a6082ef1bb18c342569b5a7bc8316ab7f62984850",
   "090_ensure_rider_financial_accounts.sql": "54c9130a519413e7b0fc86f26c8e3994aa5a0e36d514051ba6db524e147dfcc2",
-  "091_qa_accounting_policy_and_guard_fix.sql": "c4f5f9efa734e4fb5752e49320dc9559409d8fed49a812ce9a7809d0052e9668",
+  "091_qa_accounting_policy_and_guard_fix.sql": "954d800a150f6497eb1f9ca97a6c8590454169c414a2a22c21e195c9cc58bc05",
   "092_healthcare_foundation.sql": "f87490d57b28bc54db3bf2af361a223103e4065df5dee2d430954a5045d83c4c",
   "093_service_category_master.sql": "303ec323d879369cdb58502e6f9791b289b7cc9c248fc90c1fa06d7544da576f",
   "094_service_professional_profile.sql": "73d6a8f7a271dc63ad9e22a97c091ae7b0237ca4c73bdd81c81849fdf11935b1",
@@ -105,5 +105,6 @@
   "104_recommendation_settings_sponsored.sql": "688ac48e7e5eaf6d96d901b0c8627d7032ba0773a8e38c8ce575b6eb665bc345",
   "105_experience_collections.sql": "252374d230b1748d0125743d9b8137ab6510c61f497b4d0c3b0624879cbab4e5",
   "106_saved_items_follows.sql": "952da811cd210347c372d56c74313c3984823c5bedb558b35f281bcaf2b2a733",
-  "107_engagement_notifications.sql": "86fc44b48f941e184795a7ba1e142fef8fb4d46c0534ad7eb03541f8852b34d3"
+  "107_engagement_notifications.sql": "86fc44b48f941e184795a7ba1e142fef8fb4d46c0534ad7eb03541f8852b34d3",
+  "108_provisioning_repair_091.sql": "ef9b85a261509b30084ec50e0c8b42c6b18d763e53f9b2e09ccb9cff995bde9e"
 }

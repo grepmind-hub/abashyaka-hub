@@ -83,6 +83,8 @@ services:
       S3_ACCESS_KEY: ${S3_APP_ACCESS_KEY:?Set the restricted MinIO application key}
       S3_SECRET_KEY: ${S3_APP_SECRET_KEY:?Set the restricted MinIO application secret}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
+      DB_MAX_OPEN_CONNS: ${DB_MAX_OPEN_CONNS:-25}
+      DB_MAX_IDLE_CONNS: ${DB_MAX_IDLE_CONNS:-25}
       # Firebase Cloud Messaging — staging OTP delivery.
       FCM_PROJECT_ID: abashyaka
       FCM_SERVICE_ACCOUNT_PATH: /secrets/firebase-service-account.json

@@ -14,19 +14,22 @@ spec.loader.exec_module(runner)
 class ReplayTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files, cls.candidate = runner.load_inputs()
+        cls.files = runner.load_inputs()
 
     def test_pinned_inventory_and_atomic_receipt(self):
-        self.assertEqual(len(self.files), 107)
-        sql = runner.build_script(self.files, self.candidate)
-        self.assertIn('pg_advisory_lock(910091,107)', sql)
-        start = sql.index('-- Isolated validation candidate only;')
-        end = sql.index('COMMIT;', start)
-        self.assertLess(sql.index("VALUES ('091'", start), end)
+        self.assertEqual(len(self.files), 108)
+        sql = runner.build_script(self.files)
+        self.assertIn('pg_advisory_lock(910091,108)', sql)
+        start = sql.index('Applying 091_')
+        end = sql.index('Applying 092_', start)
+        segment = sql[start:end]
+        self.assertIn("VALUES ('091'", segment)
+        self.assertIn('commercial_policies', segment)
+        self.assertIn('approval_reference', segment)
+        self.assertNotIn('FROM public.commercial_commission_policies', segment)
         self.assertIn("VALUES ('complete'", sql[end:])
-        self.assertNotIn('commercial_commission_policies', sql[start:end])
 
-    def test_refuses_changed_migrations_and_candidate(self):
+    def test_refuses_changed_migrations(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
             migrations, support = base / 'migrations', base / 'support'
@@ -41,16 +44,13 @@ class ReplayTests(unittest.TestCase):
                 target.write_bytes(original + b'\n-- changed\n')
                 with self.assertRaises(runner.Refusal): runner.load_inputs()
                 target.write_bytes(original)
-                replacement = support / '091_replay_candidate.sql'
-                replacement.write_bytes(replacement.read_bytes() + b'\n-- changed\n')
-                with self.assertRaises(runner.Refusal): runner.load_inputs()
 
     def test_refuses_extra_migration(self):
         with tempfile.TemporaryDirectory() as td:
             migrations = Path(td)
             for path in runner.MIGRATIONS.glob('[0-9][0-9][0-9]_*.sql'):
                 shutil.copyfile(path, migrations / path.name)
-            (migrations / '108_unreviewed.sql').write_text('SELECT 1;')
+            (migrations / '109_unreviewed.sql').write_text('SELECT 1;')
             with mock.patch.object(runner, 'MIGRATIONS', migrations):
                 with self.assertRaises(runner.Refusal): runner.load_inputs()
 

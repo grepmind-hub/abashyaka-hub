@@ -21,6 +21,9 @@ type Config struct {
 	DBName     string
 	DBSSLMode  string
 	DSN        string
+	// Pool sizing (Phase 9B.6; defaults preserve the long-standing 25/25).
+	DBMaxOpenConns int
+	DBMaxIdleConns int
 
 	JWTSecret     string
 	JWTAccessTTL  time.Duration
@@ -133,12 +136,14 @@ func Load() *Config {
 		BaseURL:  getenv("APP_BASE_URL", "http://localhost:8080"),
 		LogLevel: getenv("LOG_LEVEL", "info"),
 
-		DBHost:     getenv("DB_HOST", "localhost"),
-		DBPort:     getenv("DB_PORT", "5432"),
-		DBUser:     getenv("DB_USER", "abashyaka"),
-		DBPassword: getenv("DB_PASSWORD", "abashyaka_dev"),
-		DBName:     getenv("DB_NAME", "abashyaka"),
-		DBSSLMode:  getenv("DB_SSLMODE", "disable"),
+		DBHost:         getenv("DB_HOST", "localhost"),
+		DBPort:         getenv("DB_PORT", "5432"),
+		DBUser:         getenv("DB_USER", "abashyaka"),
+		DBPassword:     getenv("DB_PASSWORD", "abashyaka_dev"),
+		DBName:         getenv("DB_NAME", "abashyaka"),
+		DBSSLMode:      getenv("DB_SSLMODE", "disable"),
+		DBMaxOpenConns: parseInt(getenv("DB_MAX_OPEN_CONNS", "25")),
+		DBMaxIdleConns: parseInt(getenv("DB_MAX_IDLE_CONNS", "25")),
 
 		JWTSecret:     getenv("JWT_SECRET", "replace-with-strong-secret-min-32-chars"),
 		JWTAccessTTL:  parseDuration(getenv("JWT_ACCESS_TTL", "15m")),
