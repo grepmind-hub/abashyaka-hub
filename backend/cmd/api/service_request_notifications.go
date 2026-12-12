@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/internal/notifications"
+	"abashyaka/backend/internal/notifications"
 )
 
 // serviceRequestNotificationMatrix is the audited FCM/SSE policy for service

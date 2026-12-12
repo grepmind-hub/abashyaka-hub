@@ -16,9 +16,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 const defaultOfferTimeout = 60 * time.Second

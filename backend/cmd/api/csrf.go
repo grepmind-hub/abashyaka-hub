@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"grepmind-near/backend/internal/auth"
+	"abashyaka/backend/internal/auth"
 )
 
 // Phase 9B.3 CSRF defense for cookie-authenticated web sessions.

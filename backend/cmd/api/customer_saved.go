@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.7 — typed saved items, follows, and recently-viewed management.

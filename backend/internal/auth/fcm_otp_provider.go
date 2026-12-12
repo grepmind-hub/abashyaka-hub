@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/internal/devices"
-	"grepmind-near/backend/internal/fcm"
+	"abashyaka/backend/internal/devices"
+	"abashyaka/backend/internal/fcm"
 )
 
 // fcmOTPDeliveryProvider sends OTP codes via FCM data messages.

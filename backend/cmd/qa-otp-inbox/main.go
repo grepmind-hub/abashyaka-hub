@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/internal/qaotpinbox"
+	"abashyaka/backend/internal/qaotpinbox"
 )
 
 func main() {

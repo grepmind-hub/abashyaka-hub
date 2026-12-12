@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"grepmind-near/backend/internal/qafixtures"
+	"abashyaka/backend/internal/qafixtures"
 )
 
 func main() {

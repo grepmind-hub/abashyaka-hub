@@ -16,8 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"golang.org/x/crypto/bcrypt"
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 func TestRefreshRejectsExpiredToken(t *testing.T) {

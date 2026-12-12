@@ -20,13 +20,13 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
-	"grepmind-near/backend/internal/codcash"
-	"grepmind-near/backend/internal/merchantfinance"
-	"grepmind-near/backend/internal/operations"
-	"grepmind-near/backend/internal/payments"
-	"grepmind-near/backend/internal/payouts"
-	"grepmind-near/backend/internal/stage3ops"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/codcash"
+	"abashyaka/backend/internal/merchantfinance"
+	"abashyaka/backend/internal/operations"
+	"abashyaka/backend/internal/payments"
+	"abashyaka/backend/internal/payouts"
+	"abashyaka/backend/internal/stage3ops"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 7A mixed-order COD acceptance.

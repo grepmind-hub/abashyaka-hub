@@ -12,7 +12,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/platformfulfillment"
+	"abashyaka/backend/internal/platformfulfillment"
 )
 
 type recoveryResponse struct {

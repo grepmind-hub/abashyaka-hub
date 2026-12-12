@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/financialledger"
+	"abashyaka/backend/internal/financialledger"
 )
 
 var ErrTreasuryFundingRequired = errors.New("verified synthetic treasury funding is required")

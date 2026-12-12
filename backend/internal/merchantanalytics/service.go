@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 var (

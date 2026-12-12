@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/logger"
 )
 
 const fast2SMSSendOTPEndpoint = "https://www.fast2sms.com/dev/otp/send"

@@ -12,8 +12,8 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/api/idtoken"
 
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/devices"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/devices"
 )
 
 type googleVerifyRequest struct {

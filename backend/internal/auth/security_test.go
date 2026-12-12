@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestRefreshTokenHashIsDeterministicAndOneWaySized(t *testing.T) {

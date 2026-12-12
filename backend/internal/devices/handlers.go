@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"grepmind-near/backend/internal/fcm"
+	"abashyaka/backend/internal/fcm"
 )
 
 type registerResponse struct {

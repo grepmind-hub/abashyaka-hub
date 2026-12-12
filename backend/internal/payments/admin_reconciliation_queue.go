@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"grepmind-near/backend/internal/financialledger"
+	"abashyaka/backend/internal/financialledger"
 )
 
 const adminQueueLimit = 50

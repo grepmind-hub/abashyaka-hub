@@ -18,9 +18,9 @@ import (
 	"github.com/google/uuid"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/platformfulfillment"
-	"grepmind-near/backend/pkg/database"
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/internal/platformfulfillment"
+	"abashyaka/backend/pkg/database"
+	"abashyaka/backend/pkg/logger"
 )
 
 type ambiguousSandboxProvider struct {

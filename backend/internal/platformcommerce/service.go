@@ -17,9 +17,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/financecompliance"
-	"grepmind-near/backend/internal/stage3ops"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/financecompliance"
+	"abashyaka/backend/internal/stage3ops"
+	"abashyaka/backend/pkg/database"
 )
 
 const maxLines = 50

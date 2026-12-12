@@ -14,8 +14,8 @@ import (
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 const maxDocumentBytes = 8 << 20

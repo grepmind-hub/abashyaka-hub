@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 var (

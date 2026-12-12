@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.6 — Explore discovery feed.

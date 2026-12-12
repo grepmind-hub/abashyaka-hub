@@ -14,9 +14,9 @@ import (
 	"unicode/utf8"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/media"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/media"
+	"abashyaka/backend/pkg/database"
 )
 
 const merchantCatalogPageSize = 50

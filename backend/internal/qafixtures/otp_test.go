@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"grepmind-near/backend/internal/qaotpinbox"
+	"abashyaka/backend/internal/qaotpinbox"
 )
 
 func TestScopedOTPLoginConsumesChallenge(t *testing.T) {

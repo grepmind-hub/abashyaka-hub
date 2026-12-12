@@ -12,7 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 var (

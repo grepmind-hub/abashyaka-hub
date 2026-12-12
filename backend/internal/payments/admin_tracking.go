@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/financialledger"
+	"abashyaka/backend/internal/financialledger"
 )
 
 const (

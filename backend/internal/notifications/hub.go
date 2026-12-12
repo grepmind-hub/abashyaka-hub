@@ -13,8 +13,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 
-	"grepmind-near/backend/internal/devices"
-	"grepmind-near/backend/internal/fcm"
+	"abashyaka/backend/internal/devices"
+	"abashyaka/backend/internal/fcm"
 )
 
 // Event represents a real-time event sent via SSE and/or FCM

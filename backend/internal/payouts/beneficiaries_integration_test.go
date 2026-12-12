@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/financialledger"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/financialledger"
+	"abashyaka/backend/pkg/database"
 )
 
 type spyPayoutProvider struct {

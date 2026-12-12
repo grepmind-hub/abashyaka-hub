@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 func TestAdminSearchTerms(t *testing.T) {

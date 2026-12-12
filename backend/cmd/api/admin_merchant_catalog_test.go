@@ -11,9 +11,9 @@ import (
 
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/discovery"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/discovery"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestAdminMerchantCatalog(t *testing.T) {

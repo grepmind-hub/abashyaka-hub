@@ -8,9 +8,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/pkg/config"
 )
 
 // TestMultilingualSearchAliases covers Phase 8C.3: acronym expansion

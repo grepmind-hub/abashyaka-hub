@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/lib/pq"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.10 — customer engagement notifications on the existing

@@ -9,8 +9,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/lib/pq"
 	"golang.org/x/text/unicode/norm"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.3 — multilingual search aliases.

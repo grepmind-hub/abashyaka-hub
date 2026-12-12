@@ -15,9 +15,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/discovery"
-	"grepmind-near/backend/internal/financecompliance"
-	"grepmind-near/backend/internal/stage3ops"
+	"abashyaka/backend/internal/discovery"
+	"abashyaka/backend/internal/financecompliance"
+	"abashyaka/backend/internal/stage3ops"
 )
 
 type checkoutFailure struct {

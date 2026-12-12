@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestValidateQuotationLines(t *testing.T) {

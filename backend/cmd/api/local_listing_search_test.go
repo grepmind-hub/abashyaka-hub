@@ -7,13 +7,13 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/discovery"
-	"grepmind-near/backend/internal/moderation"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/internal/operations"
-	"grepmind-near/backend/internal/platformcommerce"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/discovery"
+	"abashyaka/backend/internal/moderation"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/internal/operations"
+	"abashyaka/backend/internal/platformcommerce"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestLocalListingSearch(t *testing.T) {

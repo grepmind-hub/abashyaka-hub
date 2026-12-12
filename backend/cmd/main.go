@@ -7,9 +7,9 @@ import (
 	"syscall"
 	"time"
 
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
+	"abashyaka/backend/pkg/logger"
 )
 
 func main() {

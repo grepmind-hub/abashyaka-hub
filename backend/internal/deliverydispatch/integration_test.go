@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 // This test is opt-in and must only target a disposable database whose name

@@ -3,7 +3,7 @@ package main
 import (
 	"net/http"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 func validateMerchantDietary(w http.ResponseWriter, r *http.Request, db *database.DB, businessID string, dietary *string) bool {

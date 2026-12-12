@@ -5,7 +5,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/pkg/logger"
 )
 
 func main() {

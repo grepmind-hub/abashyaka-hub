@@ -7,8 +7,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/database"
 )
 
 // Categories are always resolved inside the authenticated merchant's business.

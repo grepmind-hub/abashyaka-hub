@@ -10,9 +10,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/lib/pq"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/experience"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/experience"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.5 — recommendation endpoint + admin settings/placements.

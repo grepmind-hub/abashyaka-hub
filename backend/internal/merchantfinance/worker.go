@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 // CycleObserver, when set by the API binary, receives one call per accounting

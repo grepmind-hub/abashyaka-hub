@@ -11,10 +11,10 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgconn"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 const defaultHealthcareTimeZone = "Asia/Kolkata"

@@ -20,9 +20,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/financialledger"
-	"grepmind-near/backend/internal/stage3ops"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/financialledger"
+	"abashyaka/backend/internal/stage3ops"
+	"abashyaka/backend/pkg/database"
 )
 
 const merchantSimulatedSettlementTotalQuery = `SELECT COALESCE(sum(simulated_net_minor),0)::bigint FROM merchant_settlement_batches WHERE business_id=$1 AND status IN ('simulated','reconciled')`

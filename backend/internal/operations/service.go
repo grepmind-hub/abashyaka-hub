@@ -16,10 +16,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/discovery"
-	"grepmind-near/backend/internal/financecompliance"
+	"abashyaka/backend/internal/discovery"
+	"abashyaka/backend/internal/financecompliance"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 type OrderStatusPublisher func(ctx context.Context, customerID, businessID, orderID, status string)

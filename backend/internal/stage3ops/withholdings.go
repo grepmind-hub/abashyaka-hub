@@ -12,7 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/financialledger"
+	"abashyaka/backend/internal/financialledger"
 )
 
 type TCSCalcInput struct {

@@ -11,8 +11,8 @@ import (
 	"reflect"
 	"testing"
 
-	"grepmind-near/backend/internal/discovery"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/discovery"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestMerchantCategoryTaxonomyInLaunchAreas(t *testing.T) {

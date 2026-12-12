@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/pkg/logger"
 )
 
 // Phase 9B.2 application observability (zero new dependencies).

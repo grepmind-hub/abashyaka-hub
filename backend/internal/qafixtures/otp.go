@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/qaotpinbox"
+	"abashyaka/backend/internal/qaotpinbox"
 )
 
 var (

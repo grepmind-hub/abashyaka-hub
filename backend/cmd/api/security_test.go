@@ -2,11 +2,11 @@ package main
 
 import (
 	"github.com/golang-jwt/jwt/v4"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/internal/operations"
-	"grepmind-near/backend/internal/platformcommerce"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/internal/operations"
+	"abashyaka/backend/internal/platformcommerce"
+	"abashyaka/backend/pkg/config"
 	"net/http"
 	"net/http/httptest"
 	"testing"

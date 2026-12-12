@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 type Service struct {

@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/platformfulfillment"
+	"abashyaka/backend/internal/platformfulfillment"
 )
 
 const verificationTTL = 5 * time.Minute

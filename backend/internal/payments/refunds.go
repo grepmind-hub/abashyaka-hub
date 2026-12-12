@@ -16,9 +16,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/billing"
-	"grepmind-near/backend/internal/financialledger"
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/internal/billing"
+	"abashyaka/backend/internal/financialledger"
+	"abashyaka/backend/pkg/logger"
 )
 
 type refundRow struct {

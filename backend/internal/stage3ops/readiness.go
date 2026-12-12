@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"grepmind-near/backend/internal/financialledger"
+	"abashyaka/backend/internal/financialledger"
 
 	"github.com/jmoiron/sqlx"
 )

@@ -10,7 +10,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 
-	"grepmind-near/backend/internal/fcm"
+	"abashyaka/backend/internal/fcm"
 )
 
 var (

@@ -14,11 +14,11 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/platformfulfillment"
-	"grepmind-near/backend/internal/riderearnings"
-	"grepmind-near/backend/internal/stage3ops"
-	"grepmind-near/backend/pkg/config"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/platformfulfillment"
+	"abashyaka/backend/internal/riderearnings"
+	"abashyaka/backend/internal/stage3ops"
+	"abashyaka/backend/pkg/config"
+	"abashyaka/backend/pkg/database"
 )
 
 // TestChhatiaDeliveryTimelineAndLocalityIsolation is opt-in and requires a

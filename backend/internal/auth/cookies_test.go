@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestAccessTokenFromRequestPrecedence(t *testing.T) {

@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/internal/discovery"
-	"grepmind-near/backend/internal/notifications"
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/internal/discovery"
+	"abashyaka/backend/internal/notifications"
+	"abashyaka/backend/pkg/config"
 )
 
 // TestEngagementNotifications covers Phase 8C.10: offer fanout gating

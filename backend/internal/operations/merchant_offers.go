@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/internal/discovery"
+	"abashyaka/backend/internal/discovery"
 )
 
 type offerInput struct {

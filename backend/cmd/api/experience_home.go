@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	"github.com/lib/pq"
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.4 — personalized home experience feed.

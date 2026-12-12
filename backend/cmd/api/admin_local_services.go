@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/database"
 )
 
 // adminLocalServicesOverview aggregates the KPI tiles for the Admin Local

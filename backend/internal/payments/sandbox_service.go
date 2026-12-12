@@ -16,10 +16,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/billing"
-	"grepmind-near/backend/internal/financialledger"
-	"grepmind-near/backend/internal/stage3ops"
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/internal/billing"
+	"abashyaka/backend/internal/financialledger"
+	"abashyaka/backend/internal/stage3ops"
+	"abashyaka/backend/pkg/logger"
 )
 
 var ErrWebhookReplayConflict = errors.New("provider event ID was replayed with different content")

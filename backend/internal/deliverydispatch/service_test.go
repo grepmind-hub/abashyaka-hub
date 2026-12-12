@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"grepmind-near/backend/pkg/config"
+	"abashyaka/backend/pkg/config"
 )
 
 func TestDispatchFeatureGateDefaultsClosed(t *testing.T) {

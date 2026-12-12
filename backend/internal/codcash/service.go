@@ -15,10 +15,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/internal/billing"
-	"grepmind-near/backend/internal/financialledger"
-	"grepmind-near/backend/internal/stage3ops"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/billing"
+	"abashyaka/backend/internal/financialledger"
+	"abashyaka/backend/internal/stage3ops"
+	"abashyaka/backend/pkg/database"
 )
 
 type Service struct {

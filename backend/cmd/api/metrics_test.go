@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"grepmind-near/backend/pkg/logger"
+	"abashyaka/backend/pkg/logger"
 )
 
 func TestObservabilityMiddlewareMetricsAndRequestID(t *testing.T) {

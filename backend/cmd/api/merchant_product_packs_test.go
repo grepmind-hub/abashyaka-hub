@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"grepmind-near/backend/internal/operations"
+	"abashyaka/backend/internal/operations"
 )
 
 func TestMerchantPackCartPricing(t *testing.T) {

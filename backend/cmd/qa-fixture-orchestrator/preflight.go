@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
-	"grepmind-near/backend/internal/qafixtures"
+	"abashyaka/backend/internal/qafixtures"
 )
 
 const (

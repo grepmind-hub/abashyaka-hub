@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"grepmind-near/backend/internal/auth"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/internal/auth"
+	"abashyaka/backend/pkg/database"
 )
 
 // Phase 8C.8 — customer convenience: Buy Again / Book Again revalidation

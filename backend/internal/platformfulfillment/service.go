@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"grepmind-near/backend/internal/discovery"
+	"abashyaka/backend/internal/discovery"
 	"log"
 	"net/http"
 	"strconv"
@@ -14,7 +14,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"grepmind-near/backend/pkg/database"
+	"abashyaka/backend/pkg/database"
 )
 
 type Service struct {
