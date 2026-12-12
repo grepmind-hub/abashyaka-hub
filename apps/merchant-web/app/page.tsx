@@ -170,7 +170,7 @@ export default function MerchantWorkspacePage() {
   useEffect(() => {
     const saved = localStorage.getItem('grepmind_merchant_web_session');
     queueMicrotask(() => {
-      if (saved && localStorage.getItem('grepmind_merchant_token')) {
+      if (saved && document.cookie.split('; ').some((c) => c.startsWith('ab_signed_in='))) {
         try { const parsed = JSON.parse(saved) as MerchantSession; setSession(parsed); void loadWorkspace(parsed); }
         catch { localStorage.removeItem('grepmind_merchant_web_session'); }
       } else if (localStorage.getItem('grepmind_merchant_session')) {

@@ -10,13 +10,21 @@ interface Props {
 
 type SubTab = 'doctors' | 'schedules' | 'appointments' | 'walkin';
 
+function cookieValue(name: string): string | null {
+  if (typeof window === 'undefined') return null;
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
 async function merchantFetch(path: string, init?: RequestInit) {
-  const token = typeof window !== 'undefined' ? localStorage.getItem('grepmind_merchant_token') : null;
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const csrf = method !== 'GET' && method !== 'HEAD' ? cookieValue('ab_csrf') : null;
   const res = await fetch(`/api/v1${path}`, {
     ...init,
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      'X-Abashyaka-Client': 'web',
+      ...(csrf ? { 'X-CSRF-Token': csrf } : {}),
       ...(init?.headers ?? {}),
     },
   });
@@ -129,12 +137,12 @@ export default function HealthcareMerchantView({ businessId, businessName, edita
   }
 
   async function uploadMerchantDoctorPhoto(doctorId: string, file: File) {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('grepmind_merchant_token') : null;
     const form = new FormData();
     form.append('file', file);
+    const csrf = cookieValue('ab_csrf');
     const res = await fetch(`/api/v1/merchant/businesses/${businessId}/doctors/${doctorId}/photo`, {
       method: 'POST',
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      headers: { 'X-Abashyaka-Client': 'web', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) },
       body: form,
     });
     const body = await res.json().catch(() => ({}));

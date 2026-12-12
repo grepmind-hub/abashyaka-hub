@@ -27,7 +27,7 @@ export function AuthLoginView({ onLoginSuccess }: {
     try {
       const response = await fetch('/api/v1/auth/merchant-web/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web' },
         body: JSON.stringify({
           username, password, ...(changingPassword ? { new_password: newPassword } : {}),
         }),

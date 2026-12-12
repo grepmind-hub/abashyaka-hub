@@ -97,31 +97,42 @@ export class MerchantApiError extends Error {
   constructor(message: string, public readonly status: number) { super(message); this.name = 'MerchantApiError'; }
 }
 
-export function setMerchantTokens(accessToken: string, refreshToken?: string) {
-  localStorage.setItem('grepmind_merchant_token', accessToken);
-  if (refreshToken) localStorage.setItem('grepmind_merchant_refresh_token', refreshToken);
+// 9B.3: session carried by HttpOnly cookies (ab_session/ab_refresh) set by
+// the API. JS never stores tokens; these shims keep call sites working.
+function cookieValue(name: string): string | null {
+  if (typeof window === 'undefined') return null;
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+function csrfHeaders(): Record<string, string> {
+  const csrf = cookieValue('ab_csrf');
+  return csrf ? { 'X-CSRF-Token': csrf } : {};
+}
+
+export function setMerchantTokens(accessToken?: string | null, _refreshToken?: string) {
+  if (accessToken === null) clearMerchantTokens();
 }
 
 export function clearMerchantTokens() {
-  localStorage.removeItem('grepmind_merchant_token');
-  localStorage.removeItem('grepmind_merchant_refresh_token');
+  if (typeof window !== 'undefined') {
+    void fetch('/api/v1/auth/logout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web', ...csrfHeaders() },
+      body: JSON.stringify({}),
+    }).catch(() => undefined);
+  }
 }
 
 async function refreshAccessToken(): Promise<string | null> {
   if (refreshInFlight) return refreshInFlight;
-  const refreshToken = localStorage.getItem('grepmind_merchant_refresh_token');
-  if (!refreshToken) return null;
   refreshInFlight = fetch('/api/v1/auth/refresh', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refresh_token: refreshToken }),
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web', ...csrfHeaders() },
+    body: JSON.stringify({}),
   }).then(async (response) => {
     if (!response.ok) throw new Error('Merchant session expired.');
-    const json = await response.json();
-    const access = json?.data?.access_token;
-    const rotated = json?.data?.refresh_token;
-    if (!access || !rotated) throw new Error('Session refresh response was incomplete.');
-    setMerchantTokens(access, rotated);
-    return access as string;
+    return 'cookie-session';
   }).catch(() => {
     clearMerchantTokens();
     return null;
@@ -130,9 +141,13 @@ async function refreshAccessToken(): Promise<string | null> {
 }
 
 async function merchantResponse(path: string, init: RequestInit, retry: boolean): Promise<Response> {
-  const token = localStorage.getItem('grepmind_merchant_token');
   const headers = new Headers(init.headers);
-  if (token) headers.set('Authorization', `Bearer ${token}`);
+  headers.set('X-Abashyaka-Client', 'web');
+  const method = (init.method ?? 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    const csrf = cookieValue('ab_csrf');
+    if (csrf) headers.set('X-CSRF-Token', csrf);
+  }
   if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
@@ -253,9 +268,8 @@ export async function updateMerchantPlatformOrder(
 }
 
 export async function logoutMerchant(): Promise<void> {
-  const refreshToken = localStorage.getItem('grepmind_merchant_refresh_token');
   try {
-    await merchantApi('/auth/logout', { method: 'POST', body: JSON.stringify({ refresh_token: refreshToken }) }, false);
+    await merchantApi('/auth/logout', { method: 'POST', body: JSON.stringify({}) }, false);
   } finally {
     clearMerchantTokens();
   }
@@ -437,8 +451,7 @@ export function subscribeToEvents(
   let reconnect: ReturnType<typeof setTimeout> | undefined;
   const connect = async () => {
     try {
-      const token = localStorage.getItem('grepmind_merchant_token');
-      const response = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {}, signal: controller.signal });
+      const response = await fetch(url, { headers: { 'X-Abashyaka-Client': 'web' }, signal: controller.signal });
       if (response.status === 401 || response.status === 403) return;
       if (!response.ok || !response.body) throw new Error('Event stream unavailable');
       const reader = response.body.getReader();

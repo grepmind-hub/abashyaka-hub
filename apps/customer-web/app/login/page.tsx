@@ -41,9 +41,9 @@ export default function LoginPage() {
         otp_code: otp.trim(),
         challenge_id: challengeId,
       });
-      const data = envelopeData<{ access_token: string; refresh_token: string }>(res as never);
-      if (!data?.access_token) throw new Error('Missing token');
-      setAuthToken(data.access_token, data.refresh_token);
+      // 9B.3: API sets HttpOnly session cookies; no tokens in JS anymore.
+      envelopeData<Record<string, unknown>>(res as never);
+      setAuthToken();
       router.push('/profile');
       router.refresh();
     } catch (err) {

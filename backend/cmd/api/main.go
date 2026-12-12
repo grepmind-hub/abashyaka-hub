@@ -167,7 +167,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:         ":" + cfg.Port,
-		Handler:      corsMiddleware(cfg.CORSOrigins, observabilityMiddleware(appMetrics, mux)),
+		Handler:      corsMiddleware(cfg.CORSOrigins, csrfMiddleware(observabilityMiddleware(appMetrics, mux))),
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 0, // Disabled for long-lived Server-Sent Events (SSE) streams
 		IdleTimeout:  120 * time.Second,
@@ -735,7 +735,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 				writeError(w, http.StatusForbidden, "FORBIDDEN", "You do not have access to this event stream.")
 				return
 			}
-			accessToken := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+			accessToken := auth.AccessTokenFromRequest(r)
 			notifHub.ServeSSE(w, r, userID, func(ctx context.Context) bool {
 				_, err := authSvc.ValidateMerchantRequest(r.WithContext(ctx), accessToken)
 				return err == nil && (!isMerchantWebRequest(r) || authorizeEventSubscription(ctx, db, r, userID))
@@ -4173,8 +4173,7 @@ func handleRecordUnservedLocation(authSvc *auth.Service, db *database.DB) http.H
 		}
 
 		var uid *string
-		authHdr := r.Header.Get("Authorization")
-		token := strings.TrimPrefix(authHdr, "Bearer ")
+		token := auth.AccessTokenFromRequest(r)
 		if token != "" {
 			if claims, err := jwtParse(token, authSvc); err == nil {
 				uid = &claims.Subject
@@ -4303,7 +4302,7 @@ func isMerchantWebRequest(r *http.Request) bool {
 
 func requireAuth(authSvc *auth.Service, next authedHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		token := auth.AccessTokenFromRequest(r)
 		if token == "" {
 			writeError(w, http.StatusUnauthorized, "UNAUTHORIZED", "Missing bearer token.")
 			return
@@ -4334,8 +4333,7 @@ func requireRider(authSvc *auth.Service, riderSvc *riders.Service, next authedHa
 
 func requireAdmin(authSvc *auth.Service, next authedHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		auth := r.Header.Get("Authorization")
-		token := strings.TrimPrefix(auth, "Bearer ")
+		token := auth.AccessTokenFromRequest(r)
 		if token == "" {
 			writeError(w, http.StatusUnauthorized, "UNAUTHORIZED", "Missing bearer token.")
 			return

@@ -30,7 +30,7 @@ export default function AuditLogsPage() {
     let active = true
     queueMicrotask(() => {
       if (!active) return
-      const token = sessionStorage.getItem('admin_access_token')
+      const token = document.cookie.split('; ').some((c) => c.startsWith('ab_signed_in=')) ? 'cookie-session' : null
       if (!token) {
         router.push('/login')
         return

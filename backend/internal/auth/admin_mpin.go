@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"strings"
 	"time"
 
 	"github.com/jmoiron/sqlx"
@@ -83,7 +82,7 @@ func (s *Service) EnrollAdminMPIN(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	claims, err := s.parseSessionToken(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+	claims, err := s.parseSessionToken(AccessTokenFromRequest(r))
 	if err != nil || claims.SessionID == "" {
 		writeError(w, http.StatusUnauthorized, "OTP_REQUIRED", "Sign in with OTP before setting a PIN.")
 		return
@@ -155,7 +154,7 @@ func (s *Service) RemoveAdminMPIN(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusForbidden, "MPIN_UNAVAILABLE", "Admin PIN is unavailable on this portal.")
 		return
 	}
-	claims, err := s.parseSessionToken(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+	claims, err := s.parseSessionToken(AccessTokenFromRequest(r))
 	if err != nil || claims.SessionID == "" {
 		writeError(w, http.StatusUnauthorized, "OTP_REQUIRED", "Sign in with OTP before removing the browser PIN.")
 		return
@@ -238,6 +237,11 @@ func (s *Service) VerifyAdminMPIN(w http.ResponseWriter, r *http.Request) {
 	}
 	if access == "" {
 		writeError(w, http.StatusUnauthorized, "INVALID_MPIN", "PIN sign-in failed. You can sign in with OTP to set up a new PIN.")
+		return
+	}
+	if s.IsWebClient(r) {
+		s.SetSessionCookies(w, access, refresh)
+		writeJSON(w, http.StatusOK, envelope{"data": envelope{"authenticated": true}})
 		return
 	}
 	writeJSON(w, http.StatusOK, envelope{"data": envelope{"access_token": access, "refresh_token": refresh}})

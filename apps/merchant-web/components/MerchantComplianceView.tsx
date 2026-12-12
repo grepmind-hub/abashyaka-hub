@@ -239,9 +239,8 @@ export function MerchantComplianceView({ businessId, canEdit }: { businessId: st
                   type="button"
                   onClick={async () => {
                     try {
-                      const token = typeof window !== 'undefined' ? localStorage.getItem('grepmind_merchant_token') : null;
                       const res = await fetch(`/api/v1/merchant/businesses/${businessId}/billing/documents/${d.id}/pdf`, {
-                        headers: token ? { Authorization: `Bearer ${token}` } : {},
+                        headers: { 'X-Abashyaka-Client': 'web' },
                       });
                       if (!res.ok) throw new Error('PDF download failed');
                       const blob = await res.blob();

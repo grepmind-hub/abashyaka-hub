@@ -232,7 +232,7 @@ func (s *Service) allowSynthetic(r *http.Request) bool {
 	if r == nil {
 		return false
 	}
-	uid, ok := auth.VerifyBearerUserID(r.Header.Get("Authorization"), s.cfg.JWTSecret)
+	uid, ok := auth.VerifyRequestUserID(r, s.cfg.JWTSecret)
 	if !ok || s.db == nil {
 		return false
 	}

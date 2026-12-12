@@ -75,11 +75,7 @@ export default function LoginPage() {
         setError('This account does not have administrator access.')
         return
       }
-      if (!data.access_token || !data.refresh_token) {
-        setError('The authentication service returned an incomplete session.')
-        return
-      }
-      setAuthToken(data.access_token, data.refresh_token)
+      setAuthToken();
       router.replace('/dashboard')
     } catch (err: any) {
       setError(err?.response?.data?.error?.message ?? 'Invalid username or password. Please try again.')
@@ -122,17 +118,12 @@ export default function LoginPage() {
       })
       const data = res.data?.data
       if (!data?.user?.roles?.includes('admin')) {
-        if (data?.access_token) {
-          await api.post('/auth/logout', {}, { headers: { Authorization: `Bearer ${data.access_token}` } }).catch(() => undefined)
-        }
+        // 9B.3: verify set HttpOnly session cookies; clear them for non-admins.
+        await api.post('/auth/logout', {}).catch(() => undefined)
         setError('This account does not have administrator access.')
         return
       }
-      if (!data.access_token || !data.refresh_token) {
-        setError('The authentication service returned an incomplete session.')
-        return
-      }
-      setAuthToken(data.access_token, data.refresh_token)
+      setAuthToken();
       if (data.admin_mpin_enrollment_available === true) {
         setPIN('')
         setConfirmPIN('')
@@ -157,8 +148,7 @@ export default function LoginPage() {
     try {
       const { data } = await api.post(enrolling ? '/auth/admin-mpin/enroll' : '/auth/admin-mpin/verify', { pin })
       if (!enrolling) {
-        if (!data?.data?.access_token || !data?.data?.refresh_token) throw new Error('Incomplete session')
-        setAuthToken(data.data.access_token, data.data.refresh_token)
+        setAuthToken();
       }
       router.replace('/dashboard')
     } catch {

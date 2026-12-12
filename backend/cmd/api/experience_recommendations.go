@@ -21,15 +21,15 @@ import (
 // Sponsored placements are resolved separately and never enter ranking.
 
 type recoCandidateRow struct {
-	it             experienceCatalogItem
-	businessID     string
-	categorySlug   string
-	popularity     int64
-	affinity       int64
-	reviewAvg      float64
-	hasReview      bool
-	distanceM      *float64
-	favoriteMatch  bool
+	it            experienceCatalogItem
+	businessID    string
+	categorySlug  string
+	popularity    int64
+	affinity      int64
+	reviewAvg     float64
+	hasReview     bool
+	distanceM     *float64
+	favoriteMatch bool
 }
 
 func loadRecommendationWeights(r *http.Request, db *database.DB) (experience.Weights, bool) {
@@ -63,7 +63,7 @@ func fetchRecoCandidates(r *http.Request, db *database.DB, userID string, favori
 		where = append(where, "ST_DWithin(b.location, ST_SetSRID(ST_MakePoint($"+strconv.Itoa(idx)+", $"+strconv.Itoa(idx+1)+")::geography, 4326), 15000)")
 		args = append(args, *lng, *lat)
 		idx += 2
-		distExpr = "ST_Distance(b.location, ST_SetSRID(ST_MakePoint($"+strconv.Itoa(idx-2)+", $"+strconv.Itoa(idx-1)+")::geography, 4326))"
+		distExpr = "ST_Distance(b.location, ST_SetSRID(ST_MakePoint($" + strconv.Itoa(idx-2) + ", $" + strconv.Itoa(idx-1) + ")::geography, 4326))"
 	}
 	affinityExpr := "0::bigint"
 	if userID != "" {
@@ -207,7 +207,7 @@ func handleRecommendations(authSvc *auth.Service, db *database.DB, w http.Respon
 	}
 	userID := ""
 	if authSvc != nil {
-		if tok := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "); tok != "" {
+		if tok := auth.AccessTokenFromRequest(r); tok != "" {
 			if claims, err := authSvc.ValidateAccessToken(r.Context(), tok); err == nil {
 				userID = claims.Subject
 			}
@@ -369,11 +369,11 @@ func adminListSponsored(_ *auth.Service, db *database.DB, w http.ResponseWriter,
 
 func adminCreateSponsored(_ *auth.Service, db *database.DB, w http.ResponseWriter, r *http.Request, actor string) {
 	var in struct {
-		EntityType string     `json:"entity_type"`
-		EntityID   string     `json:"entity_id"`
-		BusinessID *string    `json:"business_id"`
-		StartsAt   time.Time  `json:"starts_at"`
-		EndsAt     time.Time  `json:"ends_at"`
+		EntityType string    `json:"entity_type"`
+		EntityID   string    `json:"entity_id"`
+		BusinessID *string   `json:"business_id"`
+		StartsAt   time.Time `json:"starts_at"`
+		EndsAt     time.Time `json:"ends_at"`
 	}
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8*1024))
 	dec.DisallowUnknownFields()
@@ -485,4 +485,3 @@ func adminPatchSponsored(_ *auth.Service, db *database.DB, w http.ResponseWriter
 		"meta": map[string]string{"request_id": "admin-update-sponsored"},
 	})
 }
-

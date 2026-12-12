@@ -168,10 +168,16 @@ func (s *Service) MerchantWebLogin(w http.ResponseWriter, r *http.Request) {
 		unavailable()
 		return
 	}
-	writeJSON(w, 200, envelope{"data": map[string]any{
-		"access_token": access, "refresh_token": refresh,
+	data := map[string]any{
 		"user": map[string]string{"id": userID, "phone_e164": phone, "display_name": name},
-	}})
+	}
+	if s.IsWebClient(r) {
+		s.SetSessionCookies(w, access, refresh)
+	} else {
+		data["access_token"] = access
+		data["refresh_token"] = refresh
+	}
+	writeJSON(w, 200, envelope{"data": data})
 }
 
 type merchantWebMember struct {

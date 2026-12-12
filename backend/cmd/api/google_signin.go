@@ -17,11 +17,11 @@ import (
 )
 
 type googleVerifyRequest struct {
-	IDToken       string `json:"id_token"`
+	IDToken        string `json:"id_token"`
 	InstallationID string `json:"installation_id,omitempty"`
-	FCMToken      string `json:"fcm_token,omitempty"`
-	Platform      string `json:"platform,omitempty"`
-	Environment   string `json:"environment,omitempty"`
+	FCMToken       string `json:"fcm_token,omitempty"`
+	Platform       string `json:"platform,omitempty"`
+	Environment    string `json:"environment,omitempty"`
 }
 
 type googleVerifyResponse struct {
@@ -96,6 +96,14 @@ func handleGoogleSignIn(w http.ResponseWriter, r *http.Request, authSvc *auth.Se
 				_ = deviceSvc.UpdateLastSeen(r.Context(), userID, body.InstallationID)
 			}
 		}
+		if authSvc.IsWebClient(r) {
+			authSvc.SetSessionCookies(w, accessToken, refreshToken)
+			writeJSON(w, http.StatusOK, envelope{
+				"data": map[string]interface{}{"user": map[string]interface{}{"id": userID, "phone_e164": "", "roles": []string{"customer"}}, "is_new_user": false},
+				"meta": map[string]string{"request_id": "google-verified"},
+			})
+			return
+		}
 		writeJSON(w, http.StatusOK, envelope{
 			"data": googleVerifyResponse{
 				AccessToken:  accessToken,
@@ -153,6 +161,14 @@ func handleGoogleSignIn(w http.ResponseWriter, r *http.Request, authSvc *auth.Se
 		}
 	}
 
+	if authSvc.IsWebClient(r) {
+		authSvc.SetSessionCookies(w, accessToken, refreshToken)
+		writeJSON(w, http.StatusOK, envelope{
+			"data": map[string]interface{}{"user": map[string]interface{}{"id": newUserID, "phone_e164": "", "roles": []string{"customer"}}, "is_new_user": true},
+			"meta": map[string]string{"request_id": "google-verified"},
+		})
+		return
+	}
 	writeJSON(w, http.StatusOK, envelope{
 		"data": googleVerifyResponse{
 			AccessToken:  accessToken,

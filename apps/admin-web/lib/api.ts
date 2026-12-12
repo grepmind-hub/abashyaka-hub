@@ -2,6 +2,9 @@ import axios, { AxiosInstance } from 'axios';
 
 // When running in the browser, always use relative '/api/v1' routed through Nginx
 // This completely avoids cross-origin (CORS) blocks and port 8080 mismatches!
+// Phase 9B.3: sessions are HttpOnly cookies set by the API — JS never sees
+// tokens. Mutating calls echo the ab_csrf cookie as X-CSRF-Token; the 401
+// interceptor silently refreshes (rotating cookie) and retries once.
 const baseURL =
   typeof window !== 'undefined'
     ? '/api/v1'
@@ -9,21 +12,34 @@ const baseURL =
 
 export const api: AxiosInstance = axios.create({
   baseURL,
-  headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+  withCredentials: true,
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    'X-Abashyaka-Client': 'web',
+  },
 });
 
-// Dynamic request interceptor to always attach active auth token
+function cookieValue(name: string): string | null {
+  if (typeof window === 'undefined') return null;
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+function csrfHeaders(): Record<string, string> {
+  const csrf = typeof window !== 'undefined' ? cookieValue('ab_csrf') : null;
+  return csrf ? { 'X-CSRF-Token': csrf } : {};
+}
+
 api.interceptors.request.use((config) => {
-  if (typeof window !== 'undefined') {
-    const token = sessionStorage.getItem('admin_access_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+  const method = (config.method ?? 'get').toLowerCase();
+  if (method !== 'get' && method !== 'head' && typeof window !== 'undefined') {
+    Object.assign(config.headers, csrfHeaders());
   }
   return config;
 });
 
-let refreshInFlight: Promise<string | null> | null = null;
+let refreshInFlight: Promise<boolean> | null = null;
 
 api.interceptors.response.use((response) => response, async (error) => {
   const original = error.config as (typeof error.config & { _retried?: boolean }) | undefined;
@@ -31,52 +47,31 @@ api.interceptors.response.use((response) => response, async (error) => {
     return Promise.reject(error);
   }
   original._retried = true;
-  const refreshToken = sessionStorage.getItem('admin_refresh_token');
-  if (!refreshToken) {
+  refreshInFlight ??= axios.post(`${baseURL}/auth/refresh`, {}, {
+    withCredentials: true,
+    headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web', ...csrfHeaders() },
+  }).then(() => true).catch(() => false).finally(() => { refreshInFlight = null; });
+  const ok = await refreshInFlight;
+  if (!ok) {
     clearAuthToken();
     window.location.assign('/admin/login');
     return Promise.reject(error);
   }
-  refreshInFlight ??= axios.post(`${baseURL}/auth/refresh`, { refresh_token: refreshToken }).then((res) => {
-    const nextAccess = res.data?.data?.access_token as string | undefined;
-    const nextRefresh = res.data?.data?.refresh_token as string | undefined;
-    if (!nextAccess || !nextRefresh) throw new Error('Session refresh response was incomplete.');
-    setAuthToken(nextAccess, nextRefresh);
-    return nextAccess;
-  }).catch(() => {
-    clearAuthToken();
-    window.location.assign('/admin/login');
-    return null;
-  }).finally(() => { refreshInFlight = null; });
-  const token = await refreshInFlight;
-  if (!token) return Promise.reject(error);
-  original.headers = original.headers ?? {};
-  original.headers.Authorization = `Bearer ${token}`;
   return api(original);
 });
 
-export function setAuthToken(token: string | null, refreshToken?: string | null) {
-  if (token) {
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('admin_access_token', token);
-      if (refreshToken) sessionStorage.setItem('admin_refresh_token', refreshToken);
-    }
-  } else {
-    clearAuthToken();
-  }
+// Compat shim: the server cookie jar is the session store now (9B.3).
+export function setAuthToken(token?: string | null) {
+  if (token === null) clearAuthToken();
 }
 
 function clearAuthToken() {
-  delete api.defaults.headers.common['Authorization'];
-  if (typeof window !== 'undefined') {
-    sessionStorage.removeItem('admin_access_token');
-    sessionStorage.removeItem('admin_refresh_token');
-  }
+  if (typeof window === 'undefined') return;
+  void api.post('/auth/logout').catch(() => undefined);
 }
 
 export function hasAuthToken(): boolean {
-  return typeof window !== 'undefined' && Boolean(sessionStorage.getItem('admin_access_token'));
+  return typeof window !== 'undefined' && Boolean(cookieValue('ab_signed_in'));
 }
 
 export interface Paged<T> {

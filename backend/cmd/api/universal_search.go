@@ -128,7 +128,7 @@ func handleUniversalSearch(authSvc *auth.Service, db *database.DB, w http.Respon
 	// anonymous rather than failing the search.
 	userID := ""
 	if authSvc != nil {
-		if tok := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "); tok != "" {
+		if tok := auth.AccessTokenFromRequest(r); tok != "" {
 			if claims, err := authSvc.ValidateAccessToken(r.Context(), tok); err == nil {
 				userID = claims.Subject
 			}
@@ -494,7 +494,7 @@ func handleSearchSuggestions(authSvc *auth.Service, db *database.DB, w http.Resp
 	}
 	userID := ""
 	if authSvc != nil {
-		if tok := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "); tok != "" {
+		if tok := auth.AccessTokenFromRequest(r); tok != "" {
 			if claims, err := authSvc.ValidateAccessToken(r.Context(), tok); err == nil {
 				userID = claims.Subject
 			}

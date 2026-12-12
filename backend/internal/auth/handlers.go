@@ -16,7 +16,7 @@ import (
 )
 
 type otpRequestBody struct {
-	PhoneE164    string `json:"phone_e164"`
+	PhoneE164      string `json:"phone_e164"`
 	InstallationID string `json:"installation_id,omitempty"`
 }
 
@@ -108,13 +108,13 @@ func (s *Service) RequestOTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.otpProvider.SendOTP(r.Context(), OTPDelivery{
-		ChallengeID:   otpID,
-		PhoneE164:     phone,
-		Purpose:       "login",
-		Code:          code,
-		CreatedAt:     s.now(),
-		ExpiresAt:     expiresAt,
-		RunID:         s.cfg.QAOTPRunID,
+		ChallengeID:    otpID,
+		PhoneE164:      phone,
+		Purpose:        "login",
+		Code:           code,
+		CreatedAt:      s.now(),
+		ExpiresAt:      expiresAt,
+		RunID:          s.cfg.QAOTPRunID,
 		InstallationID: body.InstallationID,
 	}); err != nil {
 		_, _ = s.db.ExecContext(r.Context(), `DELETE FROM otp_codes WHERE id = $1`, otpID)
@@ -303,7 +303,14 @@ func (s *Service) VerifyOTP(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to issue session tokens.")
 		return
 	}
-	data := envelope{"access_token": accessToken, "refresh_token": refreshToken, "user": user}
+	data := envelope{"user": user}
+	if s.IsWebClient(r) {
+		// 9B.3: web portals receive HttpOnly session cookies, never token bodies.
+		s.SetSessionCookies(w, accessToken, refreshToken)
+	} else {
+		data["access_token"] = accessToken
+		data["refresh_token"] = refreshToken
+	}
 	if offerEnrollment {
 		data["admin_mpin_enrollment_available"] = true
 	}
@@ -331,17 +338,28 @@ func (s *Service) Refresh(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "INVALID_REQUEST", "Unable to parse request body.")
 		return
 	}
-	if body.RefreshToken == "" {
+	token := RefreshTokenFromRequest(r, body.RefreshToken)
+	if token == "" {
 		writeError(w, http.StatusUnauthorized, "INVALID_TOKEN", "Invalid or expired refresh token.")
 		return
 	}
-	accessToken, refreshToken, err := s.rotateRefreshToken(r.Context(), body.RefreshToken, r.UserAgent(), remoteIP(r))
+	accessToken, refreshToken, err := s.rotateRefreshToken(r.Context(), token, r.UserAgent(), remoteIP(r))
 	if err != nil {
+		// Dead sessions must not leave stale web cookies behind (9B.3).
+		s.ClearSessionCookies(w)
 		if errors.Is(err, errInvalidToken) {
 			writeError(w, http.StatusUnauthorized, "INVALID_TOKEN", "Invalid or expired refresh token.")
 		} else {
 			writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to rotate session tokens.")
 		}
+		return
+	}
+	if s.IsWebClient(r) {
+		s.SetSessionCookies(w, accessToken, refreshToken)
+		writeJSON(w, http.StatusOK, envelope{
+			"data": map[string]interface{}{"refreshed": true},
+			"meta": map[string]string{"request_id": "refresh-rotated"},
+		})
 		return
 	}
 	writeJSON(w, http.StatusOK, envelope{
@@ -351,7 +369,9 @@ func (s *Service) Refresh(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Service) Logout(w http.ResponseWriter, r *http.Request) {
-	token := strings.TrimSpace(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+	// Always clear web cookies, even when the access token already expired.
+	s.ClearSessionCookies(w)
+	token := AccessTokenFromRequest(r)
 	if token != "" {
 		if err := s.revokeAccessToken(r.Context(), token); err != nil {
 			writeError(w, http.StatusUnauthorized, "INVALID_TOKEN", "Invalid or expired access token.")
@@ -454,20 +474,23 @@ func (s *Service) AdminPasswordLogin(w http.ResponseWriter, r *http.Request) {
 		nameVal = user.DisplayName.String
 	}
 
+	userData := envelope{
+		"id":           user.ID,
+		"phone_e164":   user.PhoneE164,
+		"email":        emailVal,
+		"display_name": nameVal,
+		"status":       user.Status,
+		"roles":        roles,
+	}
+	data := envelope{"user": userData}
+	if s.IsWebClient(r) {
+		s.SetSessionCookies(w, accessToken, refreshToken)
+	} else {
+		data["access_token"] = accessToken
+		data["refresh_token"] = refreshToken
+	}
 	writeJSON(w, http.StatusOK, envelope{
-		"data": envelope{
-			"access_token":  accessToken,
-			"refresh_token": refreshToken,
-			"user": envelope{
-				"id":           user.ID,
-				"phone_e164":   user.PhoneE164,
-				"email":        emailVal,
-				"display_name": nameVal,
-				"status":       user.Status,
-				"roles":        roles,
-			},
-		},
+		"data": data,
 		"meta": map[string]string{"request_id": "admin-logged-in"},
 	})
 }
-

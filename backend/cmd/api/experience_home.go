@@ -67,7 +67,7 @@ func handleExperienceHome(authSvc *auth.Service, db *database.DB, w http.Respons
 	}
 	userID := ""
 	if authSvc != nil {
-		if tok := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "); tok != "" {
+		if tok := auth.AccessTokenFromRequest(r); tok != "" {
 			if claims, err := authSvc.ValidateAccessToken(r.Context(), tok); err == nil {
 				userID = claims.Subject
 			}
