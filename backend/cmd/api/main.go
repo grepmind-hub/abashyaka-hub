@@ -56,6 +56,9 @@ func main() {
 	if err := cfg.ValidateAuth(); err != nil {
 		log.Fatal().Err(err).Msg("unsafe authentication configuration")
 	}
+	if err := cfg.ValidateProductionGuards(); err != nil {
+		log.Fatal().Err(err).Msg("unsafe production configuration")
+	}
 
 	db, err := database.Open(cfg.DBDSN(), 25, 25, 5*time.Minute)
 	if err != nil {
@@ -153,7 +156,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:         ":" + cfg.Port,
-		Handler:      mux,
+		Handler:      corsMiddleware(cfg.CORSOrigins, mux),
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 0, // Disabled for long-lived Server-Sent Events (SSE) streams
 		IdleTimeout:  120 * time.Second,

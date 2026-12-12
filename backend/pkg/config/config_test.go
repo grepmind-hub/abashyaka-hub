@@ -204,3 +204,46 @@ func TestRealEarningsRequireBothPolicyApprovalAndPostingGate(t *testing.T) {
 		t.Fatal("real posting requires explicit policy approval and posting gate")
 	}
 }
+
+func TestValidateProductionGuardsFailClosed(t *testing.T) {
+	clean := Config{Env: "production", OTPProvider: "fast2sms"}
+	if err := clean.ValidateProductionGuards(); err != nil {
+		t.Fatalf("clean production config must pass guards: %v", err)
+	}
+	cases := []struct {
+		name string
+		edit func(*Config)
+	}{
+		{"qa otp requested", func(c *Config) { c.QAOTPDeliveryRequested = true }},
+		{"fcm test otp", func(c *Config) { c.FCMTestOTPEnabled = true }},
+		{"sandbox cod requested", func(c *Config) { c.SandboxCODRequested = true }},
+		{"synthetic earnings requested", func(c *Config) { c.SyntheticEarningsRequested = true }},
+		{"payment sandbox requested", func(c *Config) { c.PaymentSandboxRequested = true }},
+		{"stub otp provider", func(c *Config) { c.OTPProvider = "stub" }},
+		{"empty otp provider", func(c *Config) { c.OTPProvider = "" }},
+	}
+	for _, tc := range cases {
+		c := clean
+		tc.edit(&c)
+		if err := c.ValidateProductionGuards(); err == nil {
+			t.Fatalf("production guards must reject: %s", tc.name)
+		}
+	}
+	// Non-production environments are unaffected by the production guard.
+	qa := Config{Env: "qa", OTPProvider: "qa_http", QAOTPDeliveryEnabled: true, FCMTestOTPEnabled: true, SandboxCODEnabled: true}
+	if err := qa.ValidateProductionGuards(); err != nil {
+		t.Fatalf("qa environment must not be rejected by production guards: %v", err)
+	}
+}
+
+func TestLoadParsesCORSOriginsAllowlist(t *testing.T) {
+	t.Setenv("CORS_ORIGINS", "https://customer.abashyaka.com, https://admin.abashyaka.com ,*,")
+	cfg := Load()
+	if len(cfg.CORSOrigins) != 2 {
+		t.Fatalf("CORSOrigins = %v, want the 2 explicit origins (wildcard dropped)", cfg.CORSOrigins)
+	}
+	t.Setenv("PAYMENT_SANDBOX_ENABLED", "true")
+	if !Load().PaymentSandboxRequested {
+		t.Fatal("PAYMENT_SANDBOX_ENABLED=true must be retained as requested for the production guard")
+	}
+}

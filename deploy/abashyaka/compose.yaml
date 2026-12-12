@@ -79,7 +79,7 @@ services:
       S3_PRIVATE_BUCKET: abashyaka-private
       S3_ACCESS_KEY: ${S3_APP_ACCESS_KEY:?Set the restricted MinIO application key}
       S3_SECRET_KEY: ${S3_APP_SECRET_KEY:?Set the restricted MinIO application secret}
-      CORS_ORIGINS: https://admin.abashyaka.com
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
       # Firebase Cloud Messaging — staging OTP delivery.
       FCM_PROJECT_ID: abashyaka
       FCM_SERVICE_ACCOUNT_PATH: /secrets/firebase-service-account.json

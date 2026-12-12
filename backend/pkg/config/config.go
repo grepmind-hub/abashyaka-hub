@@ -69,6 +69,13 @@ type Config struct {
 	RiderEarningsAllowSynthetic bool
 	RiderEarningsPolicyApproved bool
 	SandboxCODEnabled           bool
+	// Requested (raw) QA/sandbox mechanisms, retained so production startup
+	// can fail closed instead of silently ignoring incompatible settings (9B.1/D4).
+	SandboxCODRequested        bool
+	SyntheticEarningsRequested bool
+	PaymentSandboxRequested    bool
+
+	CORSOrigins []string
 
 	RateLimitAuth string
 	RateLimitAPI  string
@@ -97,6 +104,18 @@ func Load() *Config {
 		}
 	}
 	qaOTPAllowed := qaOTPRequested && strings.EqualFold(appEnv, "qa") && strings.EqualFold(otpProvider, "qa_http")
+	paymentSandboxRequested := strings.EqualFold(getenv("PAYMENT_SANDBOX_ENABLED", "false"), "true")
+	// CORS_ORIGINS is an explicit comma-separated allowlist (9B.1). Empty means
+	// same-origin only (no CORS headers are emitted). Wildcards are dropped:
+	// this API uses bearer auth today and must never reflect arbitrary origins.
+	var corsOrigins []string
+	for _, origin := range strings.Split(getenv("CORS_ORIGINS", ""), ",") {
+		origin = strings.TrimSpace(origin)
+		if origin == "" || origin == "*" {
+			continue
+		}
+		corsOrigins = append(corsOrigins, origin)
+	}
 	var qaOTPAllowlist []string
 	if qaOTPAllowed {
 		for _, phone := range strings.Split(getenv("QA_OTP_ALLOWLIST", ""), ",") {
@@ -174,6 +193,12 @@ func Load() *Config {
 		// Synthetic COD is available only in explicitly isolated QA/test API processes.
 		// APP_ENV=local and production always fail closed.
 		SandboxCODEnabled: sandboxCODAllowed,
+
+		SandboxCODRequested:        sandboxCODRequested,
+		SyntheticEarningsRequested: syntheticRequested,
+		PaymentSandboxRequested:    paymentSandboxRequested,
+
+		CORSOrigins: corsOrigins,
 
 		RateLimitAuth: getenv("RATE_LIMIT_AUTH", "5/min"),
 		RateLimitAPI:  getenv("RATE_LIMIT_API", "100/min"),
@@ -289,6 +314,35 @@ func (c *Config) ValidateAuth() error {
 	// web client from google-services.json.
 	if strings.TrimSpace(c.GoogleOAuthClientID) == "" && strings.EqualFold(c.Env, "production") {
 		return errors.New("GOOGLE_OAUTH_CLIENT_ID is required in production")
+	}
+	return nil
+}
+
+// ValidateProductionGuards implements founder decision D4 (Phase 9B.1):
+// a production process must fail to start when QA/sandbox/test-only mechanisms
+// are requested, instead of silently ignoring them. Non-production
+// environments are unaffected (their gating already lives in Load/ValidateAuth).
+func (c *Config) ValidateProductionGuards() error {
+	if c == nil || !strings.EqualFold(c.Env, "production") {
+		return nil
+	}
+	if c.QAOTPDeliveryEnabled || c.QAOTPDeliveryRequested {
+		return errors.New("production must not enable QA OTP delivery (APP_ENV=production)")
+	}
+	if c.FCMTestOTPEnabled {
+		return errors.New("production must not enable FCM test OTP (APP_ENV=production)")
+	}
+	if c.SandboxCODRequested || c.SandboxCODEnabled {
+		return errors.New("production must not enable sandbox COD (APP_ENV=production)")
+	}
+	if c.SyntheticEarningsRequested || c.RiderEarningsAllowSynthetic {
+		return errors.New("production must not enable synthetic rider earnings (APP_ENV=production)")
+	}
+	if c.PaymentSandboxRequested {
+		return errors.New("production must not enable the payment sandbox provider (APP_ENV=production)")
+	}
+	if p := strings.TrimSpace(c.OTPProvider); p == "" || strings.EqualFold(p, "stub") {
+		return errors.New("production requires a real OTP delivery provider (stub provider cannot deliver login codes)")
 	}
 	return nil
 }
