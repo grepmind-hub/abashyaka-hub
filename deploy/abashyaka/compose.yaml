@@ -75,6 +75,9 @@ services:
       PAYMENT_SANDBOX_ENABLED: "false"
       RIDER_EARNINGS_POLICY_APPROVED: "false"
       S3_ENDPOINT: http://minio:9000
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?Set the MinIO administrator user}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set the MinIO administrator password}
       S3_BUCKET: abashyaka-public
       S3_PRIVATE_BUCKET: abashyaka-private
       S3_ACCESS_KEY: ${S3_APP_ACCESS_KEY:?Set the restricted MinIO application key}
