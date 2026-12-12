@@ -39,14 +39,24 @@ Per-route `/metrics` counts corroborate: ~3,844 hits per endpoint (×2 including
 - **Demonstrated:** ≥25 concurrent VUs of read traffic at ~283 rps with zero errors and
   single-digit-ms median latency on a 1-core-effective api + shared-host postgres at
   fixture scale. No bottleneck saturated at 25 VU (pool ≤11/25, memory ≤16% of limits).
-- **Not demonstrated:** order-write throughput, SSE capacity (script prepared; session-bound
-  auth not executed), behavior on prod-like data volume, cloud-instance
-  parity (16-core workstation ≠ pilot cloud instance).
+- **Not demonstrated:** order-write throughput, SSE beyond 10 held connections (below did 10),
+  behavior on prod-like data volume, cloud-instance parity (16-core workstation ≠ pilot instance).
 - **VU ≠ DAU ≠ registered users:** 25 VUs = 25 simultaneously active sessions (a busy
   pilot lunch-peak moment for one city), which typically corresponds to hundreds–thousands
   of daily actives depending on session frequency — conversion requires product analytics, not load tests.
 - **First bottleneck:** unknown yet — candidates when scaling: nginx proxy CPU (spike observed),
   api CPU (single-process Go + SSE ties), then DB pool (25). The 50/100 VU steps exist to find it.
+
+## SSE-hold smoke (executed 12 Dec 2026, founder-approved)
+
+Isolated stack with a real merchant session (owner of fixture business, session row +
+HS256 JWT minted in the disposable DB only). k6 `sse_hold`: 10 VUs × 90s streams to
+`GET /api/v1/events?business_id=<fixture>` (plus 1-VU read_mix bycatch).
+Mid-run `/metrics`: `sse_active_connections 10`, `http_requests_in_flight 11`, lt-api CPU 3.2%.
+After: active back to 0, `sse_connections_total 11`. The 10 k6 "failed" requests are the
+client-side 95s timeouts closing held streams (expected artifact, zero server errors).
+Conclusion: SSE connection holding is cheap at 10; capacity beyond that (100s–1000s of
+streams, reconnect storms) remains unmeasured and belongs to a future approved run.
 
 ## Progressive runs (founder-approved, executed 12 Dec 2026)
 
