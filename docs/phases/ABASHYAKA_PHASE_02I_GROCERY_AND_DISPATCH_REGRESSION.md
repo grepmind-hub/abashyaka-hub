@@ -2,7 +2,7 @@
 ## Merchant-Owned Grocery UI, Clean Food Dispatch Regression & Integrity Verification
 
 **Date:** 20 November 2026  
-**Repository:** `D:\grepmind-near`  
+**Repository:** `D:\abashyaka`  
 **Branch:** `abashyaka-dev-01`  
 **Execution Surface:** 3 Dedicated Android Emulators (`emulator-5554`, `emulator-5556`, `emulator-5558`) + Isolated QA Stack  
 **Status:** **QA PASS** (Phase 02E Food COD & Sandbox UPI Workflows Accepted; Merchant-Owned Grocery UI Verified; Clean Dispatch Autonomy Confirmed; Production Readiness Pending Separation of Production Migrations)
@@ -33,9 +33,9 @@ All UI validation was strictly performed against the assigned AVD emulators veri
 | **Rider** | `Pixel_8_Rider_QA` | `emulator-5558` | `+919990000173` | `3e000000-0000-4000-8000-000000000003` | Deliveries (`Delivery completed with customer verification`) |
 
 #### Isolated QA Stack:
-- **PostgreSQL Database:** `grepmind_3e_qa_db` on `127.0.0.1:55432` (database `grepmind_3e_qa`, user `qa3e`)
-- **API Server:** `grepmind_4c_qa_api` on `http://127.0.0.1:18083`
-- **OTP Inbox:** `grepmind_4c_qa_otp_inbox` on `http://127.0.0.1:18085`
+- **PostgreSQL Database:** `abashyaka_3e_qa_db` on `127.0.0.1:55432` (database `abashyaka_3e_qa`, user `qa3e`)
+- **API Server:** `abashyaka_4c_qa_api` on `http://127.0.0.1:18083`
+- **OTP Inbox:** `abashyaka_4c_qa_otp_inbox` on `http://127.0.0.1:18085`
 
 ---
 
@@ -172,5 +172,5 @@ To verify the dispatch runner’s autonomy without manual resets, a fresh food o
 1. **Phase 02E Acceptance:** Accepted as QA PASS. The COD and sandbox UPI Food workflows function properly across mobile emulators and backend services.
 2. **Phase 02I Acceptance:** **QA PASS**. Genuine Grocery discovery, cart validation, single-merchant constraints, mutual handover verification, and autonomous dispatch regression are verified.
 3. **Production Approval Gate:**
-   - Migrations `041`, `042`, and `043` remain applied only to `grepmind_3e_qa_db`. They must not be applied to shared development or production until formally approved.
+   - Migrations `041`, `042`, and `043` remain applied only to `abashyaka_3e_qa_db`. They must not be applied to shared development or production until formally approved.
    - Real-money payment gateways and physical cash collection remain strictly disabled. All operations run under `synthetic_qa` environment guards.

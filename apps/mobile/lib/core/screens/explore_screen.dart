@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/experience_strings.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/providers/home_feed_provider.dart';
-import 'package:grepmind_mobile/core/screens/business_detail_screen.dart';
-import 'package:grepmind_mobile/core/screens/categories_screen.dart';
-import 'package:grepmind_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:grepmind_mobile/core/screens/nearby_map_screen.dart';
-import 'package:grepmind_mobile/core/screens/search_results_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/discovery_controls.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/core/widgets/premium_network_image.dart';
-import 'package:grepmind_mobile/core/widgets/skeleton_loader.dart';
-import 'package:grepmind_mobile/features/location/location_selection_sheet.dart';
+import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
+import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
+import 'package:abashyaka_mobile/core/screens/categories_screen.dart';
+import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
+import 'package:abashyaka_mobile/core/screens/search_results_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/discovery_controls.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
+import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});

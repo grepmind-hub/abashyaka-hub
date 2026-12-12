@@ -26,7 +26,7 @@ storage to HttpOnly cookie sessions with CSRF defense. Mobile Bearer auth unchan
   CSRF injection on mutations, singleton 401→refresh→retry interceptor. Merchant (fetch):
   central `merchantResponse` wrapper + component-local fetch helpers migrated; SSE subscribe
   uses cookies; `localStorage` token keys eliminated (non-credential session-profile cache
-  `grepmind_merchant_web_session` retained by design; restore gate now checks `ab_signed_in`).
+  `abashyaka_merchant_web_session` retained by design; restore gate now checks `ab_signed_in`).
 
 ## Tests executed
 

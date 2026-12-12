@@ -2,7 +2,7 @@ I now have a comprehensive understanding of the entire mobile app UI. Here is my
 
 ---
 
-## UI Design Analysis — Grepmind Near Mobile App
+## UI Design Analysis — Abashyaka Mobile App
 
 ### Executive Summary
 
@@ -334,7 +334,7 @@ A coherent, role-driven brand identity is implemented across all application lay
 
 ### 1. Logo Banner & Top Dashboard Header (`RiderDashboardScreen`)
 - **Official Brand Logo**: Integrated `assets/branding/launcher_icon_option_1.png` in a double-bordered curved container on top of `RiderDashboardScreen`.
-- **Branding Header**: Styled with subtle amber gradient (`0xFFFFFBEB` to `0xFFFEF3C7`), `GREPMIND NEAR` caption, orange `RIDER` partner badge, and dynamic live `ONLINE`/`OFFLINE` status pill with pulse indicator.
+- **Branding Header**: Styled with subtle amber gradient (`0xFFFFFBEB` to `0xFFFEF3C7`), `ABASHYAKA NEAR` caption, orange `RIDER` partner badge, and dynamic live `ONLINE`/`OFFLINE` status pill with pulse indicator.
 - **Quick Metric Chips Row**: Added responsive metric tiles displaying vehicle type (`two-wheeler`), approval status (`Verified`), and operational hub (`Odisha`) with tinted rounded icon containers.
 - **Premium Cards & Tiles**: Upgraded Cash Accountability and Rider Earnings tiles to Material cards with rounded borders (`AppTheme.riderAmberBorder` and `#D8E3F5`) with custom container icon backgrounds.
 
@@ -383,7 +383,7 @@ A coherent, role-driven brand identity is implemented across all application lay
   - Built with `--dart-define=API_BASE_URL=http://10.0.2.2:18083 --dart-define=QA_OTP_AUTOMATION=true`.
   - APK SHA-256: `C338145811788505767E655AA3EFB19DAF04B5B75BC11188197C8E615563C407`.
 - **Assigned Emulator Validation (`Pixel_8_Rider_QA`, `emulator-5558`)**:
-  - Installed and launched `local.grepmind.grepmind_mobile`.
+  - Installed and launched `local.abashyaka.abashyaka_mobile`.
   - Verified live Rider Dashboard with top brand logo banner, quick metrics, and availability switch.
   - Verified Deliveries tab with updated cards.
   - Verified Rider Profile screen with complete personal/contact details card.

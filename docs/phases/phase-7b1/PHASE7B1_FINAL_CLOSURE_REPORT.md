@@ -73,6 +73,6 @@ All 7 previously failing Flutter tests were investigated and resolved without de
 - **Emulators:** Customer (`emulator-5554`), Merchant (`emulator-5556`), Rider (`emulator-5558`)
 - **Command:**
   ```bash
-  cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
+  cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
   ```
 - **Decision:** **READY FOR CONSOLIDATED APK BUILD & RUNTIME VERIFICATION** (PhonePe remains **ON HOLD** behind `upi_enabled = false`).

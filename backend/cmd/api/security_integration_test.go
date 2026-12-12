@@ -117,7 +117,7 @@ func TestMerchantRegistrationServiceAreaFlow(t *testing.T) {
 	token := func(subject string) string {
 		t.Helper()
 		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-			Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()),
+			Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()),
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 		}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
@@ -387,7 +387,7 @@ func TestOwnershipAndTenantRoutes(t *testing.T) {
 	token := func(subject string) string {
 		t.Helper()
 		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-			Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()),
+			Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()),
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 		}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
@@ -1699,7 +1699,7 @@ func TestPlatformCheckoutPartnerSelectionIdempotencyAndStockRestoration(t *testi
 	router := setupRouter(authSvc, discovery.NewService(db, cfg), moderation.NewService(db, cfg), nil, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 	token := func(subject string) string {
 		t.Helper()
-		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
+		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1902,7 +1902,7 @@ func TestPlatformCatalogMediaUploadRequiresAdmin(t *testing.T) {
 	router := setupRouter(authSvc, discovery.NewService(db, cfg), moderation.NewService(db, cfg), mediaSvc, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 	token := func(subject string) string {
 		t.Helper()
-		value, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
+		value, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1953,7 +1953,7 @@ func TestAdminUserAccessRoleBoundaries(t *testing.T) {
 	token := func(subject string) string {
 		t.Helper()
 		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-			Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()),
+			Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()),
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 		}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
@@ -2059,12 +2059,12 @@ func TestAdminUserAccessRoleBoundaries(t *testing.T) {
 
 func newAPISecurityFixture(t *testing.T) (*database.DB, string, string, string, string, string, string, string, string, string, string) {
 	t.Helper()
-	dsn := os.Getenv("GREPMIND_TEST_DATABASE_URL")
+	dsn := os.Getenv("ABASHYAKA_TEST_DATABASE_URL")
 	if dsn == "" {
 		dsn = os.Getenv("TEST_DATABASE_URL")
 	}
 	if dsn == "" {
-		t.Skip("set GREPMIND_TEST_DATABASE_URL to run API authorization integration tests")
+		t.Skip("set ABASHYAKA_TEST_DATABASE_URL to run API authorization integration tests")
 	}
 	admin, err := sqlx.Open("pgx", dsn)
 	if err != nil {
@@ -2248,7 +2248,7 @@ func TestRiderOnboardingApprovalAndImmediateSuspensionRevocation(t *testing.T) {
 	router := setupRouter(authSvc, discovery.NewService(db, cfg), moderation.NewService(db, cfg), nil, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 	token := func(subject string) string {
 		t.Helper()
-		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
+		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -2450,7 +2450,7 @@ func TestPlatformFulfillmentIsolationTransitionsRejectionAndNotifications(t *tes
 	router := setupRouter(authSvc, discovery.NewService(db, cfg), moderation.NewService(db, cfg), nil, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 	token := func(subject string) string {
 		t.Helper()
-		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
+		tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -486,13 +486,13 @@ func ValidMockIsolationInspector() *MockIsolationInspector {
 			OTPProvider:      "qa_http",
 		},
 		Database: DatabaseEvidence{
-			DatabaseName:          "grepmind_3e_qa",
-			DatabaseHost:          "grepmind_3e_qa_db",
+			DatabaseName:          "abashyaka_3e_qa",
+			DatabaseHost:          "abashyaka_3e_qa_db",
 			DatabasePort:          5432,
 			ServerVersion:         "PostgreSQL 16.2",
 			IsDisposableTmpfs:     true,
 			HasPersistentMounts:   false,
-			ConnectionFingerprint: "grepmind_3e_qa@grepmind_3e_qa_db:5432",
+			ConnectionFingerprint: "abashyaka_3e_qa@abashyaka_3e_qa_db:5432",
 		},
 		Schema: SchemaEvidence{
 			PresentTables: RequiredSchemaTables,

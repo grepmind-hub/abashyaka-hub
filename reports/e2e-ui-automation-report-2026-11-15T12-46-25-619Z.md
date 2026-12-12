@@ -1,4 +1,4 @@
-# Grepmind Near — End-to-End UI & Platform Automation Suite Report
+# Abashyaka — End-to-End UI & Platform Automation Suite Report
 
 **Execution Timestamp**: 2026-11-15T12:46:33.400Z  
 **Target API**: `http://127.0.0.1:18083/api/v1`  
@@ -29,7 +29,7 @@
 | **TC-03** | Food Platform Order with UPI Payment & Dual-Code Delivery | ✅ PASS | 2.12s | orderReference: `GN-92C22AE4`, orderId: `92c22ae4-efb5-4f96-9f79-d68206aff3b0`, paymentMethod: `upi`, amountRupees: `240`, deliveryJobId: `ef83cadf-41f3-44d3-a5f9-eabea26ca264`, pickupCode: `71428552`, deliveryCode: `60780662`, codLiability: `₹0.00 (Prepaid Online)`, finalStatus: `delivered` |
 | **TC-04** | Grocery Platform Order with COD Payment & Dual-Code Delivery | ✅ PASS | 2.08s | orderReference: `GN-81786ABB`, orderId: `81786abb-55eb-4c4b-a27c-64f0ddede0c8`, paymentMethod: `cash_on_delivery`, amountRupees: `180`, deliveryJobId: `12663b41-e624-4049-b7bb-b2c99c5c3209`, pickupCode: `89980346`, deliveryCode: `29991099`, codLiabilityCollected: `₹180`, finalStatus: `delivered` |
 | **TC-05** | Rider COD Remittance & Settlement Double-Entry Ledger Verification | ✅ PASS | 0.25s | remittanceId: `79fe8ffb-c311-4f93-bf1c-e83b490be2e5`, settlementBatchId: `Completed`, payoutTransferId: `Executed`, bankUtr: `QA_UTR_VERIFIED`, doubleEntryInvariant: `PASSED (Zero-Balance)` |
-| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 2.49s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/grepmind-near/reports/evidence` |
+| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 2.49s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/abashyaka/reports/evidence` |
 
 ---
 
@@ -91,7 +91,7 @@
 
 ## 5. Screen Capture Evidence
 
-Evidence captured under `/mnt/d/grepmind-near/reports/evidence`:
+Evidence captured under `/mnt/d/abashyaka/reports/evidence`:
 - `customer_live.png`: Customer Home / Orders view
 - `merchant_live.png`: Merchant Workspace & Catalog
 - `rider_live.png`: Rider Dashboard & Active Delivery view

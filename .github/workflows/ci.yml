@@ -24,12 +24,12 @@ jobs:
       postgres:
         image: postgis/postgis:16-3.4
         env:
-          POSTGRES_USER: grepmind_test
-          POSTGRES_PASSWORD: grepmind_test
-          POSTGRES_DB: grepmind_near_test
+          POSTGRES_USER: abashyaka_test
+          POSTGRES_PASSWORD: abashyaka_test
+          POSTGRES_DB: abashyaka_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U grepmind_test -d grepmind_near_test"
+          --health-cmd "pg_isready -U abashyaka_test -d abashyaka_test"
           --health-interval 10s --health-timeout 5s --health-retries 5
     env:
       # Minimal env (mirrors validated local runs): DB-backed tests self-apply
@@ -37,7 +37,7 @@ jobs:
       JWT_SECRET: ci-test-secret-key-min-32-chars-long
       # 127.0.0.1 (published service port), not the `postgres` service DNS name:
       # the Go resolver failed service-name lookup on the runner (9B.5 evidence).
-      GREPMIND_TEST_DATABASE_URL: postgres://grepmind_test:grepmind_test@127.0.0.1:5432/grepmind_near_test?sslmode=disable
+      ABASHYAKA_TEST_DATABASE_URL: postgres://abashyaka_test:abashyaka_test@127.0.0.1:5432/abashyaka_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -47,7 +47,7 @@ jobs:
       - name: Create DB extensions (migrations require postgis/trgm/pgcrypto)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
-          PGPASSWORD=grepmind_test psql -h localhost -U grepmind_test -d grepmind_near_test \
+          PGPASSWORD=abashyaka_test psql -h localhost -U abashyaka_test -d abashyaka_test \
             -c "CREATE EXTENSION IF NOT EXISTS postgis; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto;"
       - name: Vet
         working-directory: backend

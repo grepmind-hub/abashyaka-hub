@@ -1,4 +1,4 @@
-# Grepmind Near — Cross-Platform Audit Test Results
+# Abashyaka — Cross-Platform Audit Test Results
 
 Audit date: 5 November 2026. Only checks listed as passed below were executed successfully. No production endpoint, payment, SMS, migration, or deployment was used.
 
@@ -6,10 +6,10 @@ Audit date: 5 November 2026. Only checks listed as passed below were executed su
 
 | Command / procedure | Result |
 |---|---|
-| `wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near/backend && go test -count=1 ./...'` | PASS. All Go packages completed successfully without Go test cache. |
-| `GREPMIND_TEST_DATABASE_URL=postgres://grepmind:grepmind_dev@127.0.0.1:5432/grepmind_near?sslmode=disable go test ./cmd/api -run ^TestOwnershipAndTenantRoutes$ -count=1 -v` (from WSL/backend) | PASS. Uses a temporary, isolated test schema and removes it. Covers tenant ownership, roles, SSE authorization, concurrent slot capacity, availability exceptions and rescheduling transitions. |
-| `wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter test'` | PASS. All 53 Flutter tests passed. |
-| Flutter `analyze` using `/home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter analyze` | NOT CLEAN. 119 lint findings were reported, including analyzer warnings and informational findings. Examples include unused declarations/imports and an unreachable switch default. This is not a zero-warning result. |
+| `wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka/backend && go test -count=1 ./...'` | PASS. All Go packages completed successfully without Go test cache. |
+| `ABASHYAKA_TEST_DATABASE_URL=postgres://abashyaka:abashyaka_dev@127.0.0.1:5432/abashyaka?sslmode=disable go test ./cmd/api -run ^TestOwnershipAndTenantRoutes$ -count=1 -v` (from WSL/backend) | PASS. Uses a temporary, isolated test schema and removes it. Covers tenant ownership, roles, SSE authorization, concurrent slot capacity, availability exceptions and rescheduling transitions. |
+| `wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter test'` | PASS. All 53 Flutter tests passed. |
+| Flutter `analyze` using `/home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter analyze` | NOT CLEAN. 119 lint findings were reported, including analyzer warnings and informational findings. Examples include unused declarations/imports and an unreachable switch default. This is not a zero-warning result. |
 | `docker compose ps` (WSL, local Compose) | PASS for availability check. PostgreSQL, API, MinIO, Nginx, worker, merchant-web and admin-web were running; API/PostgreSQL/MinIO reported healthy where health checks are configured. |
 | Read-only local psql counts | PASS. `businesses=50`, `users=66`, `categories=19`, `availability_slots=0`, `business_availability_exceptions=0`, `merchant_view_events=1`; user role totals were admin 1, customer 50, merchant 61. These are development records and do not imply production activity. Migration-016 analytics table exists. |
 | Local `GET /healthz` and unauthenticated `GET /api/v1/merchant/businesses` through WSL curl | PASS: health returned `{"status":"ok"}`; merchant directory returned HTTP 401. |

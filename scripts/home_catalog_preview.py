@@ -74,7 +74,7 @@ def owner_phones(cases):
         raise PreviewError("Fixture manifest contains an invalid business identifier")
     sql = "SELECT b.id::text || '|' || u.phone_e164 FROM businesses b JOIN users u ON u.id=b.owner_user_id WHERE b.id IN (" + ",".join(f"'{value}'" for value in business_ids) + ")"
     result = subprocess.run(
-        ["docker", "exec", "grepmind_postgres", "psql", "-U", "grepmind", "-d", "grepmind_near", "-Atc", sql],
+        ["docker", "exec", "abashyaka_postgres", "psql", "-U", "abashyaka", "-d", "abashyaka", "-Atc", sql],
         check=False,
         capture_output=True,
         text=True,

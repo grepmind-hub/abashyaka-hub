@@ -4,8 +4,8 @@ import { readQaOtp } from './qa-otp';
 
 function fixture(query: string) {
   return JSON.parse(execFileSync('docker', [
-    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'grepmind_5c_qa_db',
-    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'grepmind_5c_qa',
+    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'abashyaka_5c_qa_db',
+    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'abashyaka_5c_qa',
     '-c', `SELECT row_to_json(fixture) FROM (${query}) AS fixture`,
   ], { encoding: 'utf8' }).trim());
 }

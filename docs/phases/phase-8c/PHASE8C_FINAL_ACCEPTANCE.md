@@ -1,6 +1,6 @@
 # ABASHYAKA — PHASE 8C FINAL ACCEPTANCE (Release Freeze & Handover)
 
-**Repository:** `D:\grepmind-near` · **Branch:** `abashyaka-dev-11-experience` · **Baseline:** `77faf06` (Phase 8B)
+**Repository:** `D:\abashyaka` · **Branch:** `abashyaka-dev-11-experience` · **Baseline:** `77faf06` (Phase 8B)
 **Date:** 10 December 2026 · **Decision:** ACCEPTED for development/staging scope. **Production: NO-GO** (see §8). Phase 7C remains ON HOLD.
 
 This document freezes Phase 8C (stages 8C.1–8C.12) and consolidates the readiness register for everything still outstanding. Stage records: `PHASE8C_1_*.md` … `PHASE8C_12_ACCEPTANCE.md` in this directory.

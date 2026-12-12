@@ -45,7 +45,7 @@ func TestValidateQuotationLines(t *testing.T) {
 func quoteTestToken(t *testing.T, secret, subject string) string {
 	t.Helper()
 	tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-		Subject: subject, Issuer: "grepmind-near",
+		Subject: subject, Issuer: "abashyaka",
 		IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 	}).SignedString([]byte(secret))
 	if err != nil {
@@ -61,7 +61,7 @@ func quoteFixtureTables(t *testing.T, db interface {
 }
 
 // TestServiceQuotationLifecycle exercises create → submit → approve → reject paths
-// against an isolated schema when GREPMIND_TEST_DATABASE_URL is configured.
+// against an isolated schema when ABASHYAKA_TEST_DATABASE_URL is configured.
 func TestServiceQuotationLifecycle(t *testing.T) {
 	db, _, _, customerID, _, _, _, _, _, _, _ := newAPISecurityFixture(t)
 	var ownerID string

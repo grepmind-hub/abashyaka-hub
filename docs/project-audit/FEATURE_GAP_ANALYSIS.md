@@ -1,4 +1,4 @@
-# Grepmind Near — Current Feature Gap Analysis
+# Abashyaka — Current Feature Gap Analysis
 
 Audit date: 5 November 2026. This report supersedes the 3 November baseline where current code or executed checks show that work has since landed. It records production risks, not merely missing UI.
 

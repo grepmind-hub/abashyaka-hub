@@ -1,7 +1,7 @@
 # Abashyaka Mobile Agent Guide — Premium UI/UX Implementation Standards
 
 > **Authoritative Specification & Operational Handbook for Coding Agents**  
-> **Platform Brand:** Abashyaka (under Grepmind) — *Everything nearby. One tap away.*  
+> **Platform Brand:** Abashyaka (under Abashyaka) — *Everything nearby. One tap away.*  
 > **Target Framework:** Flutter 3.47.x / Dart 3.13.x (Riverpod State, Dio Networking, GoRouter)
 
 ---
@@ -26,7 +26,7 @@ This document defines the authoritative, mandatory UI/UX standards, screen archi
 All debug and QA validation APKs must be built using this exact command with all required flavor and `--dart-define` parameters. Missing any of these parameters will break backend API connectivity and FCM push OTP delivery:
 
 ```bash
-cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
+cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
 ```
 
 ### Parameter Explanations:
@@ -38,10 +38,10 @@ cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/dev
 ### Installation & Launching on Emulator:
 ```powershell
 # 1. Compute & verify SHA-256
-Get-FileHash D:\grepmind-near\apps\mobile\build\app\outputs\flutter-apk\app-development-debug.apk -Algorithm SHA256
+Get-FileHash D:\abashyaka\apps\mobile\build\app\outputs\flutter-apk\app-development-debug.apk -Algorithm SHA256
 
 # 2. Install on assigned emulator (Customer: emulator-5554 / Pixel_8)
-adb -s emulator-5554 install -r D:\grepmind-near\apps\mobile\build\app\outputs\flutter-apk\app-development-debug.apk
+adb -s emulator-5554 install -r D:\abashyaka\apps\mobile\build\app\outputs\flutter-apk\app-development-debug.apk
 
 # 3. Launch app
 adb -s emulator-5554 shell monkey -p com.abashyaka.app.dev -c android.intent.category.LAUNCHER 1
@@ -199,12 +199,12 @@ Every code change touching UI, navigation, or auth must pass:
 
 1. **Static Analysis & Formatting:**
    ```bash
-   cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/dart format lib/ test/
+   cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/dart format lib/ test/
    ```
 
 2. **Automated Test Suite (16 Core Auth & Role Tests):**
    ```bash
-   cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter test test/abashyaka_entry_test.dart test/auth_onboarding_test.dart test/role_selection_test.dart
+   cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter test test/abashyaka_entry_test.dart test/auth_onboarding_test.dart test/role_selection_test.dart
    ```
    *Expectation: 100% passing tests with zero regressions.*
 

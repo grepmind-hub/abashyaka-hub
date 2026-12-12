@@ -85,7 +85,7 @@ func TestDoctorPhotoAndDeletionSafetyIntegration(t *testing.T) {
 		mediaSvc, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 
 	sign := func(uid string) string {
-		claims := jwt.RegisteredClaims{Subject: uid, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(5 * time.Minute))}
+		claims := jwt.RegisteredClaims{Subject: uid, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(5 * time.Minute))}
 		v, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)

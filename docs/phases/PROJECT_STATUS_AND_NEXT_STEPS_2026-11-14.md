@@ -1,4 +1,4 @@
-# Grepmind Near — Project Status and Next Steps
+# Abashyaka — Project Status and Next Steps
 
 **Status date:** 14 November 2026  
 **Branch:** `development-02`  
@@ -6,7 +6,7 @@
 
 ## Executive summary
 
-Grepmind Near has completed the platform catalog and commerce foundation, rider delivery operations, isolated-QA payment/COD/settlement foundations, and the approved Phase 4E.1 lifecycle design gate. Phase 4D is recorded PASS for isolated QA. Phase 4E.2 is implemented and authorized, but remains PARTIAL because its complete same-order UPI and COD acceptance, post-payment database reconciliation, Admin runtime verification, and QA runtime cleanup have not all been demonstrated.
+Abashyaka has completed the platform catalog and commerce foundation, rider delivery operations, isolated-QA payment/COD/settlement foundations, and the approved Phase 4E.1 lifecycle design gate. Phase 4D is recorded PASS for isolated QA. Phase 4E.2 is implemented and authorized, but remains PARTIAL because its complete same-order UPI and COD acceptance, post-payment database reconciliation, Admin runtime verification, and QA runtime cleanup have not all been demonstrated.
 
 The current release boundary remains isolated QA. No live payment, physical COD collection, real payout, shared/production migration, or Phase 3H release is authorized. There are exactly four application roles: Admin, Merchant, Rider, and Customer. Finance is an Admin permission/workflow duty.
 
@@ -14,7 +14,7 @@ The current release boundary remains isolated QA. No live payment, physical COD 
 
 | Phase | Recorded status | Delivered / evidence summary | Remaining boundary |
 |---|---|---|---|
-| 2R.1–2R.4 | PASS for documented scopes | Grepmind-owned catalog, locality-aware discovery, Customer shopping hub/cart/checkout, and partner fulfillment. | Migrations 023/024 are not applied to shared development, per project records. |
+| 2R.1–2R.4 | PASS for documented scopes | Abashyaka-owned catalog, locality-aware discovery, Customer shopping hub/cart/checkout, and partner fulfillment. | Migrations 023/024 are not applied to shared development, per project records. |
 | 2E | PASS | Same-order Customer tracking and live Merchant fulfillment reconciled to API/PostgreSQL in isolated QA. | Historical isolated-QA acceptance only. |
 | 3A | Accepted design | Rider/delivery architecture and locality strategy documented. | Design gate, not implementation evidence. |
 | 3B–3G-D | PASS for documented isolated-QA scopes | Rider approval, dispatch, delivery, customer tracking, earnings, custody-aware recovery and resilience gates. | No production deployment; migration 029 remains isolated; Phase 3H deferred. |

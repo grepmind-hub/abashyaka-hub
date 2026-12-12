@@ -29,7 +29,7 @@
 - **Production SMS: NOT READY.** Select/configure the SMS vendor, credentials, sender identity, and compliant Indian DLT message template before deployment. The SMS Retriever message also needs the correct app hash for each package/signing certificate; no release signing hash is assumed or hardcoded here.
 - **QA login:** R1 did not exercise login because its reader/configuration failed the security boundary. R2 below supersedes that result for isolated QA: the protected reader was configured and Customer, Merchant, Rider, and Admin authenticated through normal UI verification. Never allowlist a real root superadmin or expose its OTP through QA tooling.
 - **Browser autofill: capability only.** Standards-compatible browser/OS one-time-code autofill is advertised by the input. Actual SMS autofill depends on supported browser/OS, origin security, SMS formatting, and a real configured SMS delivery route. Manual input remains the fallback.
-- **OTP integration tests requiring PostgreSQL:** require `GREPMIND_TEST_DATABASE_URL` or `TEST_DATABASE_URL` and an isolated disposable database. The full Go suite below ran without those variables; those DB-backed cases are conditional and must not be described as having run against Postgres.
+- **OTP integration tests requiring PostgreSQL:** require `ABASHYAKA_TEST_DATABASE_URL` or `TEST_DATABASE_URL` and an isolated disposable database. The full Go suite below ran without those variables; those DB-backed cases are conditional and must not be described as having run against Postgres.
 - **QA reader privilege:** `docker exec` is not a least-privilege runner token. Keep it on a trusted host and disposable network; a future shared CI setup should use a dedicated short-lived runner capability rather than Docker administrator access.
 - **No financial side effects:** no UPI/COD, settlement, funding allocation, payout, or existing Phase 4D batch was changed in this task.
 
@@ -45,14 +45,14 @@ The same final x86_64 debug APK was built from WSL and installed/launched throug
 
 APK: `apps/mobile/build/app/outputs/flutter-apk/app-x86_64-debug.apk`  
 SHA-256: `3789BE6CDEB67496D1111C2A4387DCC4420708FF6CC17A4F52D0AC64611A79C2`  
-Application ID: `local.grepmind.grepmind_mobile`; version code 4001, version name 1.0.0, target SDK 36.  
+Application ID: `local.abashyaka.abashyaka_mobile`; version code 4001, version name 1.0.0, target SDK 36.  
 Screenshots: `docs/phases/evidence/auth-otp-01/customer-login.png`, `merchant-login.png`, and `rider-login.png`.
 
 The Customer AVD initially hit an Android package-manager `PackageManagerInternal.freeStorage` null-reference during APK installation. Its `/data` partition had 4.3 GB free. A clean AVD shutdown/relaunch (no wipe) restored installation. A smaller x86_64 APK then installed successfully on all three AVDs. No emulator data was wiped.
 
 ## Commands and results
 
-Commands were executed from Windows PowerShell through the authorized Windows-host WSL route (`wsl.exe --exec bash -lc ...`) using the installed Flutter SDK at `/home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter`.
+Commands were executed from Windows PowerShell through the authorized Windows-host WSL route (`wsl.exe --exec bash -lc ...`) using the installed Flutter SDK at `/home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter`.
 
 | Check | Result |
 |---|---|
@@ -98,8 +98,8 @@ The repository contains substantial unrelated/uncommitted Phase 4D and earlier Q
 
 ### QA isolation and migration evidence
 
-- Existing QA resources: API `grepmind_4c_qa_api` (`127.0.0.1:18083`), Admin `grepmind_4c_qa_admin` (`127.0.0.1:3302`), Merchant `grepmind_4c_qa_merchant` (`127.0.0.1:3301`), MinIO `grepmind_4c_qa_minio`, database `grepmind_3e_qa_db` / database `grepmind_3e_qa` (`127.0.0.1:55432`), network `grepmind_3e_qa_net`. API `/healthz` returned `{"status":"ok"}`.
-- Database container has no mounts and uses tmpfs for `/var/lib/postgresql/data`. All five QA containers are attached to the dedicated QA network. Shared `grepmind_postgres` and `aayara-postgres` use different Docker networks; the QA API's `DB_HOST` points only to `grepmind_3e_qa_db`. Thus the active database is disposable and isolated from shared Postgres by container network and storage configuration.
+- Existing QA resources: API `abashyaka_4c_qa_api` (`127.0.0.1:18083`), Admin `abashyaka_4c_qa_admin` (`127.0.0.1:3302`), Merchant `abashyaka_4c_qa_merchant` (`127.0.0.1:3301`), MinIO `abashyaka_4c_qa_minio`, database `abashyaka_3e_qa_db` / database `abashyaka_3e_qa` (`127.0.0.1:55432`), network `abashyaka_3e_qa_net`. API `/healthz` returned `{"status":"ok"}`.
+- Database container has no mounts and uses tmpfs for `/var/lib/postgresql/data`. All five QA containers are attached to the dedicated QA network. Shared `abashyaka_postgres` and `aayara-postgres` use different Docker networks; the QA API's `DB_HOST` points only to `abashyaka_3e_qa_db`. Thus the active database is disposable and isolated from shared Postgres by container network and storage configuration.
 - The API environment reports `APP_ENV=qa`, `OTP_PROVIDER=qa_file`, delivery enabled, and inbox `/run/qa-otp`, but **`QA_OTP_RUN_ID` is absent**. The API inbox tmpfs is `mode=0700,uid=100,gid=100`, not the requested root-owned directory. The existing reader uses Docker `exec`, which grants broader daemon authority rather than a scoped runner capability. These fail the current runner-credential and inbox-owner acceptance checks. I did not use that reader.
 - Before applying migration 036, the QA `otp_codes` schema lacked both `purpose` and `invalidated_at`, and the active-challenge index was absent. Per the explicit authorization, `backend/migrations/036_auth_otp_challenge_scope.sql` was applied only to this tmpfs-backed QA database with `psql -v ON_ERROR_STOP=1`; verification showed both columns and `otp_codes_active_challenge_idx`. This database has no `schema_migrations` relation, so migration history is evidenced by the inspected schema rather than a version ledger. Shared databases were not migrated.
 - The already allowlisted synthetic QA identities are present and active: suffix `0171` Customer; `0172` Merchant owner (also Customer); `0173` approved Rider (also Customer); `0174`, `0175`, and `0176` Admin (also Customer). Only last-four identifiers are recorded here. No root superadmin was allowlisted or used.
@@ -127,7 +127,7 @@ R1 ended **PARTIAL**. Migration 036 was applied only to the disposable QA databa
 
 ### Protected QA reader and isolation
 
-- The existing isolated stack was preserved: API `grepmind_4c_qa_api`, private reader `grepmind_4c_qa_otp_inbox`, Admin/Merchant QA portals, and tmpfs-backed PostGIS `grepmind_3e_qa_db` on `grepmind_3e_qa_net`. Migration 036 is present only in that disposable QA database; shared development and production databases were not changed.
+- The existing isolated stack was preserved: API `abashyaka_4c_qa_api`, private reader `abashyaka_4c_qa_otp_inbox`, Admin/Merchant QA portals, and tmpfs-backed PostGIS `abashyaka_3e_qa_db` on `abashyaka_3e_qa_net`. Migration 036 is present only in that disposable QA database; shared development and production databases were not changed.
 - A fresh unpredictable run ID was generated outside the application and injected into both API and reader. The values matched; only the SHA-256 fingerprint `723a6512169095459f4806f2713755c1754a3b4faa0cf555e7da3b23883b764f` is recorded. No default run ID is used.
 - Runtime configuration was `APP_ENV=qa`, `OTP_PROVIDER=qa_http`, and explicit QA delivery enablement. The API runs as UID/GID 100:101; the dedicated inbox helper runs as 0:0 with `/run/qa-otp` owned by 0:0, mode 0700. Challenge records are mode 0600. API, reader, and database have no host mounts and share only the isolated QA network. The database data directory is tmpfs-backed.
 - The reader is bound to `127.0.0.1:18085`, is not routed through public Nginx, and an unauthenticated read returned HTTP 401. The API can write only through its authenticated delivery endpoint; the QA runner uses a separate HMAC capability scoped to run, challenge, synthetic phone, purpose, expiry, and runner ID. Reads are atomic and single-use. The API remains unprivileged; no broad Docker-exec OTP reader was used for acceptance.
@@ -143,7 +143,7 @@ R1 ended **PARTIAL**. Migration 036 was applied only to the disposable QA databa
 
 ### Device and browser evidence
 
-The same x86_64 APK was installed on all three dedicated Windows-host emulators and reported versionCode 5000, package `local.grepmind.grepmind_mobile`:
+The same x86_64 APK was installed on all three dedicated Windows-host emulators and reported versionCode 5000, package `local.abashyaka.abashyaka_mobile`:
 
 | Role | AVD | ADB serial | Result |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Windows ADB's non-elevated invocation still failed to start its server handshake
 
 | Check | Result |
 |---|---|
-| Windows-host `wsl --exec bash -lc 'cd /mnt/d/grepmind-near/backend && go test -count=1 ./...'` | PASS; all reported Go packages passed. No custom integration-test DSN was supplied, so conditional database tests are not claimed as a separate PostGIS suite. The live authenticated flow used the isolated PostGIS API/database. |
+| Windows-host `wsl --exec bash -lc 'cd /mnt/d/abashyaka/backend && go test -count=1 ./...'` | PASS; all reported Go packages passed. No custom integration-test DSN was supplied, so conditional database tests are not claimed as a separate PostGIS suite. The live authenticated flow used the isolated PostGIS API/database. |
 | Windows-host WSL `flutter test --no-pub` in `apps/mobile` | PASS — 106 tests. |
 | `npm run typecheck` in `apps/admin-web` | PASS. |
 | Admin Web authenticated Playwright workflow in Windows Chrome | PASS — 1 test; scoped OTP retrieval, challenge replay denial, protected dashboard/data, role-boundary UI, navigation, logout. |

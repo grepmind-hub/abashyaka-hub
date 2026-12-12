@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Grepmind Near — Automated End-to-End Commerce, Delivery, COD & Settlement Lifecycle
+ * Abashyaka — Automated End-to-End Commerce, Delivery, COD & Settlement Lifecycle
  *
  * Exercises the entire platform lifecycle for both Grocery and Food:
  * 1. Customer Quote & Cash on Delivery (COD) Order Placement
@@ -23,7 +23,7 @@ import { readQaOtp } from './qa-otp.mjs';
 const base = process.env.QA_API_BASE || 'http://127.0.0.1:18083/api/v1';
 
 function psql(query) {
-  const cmd = `docker exec grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
+  const cmd = `docker exec abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
   return execSync(cmd, { encoding: 'utf-8' }).trim();
 }
 
@@ -499,7 +499,7 @@ async function main() {
   const runOnlyFood = args.includes('--food');
 
   console.log('========================================================================');
-  console.log('  GREPMIND NEAR — AUTOMATED END-TO-END COMMERCE & SETTLEMENT SUITE');
+  console.log('  ABASHYAKA NEAR — AUTOMATED END-TO-END COMMERCE & SETTLEMENT SUITE');
   console.log('========================================================================\n');
 
   console.log('[STEP 1] Authenticating all platform roles...');

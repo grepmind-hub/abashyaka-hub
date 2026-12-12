@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/healthcare_strings.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/theme/abashyaka_colors.dart';
+import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
 import 'package:image_picker/image_picker.dart';
 
 class MerchantHealthcareScreen extends ConsumerStatefulWidget {

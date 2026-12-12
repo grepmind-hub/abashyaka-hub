@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 /// Official Option 2 ("Commerce-A": Storefront Bar + A) vector brand mark.
 ///

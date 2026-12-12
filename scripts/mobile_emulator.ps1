@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Starts, stops, builds, and runs the Grepmind Near Android app.
+    Starts, stops, builds, and runs the Abashyaka Android app.
 .EXAMPLE
     ./scripts/mobile_emulator.ps1 -Action Start
 .EXAMPLE
@@ -18,8 +18,8 @@ param(
     [string]$ApiBaseUrl = 'http://10.0.2.2:80',
     [ValidateRange(1024,65535)][int]$AdbServerPort = 5037,
     [string]$WindowsSdk = 'D:\emulator\android-sdk',
-    [string]$WslFlutter = '/home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter',
-    [string]$WslAndroidSdk = '/home/grepmind/Android/Sdk'
+    [string]$WslFlutter = '/home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter',
+    [string]$WslAndroidSdk = '/home/abashyaka/Android/Sdk'
 )
 
 $ErrorActionPreference = 'Stop'

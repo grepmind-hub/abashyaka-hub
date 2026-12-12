@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/healthcare_strings.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
 
 /// Shared EN/OR strings for the Phase 8B local-services surface.
 ///

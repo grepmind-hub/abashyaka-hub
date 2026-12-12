@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:grepmind_mobile/main.dart';
+import 'package:abashyaka_mobile/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   apiClient.init();
-  group('Grepmind Near App Tests', () {
+  group('Abashyaka App Tests', () {
     setUp(() async {
       WidgetsFlutterBinding.ensureInitialized();
     });
@@ -16,16 +16,16 @@ void main() {
     testWidgets('App launches and shows splash screen', (
       WidgetTester tester,
     ) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
-      expect(find.byType(GrepmindNearApp), findsOneWidget);
+      expect(find.byType(AbashyakaNearApp), findsOneWidget);
     });
 
     testWidgets('Login flow - enter phone and verify OTP', (
       WidgetTester tester,
     ) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
       // Enter phone number
@@ -56,11 +56,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify home screen loads
-      expect(find.text('Welcome to Grepmind Near'), findsOneWidget);
+      expect(find.text('Welcome to Abashyaka'), findsOneWidget);
     });
 
     testWidgets('Search businesses', (WidgetTester tester) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('searchInput')));
@@ -71,7 +71,7 @@ void main() {
     });
 
     testWidgets('Service request flow', (WidgetTester tester) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('requestServiceButton')));
@@ -96,7 +96,7 @@ void main() {
     });
 
     testWidgets('Order history screen', (WidgetTester tester) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('profileTab')));
@@ -109,7 +109,7 @@ void main() {
     });
 
     testWidgets('Order tracking screen', (WidgetTester tester) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('profileTab')));
@@ -125,7 +125,7 @@ void main() {
     });
 
     testWidgets('Merchant registration', (WidgetTester tester) async {
-      await tester.pumpWidget(const ProviderScope(child: GrepmindNearApp()));
+      await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('merchantRegistrationButton')));

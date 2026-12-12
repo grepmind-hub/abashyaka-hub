@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create, track, and remove local Phase 2R.2 catalog QA fixtures.
 
-Run inside WSL with GREPMIND_QA_ADMIN_PHONE set to an authorized local admin:
+Run inside WSL with ABASHYAKA_QA_ADMIN_PHONE set to an authorized local admin:
   python3 scripts/qa/phase2r2_locality_catalog.py create
   python3 scripts/qa/phase2r2_locality_catalog.py cleanup
 
@@ -22,9 +22,9 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-API = os.environ.get("GREPMIND_QA_API", "http://localhost:8080/api/v1")
-PHONE = os.environ.get("GREPMIND_QA_ADMIN_PHONE", "")
-MANIFEST = Path(tempfile.gettempdir()) / "grepmind-near-phase2r2-qa.json"
+API = os.environ.get("ABASHYAKA_QA_API", "http://localhost:8080/api/v1")
+PHONE = os.environ.get("ABASHYAKA_QA_ADMIN_PHONE", "")
+MANIFEST = Path(tempfile.gettempdir()) / "abashyaka-phase2r2-qa.json"
 DISTRICTS = {
     "Cuttack": "02200000-0000-4000-8000-000000000001",
     "Jajpur": "02200000-0000-4000-8000-000000000002",
@@ -64,7 +64,7 @@ def request(path: str, method: str = "GET", token: str = "", body=None, data=Non
 
 def auth_token() -> str:
     if not PHONE:
-        raise RuntimeError("Set GREPMIND_QA_ADMIN_PHONE to an existing local Admin account.")
+        raise RuntimeError("Set ABASHYAKA_QA_ADMIN_PHONE to an existing local Admin account.")
     _, challenge = request("/auth/otp/request", "POST", body={"phone_e164": PHONE})
     otp = challenge.get("data", {}).get("otp_code")
     if not otp:
@@ -104,7 +104,7 @@ def png(color: tuple[int, int, int]) -> bytes:
 
 
 def upload_image(token: str, item: dict) -> dict:
-    boundary = "----GrepmindLocalQA"
+    boundary = "----AbashyakaLocalQA"
     content = png(item["color"])
     body = (
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"purpose\"\r\n\r\nqa-phase2r2\r\n"
@@ -234,12 +234,12 @@ def cleanup() -> None:
     id_sql = ",".join("'" + value.replace("'", "") + "'::uuid" for value in ids)
     key_sql = ",".join("'" + value.replace("'", "") + "'" for value in keys)
     sql = f"DELETE FROM platform_catalog_products WHERE id IN ({id_sql}); DELETE FROM media_uploads WHERE object_key IN ({key_sql}) AND purpose='qa-phase2r2';"
-    subprocess.run(["docker", "exec", "grepmind_postgres", "psql", "-v", "ON_ERROR_STOP=1", "-U", "grepmind", "-d", "grepmind_near", "-c", sql], check=True, capture_output=True, text=True)
+    subprocess.run(["docker", "exec", "abashyaka_postgres", "psql", "-v", "ON_ERROR_STOP=1", "-U", "abashyaka", "-d", "abashyaka", "-c", sql], check=True, capture_output=True, text=True)
     if keys:
         # Credentials stay inside the MinIO container environment and are not
         # printed or passed through the host process environment.
         for key in keys:
-            subprocess.run(["docker", "exec", "grepmind_minio", "sh", "-lc", f'mc alias set qa-local http://localhost:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && mc rm --force "qa-local/${{S3_BUCKET:-grepmind-near}}/{key}" >/dev/null'], check=True, capture_output=True, text=True)
+            subprocess.run(["docker", "exec", "abashyaka_minio", "sh", "-lc", f'mc alias set qa-local http://localhost:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && mc rm --force "qa-local/${{S3_BUCKET:-abashyaka}}/{key}" >/dev/null'], check=True, capture_output=True, text=True)
     MANIFEST.unlink()
     print(f"Removed {len(ids)} QA products and {len(keys)} QA images; manifest deleted.")
 

@@ -1,4 +1,4 @@
-# Grepmind Near — End-to-End UI & Platform Automation Suite Report
+# Abashyaka — End-to-End UI & Platform Automation Suite Report
 
 **Execution Timestamp**: 2026-11-15T12:36:57.530Z  
 **Target API**: `http://127.0.0.1:18083/api/v1`  
@@ -29,7 +29,7 @@
 | **TC-03** | Food Platform Order with UPI Payment & Dual-Code Delivery | ❌ FAIL | 0.65s | No delivery offer generated for food job 9aa08293-07bd-415f-80f6-269f25884419 |
 | **TC-04** | Grocery Platform Order with COD Payment & Dual-Code Delivery | ❌ FAIL | 0.55s | No delivery offer generated for grocery job 878ffa11-3119-46d0-84cb-b5f6e7900e00 |
 | **TC-05** | Rider COD Remittance & Settlement Double-Entry Ledger Verification | ❌ FAIL | 0.16s | Remit submission failed: null |
-| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 0.11s | capturedEmulators: ``, evidenceDir: `/mnt/d/grepmind-near/reports/evidence` |
+| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 0.11s | capturedEmulators: ``, evidenceDir: `/mnt/d/abashyaka/reports/evidence` |
 
 ---
 
@@ -91,7 +91,7 @@
 
 ## 5. Screen Capture Evidence
 
-Evidence captured under `/mnt/d/grepmind-near/reports/evidence`:
+Evidence captured under `/mnt/d/abashyaka/reports/evidence`:
 - `customer_live.png`: Customer Home / Orders view
 - `merchant_live.png`: Merchant Workspace & Catalog
 - `rider_live.png`: Rider Dashboard & Active Delivery view

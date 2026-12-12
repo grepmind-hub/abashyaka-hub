@@ -1,7 +1,7 @@
 # ABASHYAKA — PHASE 03B ACCEPTANCE REPORT
 ## Order Dispatch, Pickup & Delivery Handover Acceptance
 
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Date**: 19 November 2026  
 **Status**: **PASS (Isolated QA Verified & 3-Emulator Validated)**  
@@ -27,8 +27,8 @@ The debug APK candidate was built under WSL with the isolated QA environment def
 
 ```
 Build Command: flutter build apk --debug --no-pub --target-platform android-x64 --build-number=9102 --dart-define=API_BASE_URL=http://10.0.2.2:18083 --dart-define=QA_OTP_AUTOMATION=true
-Package: local.grepmind.grepmind_mobile
-APK Path: D:\grepmind-near\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk
+Package: local.abashyaka.abashyaka_mobile
+APK Path: D:\abashyaka\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk
 SHA-256: E832E1F83F491668D0BAAB46851D34328914918B622C86BFBBDF722CBABC4EBF
 ```
 

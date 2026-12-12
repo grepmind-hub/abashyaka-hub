@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly api_container="grepmind_3e_qa_api"
-readonly db_container="grepmind_3e_qa_db"
-readonly network="grepmind_3e_qa_net"
-readonly image="grepmind-near:phase3e-qa"
+readonly api_container="abashyaka_3e_qa_api"
+readonly db_container="abashyaka_3e_qa_db"
+readonly network="abashyaka_3e_qa_net"
+readonly image="abashyaka:phase3e-qa"
 readonly root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 [[ "$(docker inspect -f '{{.Name}}' "$db_container" 2>/dev/null || true)" == "/$db_container" ]] || {
@@ -26,8 +26,8 @@ umask 077
 env_file="$(mktemp /tmp/phase3e-api-env.XXXXXX)"
 trap 'rm -f "$env_file"' EXIT
 docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$api_container" >"$env_file"
-grep -qx 'DB_HOST=grepmind_3e_qa_db' "$env_file" || { echo "Refusing: API DB host is not isolated QA." >&2; exit 2; }
-grep -qx 'DB_NAME=grepmind_3e_qa' "$env_file" || { echo "Refusing: API database is not isolated QA." >&2; exit 2; }
+grep -qx 'DB_HOST=abashyaka_3e_qa_db' "$env_file" || { echo "Refusing: API DB host is not isolated QA." >&2; exit 2; }
+grep -qx 'DB_NAME=abashyaka_3e_qa' "$env_file" || { echo "Refusing: API database is not isolated QA." >&2; exit 2; }
 
 docker build --target api -t "$image" "$root/backend"
 docker rm -f "$api_container" >/dev/null

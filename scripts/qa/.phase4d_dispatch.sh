@@ -7,7 +7,7 @@ auth(){
   req=$(curl -fsS -w '\n%{http_code}' "$api/auth/otp/request" -H 'Content-Type: application/json' -d "{\"phone_e164\":\"$phone\"}")
   status=${req##*$'\n'}; req=${req%$'\n'*}
   [[ "$status" == 202 ]] || { printf 'otp_request_failed phone_suffix=%s status=%s\n' "${phone: -3}" "$status" >&2; return 1; }
-  otp=$(bash scripts/qa/phase4c-read-otp.sh grepmind_4c_qa_api "$phone")
+  otp=$(bash scripts/qa/phase4c-read-otp.sh abashyaka_4c_qa_api "$phone")
   reply=$(printf '{"phone_e164":"%s","otp_code":"%s"}' "$phone" "$otp" | curl -fsS "$api/auth/otp/verify" -H 'Content-Type: application/json' --data-binary @-)
   unset otp req
   token=$(jq -r '.data.access_token // empty' <<<"$reply"); unset reply

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/screens/onboarding_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_logo_mark.dart';
+import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
 
 /// Screen 2 of the Abashyaka Merchant App Collection:
 /// "Grow Your Business with Abashyaka"

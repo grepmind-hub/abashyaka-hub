@@ -26,7 +26,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400 dark:border-slate-800">
-        © {new Date().getFullYear()} Abashyaka · Grepmind. Made for neighbourhoods in Odisha.
+        © {new Date().getFullYear()} Abashyaka · Abashyaka. Made for neighbourhoods in Odisha.
       </div>
     </footer>
   );

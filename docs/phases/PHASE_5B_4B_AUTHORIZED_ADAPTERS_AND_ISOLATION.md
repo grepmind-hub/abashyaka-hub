@@ -50,12 +50,12 @@ Implemented in `backend/internal/qafixtures/isolation.go`. The orchestrator reje
 ```
 [Target Verification]
   ├── APP_ENV in ["qa", "test"] (rejects "production", "shared", "dev", "")
-  ├── Database name matches explicit allowlist: ["grepmind_3e_qa", "grepmind_qa", "grepmind_test"]
-  │     └── Rejects: "grepmind_near", "grepmind_prod", "grepmind_production", "grepmind_shared", "grepmind_development", "near_live"
+  ├── Database name matches explicit allowlist: ["abashyaka_3e_qa", "abashyaka_qa", "abashyaka_test"]
+  │     └── Rejects: "abashyaka", "abashyaka_prod", "abashyaka_production", "abashyaka_shared", "abashyaka_development", "near_live"
   ├── Database host loopback-bound (127.0.0.1 / localhost)
   ├── Host container inspected:
   │     ├── Container name contains "qa" or "test"
-  │     ├── Exclusively connected to isolated network ("grepmind_qa_network", "grepmind_3e_default", "bridge")
+  │     ├── Exclusively connected to isolated network ("abashyaka_qa_network", "abashyaka_3e_default", "bridge")
   │     └── NO persistent volume mounts (must be tmpfs, anonymous, or ephemeral QA bind mounts)
   └── Required schema verification:
         └── Checks existence of authoritative tables: `users`, `businesses`, `customer_orders`, `platform_orders`, `delivery_jobs`, `merchant_payable_ledgers`, `rider_earning_entries`, `cod_collections`, `bank_beneficiaries`, `payout_settlement_batches`, `payout_transfers`
@@ -211,7 +211,7 @@ A comprehensive test suite in `backend/internal/qafixtures/` validates isolation
 === RUN   TestSensitiveAssignmentsRedacted
 --- PASS: TestSensitiveAssignmentsRedacted (0.00s)
 PASS
-ok  	grepmind-near/backend/internal/qafixtures	0.013s
+ok  	abashyaka/backend/internal/qafixtures	0.013s
 ```
 
 ### Coverage Highlights
@@ -245,4 +245,4 @@ Phase 5B.4B is **COMPLETE and PASS** for its authorized scope:
 - **What was completed**: Workflow adapters, authoritative isolation checks, synthetic identity plan, scenario integration, mock validation suite, and CLI compilation/dry-run verification.
 - **What was NOT done**: No live databases were modified; no financial fixtures were created; no live orders or payments were processed; no live settlement records were inserted; no migrations were applied; no commits or pushes were made.
 - **Phase 5B Status**: Remains **PARTIAL**.
-- **Recommended Next Phase**: **Phase 5B.4C — Controlled QA Execution**, which must be explicitly authorized to run against verified isolated QA services (`grepmind_3e_qa_db` and `grepmind_4c_qa_api`) before final Android UI validation in Phase 5B.5.
+- **Recommended Next Phase**: **Phase 5B.4C — Controlled QA Execution**, which must be explicitly authorized to run against verified isolated QA services (`abashyaka_3e_qa_db` and `abashyaka_4c_qa_api`) before final Android UI validation in Phase 5B.5.

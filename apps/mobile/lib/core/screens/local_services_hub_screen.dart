@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/customer_preferences.dart';
-import 'package:grepmind_mobile/core/l10n/service_strings.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/search_results_screen.dart';
-import 'package:grepmind_mobile/core/screens/universal_search_screen.dart';
-import 'package:grepmind_mobile/core/screens/service_detail_screen.dart';
-import 'package:grepmind_mobile/core/screens/service_pro_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
+import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/search_results_screen.dart';
+import 'package:abashyaka_mobile/core/screens/universal_search_screen.dart';
+import 'package:abashyaka_mobile/core/screens/service_detail_screen.dart';
+import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
 
 /// Phase 8B Local Services hub (Screen 1 reference).
 ///

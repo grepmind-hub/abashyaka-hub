@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/data/category_listings_data.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/business_card.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/core/screens/business_detail_screen.dart';
-import 'package:grepmind_mobile/core/screens/service_pro_screen.dart';
-import 'package:grepmind_mobile/core/screens/nearby_map_screen.dart';
+import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/business_card.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
+import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
+import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
 
 /// Screen 9: Search & Filter Results
 /// Designed according to Abashyaka Premium UI Standard:

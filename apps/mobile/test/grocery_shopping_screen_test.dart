@@ -2,18 +2,18 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/providers/cart_provider.dart';
-import 'package:grepmind_mobile/core/providers/local_listings_provider.dart';
-import 'package:grepmind_mobile/core/screens/categories_screen.dart';
-import 'package:grepmind_mobile/core/screens/category_destination.dart';
-import 'package:grepmind_mobile/core/screens/checkout_review_screen.dart';
-import 'package:grepmind_mobile/core/screens/grocery_shopping_screen.dart';
-import 'package:grepmind_mobile/core/screens/nearby_map_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/main.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
+import 'package:abashyaka_mobile/core/providers/local_listings_provider.dart';
+import 'package:abashyaka_mobile/core/screens/categories_screen.dart';
+import 'package:abashyaka_mobile/core/screens/category_destination.dart';
+import 'package:abashyaka_mobile/core/screens/checkout_review_screen.dart';
+import 'package:abashyaka_mobile/core/screens/grocery_shopping_screen.dart';
+import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/main.dart';
 
 class _Locality extends LocationNotifier {
   _Locality() {

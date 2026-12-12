@@ -89,7 +89,7 @@ Key test areas verified:
 
 ## 6. Build Artifact Verification
 
-- **Package:** `local.grepmind.grepmind_mobile`
+- **Package:** `local.abashyaka.abashyaka_mobile`
 - **Build Mode:** Debug APK
 - **APK Path:** `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`
 - **SHA-256 Checksum:** `24b4ca518449abffa472ce99f9d8ee9be18c97ddcb00a913e8800862a921e889`

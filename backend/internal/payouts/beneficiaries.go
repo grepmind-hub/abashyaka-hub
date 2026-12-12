@@ -36,7 +36,7 @@ func getEncryptionKeys(env string) ([]byte, string, map[string][]byte, error) {
 		if !isQAEnv(env) {
 			return nil, "", nil, errors.New("PAYOUT_BENEFICIARY_ENCRYPTION_KEY must be configured (>= 32 bytes) outside QA/test")
 		}
-		k1 = "grepmind_qa_bene_aes_enc_key_32b"
+		k1 = "abashyaka_qa_bene_aes_enc_key_32b"
 	}
 	historical["v1"] = []byte(k1[:32])
 
@@ -61,7 +61,7 @@ func getLookupKey(env string) ([]byte, error) {
 		return nil, errors.New("PAYOUT_BENEFICIARY_LOOKUP_KEY must be configured (>= 32 bytes) outside QA/test")
 	}
 	// Deterministic 32-byte fallback key for isolated QA only
-	return []byte("grepmind_qa_bene_hmac_lookup_32b"), nil
+	return []byte("abashyaka_qa_bene_hmac_lookup_32b"), nil
 }
 
 func encryptAccountNumber(env, plaintext string) ([]byte, error) {

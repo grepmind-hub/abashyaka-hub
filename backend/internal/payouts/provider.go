@@ -41,7 +41,7 @@ type BeneficiaryValidationResult struct {
 }
 
 type TransferRequest struct {
-	TransferID     string // Grepmind internal UUID
+	TransferID     string // Abashyaka internal UUID
 	AttemptNumber  int
 	IdempotencyKey string
 	BeneficiaryID  string

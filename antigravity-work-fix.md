@@ -1,6 +1,6 @@
-# Antigravity Work & Fix Reference Guide — Grepmind Near
+# Antigravity Work & Fix Reference Guide — Abashyaka
 
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Active Branch**: `dev-antigravity`  
 **Current Milestone**: Phase 4E.2 (PASS), Phase 4E.3 (PASS — Gate G3 CLOSED), Phase 4E.4 Gate G4-B (PASS — Gate G4-B CLOSED)  
 **Acceptance Date**: 14 November 2026  
@@ -42,7 +42,7 @@ All test identities are synthetic, allowlisted QA numbers. No real SMS or produc
 
 ### Fix 1: Subshell Freezes in Windows Host PowerShell (`wsl.exe --exec`)
 - **Root Cause**: Running `wsl.exe --exec bash -lc <command>` from Windows PowerShell 5.1/7 would hang indefinitely due to stdin pipe inheritance issues when executing nested subshells.
-- **Fix**: Standardized all invocation to `wsl.exe -d Ubuntu -- bash -lc "<command>"` across [`scripts/qa/auth-otp-02-windows-ui.ps1`](file:///d:/grepmind-near/scripts/qa/auth-otp-02-windows-ui.ps1) and [`scripts/qa/auth-otp-02-admin-playwright.ps1`](file:///d:/grepmind-near/scripts/qa/auth-otp-02-admin-playwright.ps1).
+- **Fix**: Standardized all invocation to `wsl.exe -d Ubuntu -- bash -lc "<command>"` across [`scripts/qa/auth-otp-02-windows-ui.ps1`](file:///d:/abashyaka/scripts/qa/auth-otp-02-windows-ui.ps1) and [`scripts/qa/auth-otp-02-admin-playwright.ps1`](file:///d:/abashyaka/scripts/qa/auth-otp-02-admin-playwright.ps1).
 
 ### Fix 2: Stale Delivery Offers Blocking Dispatch
 - **Root Cause**: The Rider dispatch service allows only one active pending offer per rider at a time. Leftover fixture jobs from earlier test runs held stale offers in state `offered`, causing new orders to trigger `no_rider_available`.
@@ -50,12 +50,12 @@ All test identities are synthetic, allowlisted QA numbers. No real SMS or produc
 
 ### Fix 3: QA OTP Allowlist Expansion
 - **Root Cause**: The QA API and OTP Inbox rejected OTP requests for new phone numbers outside the predefined fixture set.
-- **Fix**: Updated [`scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh`](file:///d:/grepmind-near/scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh) allowlist to include:
+- **Fix**: Updated [`scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh`](file:///d:/abashyaka/scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh) allowlist to include:
   `+919990000171,+919990000172,+919990000173,+919990000174,+919990000175,+919990000176,+919990000177,+919990000181,+919990000182,+919990000183`.
 
 ### Fix 4: Sandbox Payment Simulation Security Boundary (`PAYMENT_SANDBOX_QA_USER_IDS`)
-- **Root Cause**: In [`backend/internal/payments/refunds.go:636`](file:///d:/grepmind-near/backend/internal/payments/refunds.go#L636), `SimulatePaymentOutcome` strictly verifies `sandboxSimulationAllowed(userID)` against the `PAYMENT_SANDBOX_QA_USER_IDS` environment variable. Customer Priyanka Mishra's user ID was rejected with `404 NOT_FOUND` during sandbox payment simulation.
-- **Fix**: Updated [`scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh`](file:///d:/grepmind-near/scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh) to inject:
+- **Root Cause**: In [`backend/internal/payments/refunds.go:636`](file:///d:/abashyaka/backend/internal/payments/refunds.go#L636), `SimulatePaymentOutcome` strictly verifies `sandboxSimulationAllowed(userID)` against the `PAYMENT_SANDBOX_QA_USER_IDS` environment variable. Customer Priyanka Mishra's user ID was rejected with `404 NOT_FOUND` during sandbox payment simulation.
+- **Fix**: Updated [`scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh`](file:///d:/abashyaka/scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh) to inject:
   `PAYMENT_SANDBOX_QA_USER_IDS=3e000000-0000-4000-8000-000000000001,4e300000-0000-4000-8000-000000000001`. Re-attached API container.
 
 ### Fix 5: Merchant Direct Store Catalog Mapping
@@ -101,31 +101,31 @@ Execute inside WSL or via PowerShell wrapper:
 
 ```bash
 # Place Cash on Delivery (COD) Grocery Order
-wsl -d Ubuntu -- bash /mnt/d/grepmind-near/scripts/qa/run-grocery-order.sh cash_on_delivery
+wsl -d Ubuntu -- bash /mnt/d/abashyaka/scripts/qa/run-grocery-order.sh cash_on_delivery
 
 # Place Sandbox UPI Prepaid Grocery Order
-wsl -d Ubuntu -- bash /mnt/d/grepmind-near/scripts/qa/run-grocery-order.sh upi
+wsl -d Ubuntu -- bash /mnt/d/abashyaka/scripts/qa/run-grocery-order.sh upi
 ```
 
 ### D. Verify Orders & Financial Ledgers in PostgreSQL
 ```bash
 # Check Order Status & Payment Status
-wsl -d Ubuntu -- docker exec -i grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -c \
+wsl -d Ubuntu -- docker exec -i abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -c \
   "SELECT reference_code, status, payment_method, payment_status, grand_total, created_at FROM customer_orders ORDER BY created_at DESC LIMIT 5;"
 
 # Check Balanced Double-Entry Financial Journals
-wsl -d Ubuntu -- docker exec -i grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -c \
+wsl -d Ubuntu -- docker exec -i abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -c \
   "SELECT j.id, j.source_type, j.source_event, a.account_code, p.side, p.amount_minor FROM financial_journals j JOIN financial_postings p ON p.journal_id = j.id JOIN financial_accounts a ON a.id = p.account_id ORDER BY j.created_at DESC LIMIT 6;"
 
 # Verify Zero Automatic Merchant Payable Posting Invariant
-wsl -d Ubuntu -- docker exec -i grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -c \
+wsl -d Ubuntu -- docker exec -i abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -c \
   "SELECT count(*) FROM merchant_payable_snapshots WHERE business_id = '4e300000-0000-4000-8000-000000000101';"
 ```
 
 ### E. Re-attach QA OTP Reader & API Container
 If containers are restarted or allowlists change:
 ```bash
-wsl -d Ubuntu -- bash /mnt/d/grepmind-near/scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh
+wsl -d Ubuntu -- bash /mnt/d/abashyaka/scripts/qa/auth-otp-01-e2e-r2-attach-reader.sh
 ```
 
 ---
@@ -149,8 +149,8 @@ wsl -d Ubuntu -- bash /mnt/d/grepmind-near/scripts/qa/auth-otp-01-e2e-r2-attach-
 - **Capture Journal**: Journal `f33b1b4f-e093-4c87-8567-66d6e424d432` posted with:
   - Debit `qa_provider_clearing`: 28000 INR
   - Credit `qa_customer_receipts_unapplied`: 28000 INR
-- **Merchant Workflow**: Displayed `Sandbox UPI: Payment verified by Grepmind backend`. Advanced to ready; issued pickup code `03446961`.
-- **Rider Workflow**: Offer explicitly marked `UPI · verified by Grepmind`. Pickup verified with code `03446961`.
+- **Merchant Workflow**: Displayed `Sandbox UPI: Payment verified by Abashyaka backend`. Advanced to ready; issued pickup code `03446961`.
+- **Rider Workflow**: Offer explicitly marked `UPI · verified by Abashyaka`. Pickup verified with code `03446961`.
 - **Customer Handover**: Customer displayed delivery code `76390647`. Rider entered code; order completed immediately without cash collection prompt.
 - **Reconciliation**:
   - `status`: `delivered`, `payment_status`: `paid`.
@@ -220,21 +220,21 @@ Attempting `POST /api/v1/admin/finance/orders/{orderId}/accrue-payable` across n
 
 ### Active Container & Service Inventory
 1. **Retained Isolated QA Containers**:
-   - `grepmind_3e_qa_db` (`127.0.0.1:55432->5432/tcp`): Tmpfs PostGIS isolated database with Phase 4E.2 test data.
-   - `grepmind_4c_qa_api` (`127.0.0.1:18083->8080/tcp`): QA API service.
-   - `grepmind_4c_qa_otp_inbox` (`127.0.0.1:18085->8090/tcp`): Challenge-bound QA OTP reader.
-   - `grepmind_4c_qa_admin` (`127.0.0.1:3302->3000/tcp`): Admin Web QA portal.
-   - `grepmind_4c_qa_merchant` (`127.0.0.1:3301->3001/tcp`): Merchant Web QA portal.
-   - `grepmind_4c_qa_minio` (`9000/tcp`): QA object storage.
+   - `abashyaka_3e_qa_db` (`127.0.0.1:55432->5432/tcp`): Tmpfs PostGIS isolated database with Phase 4E.2 test data.
+   - `abashyaka_4c_qa_api` (`127.0.0.1:18083->8080/tcp`): QA API service.
+   - `abashyaka_4c_qa_otp_inbox` (`127.0.0.1:18085->8090/tcp`): Challenge-bound QA OTP reader.
+   - `abashyaka_4c_qa_admin` (`127.0.0.1:3302->3000/tcp`): Admin Web QA portal.
+   - `abashyaka_4c_qa_merchant` (`127.0.0.1:3301->3001/tcp`): Merchant Web QA portal.
+   - `abashyaka_4c_qa_minio` (`9000/tcp`): QA object storage.
 2. **Stopped Disposable Containers**:
-   - `grepmind_4e2_runtime_api` (Exited 0): Preserved batch artifact.
-   - `grepmind_4c_qa_otp_inbox_stale_20261113` (Exited 2): Stale OTP runner.
-   - `grepmind_4c_qa_api_previous` (Exited 0): Stale QA API container.
+   - `abashyaka_4e2_runtime_api` (Exited 0): Preserved batch artifact.
+   - `abashyaka_4c_qa_otp_inbox_stale_20261113` (Exited 2): Stale OTP runner.
+   - `abashyaka_4c_qa_api_previous` (Exited 0): Stale QA API container.
 3. **Preserved Standard Dev Services (Shared Environment Protected)**:
-   - `grepmind_api` (`8080`), `grepmind_postgres` (`5432`), `grepmind_admin_web` (`3000`), `grepmind_merchant_web` (`3001`), `grepmind_nginx` (`80`), `grepmind_minio` (`9000-9001`), `grepmind_worker`: All running untouched; zero migrations applied to shared development database.
+   - `abashyaka_api` (`8080`), `abashyaka_postgres` (`5432`), `abashyaka_admin_web` (`3000`), `abashyaka_merchant_web` (`3001`), `abashyaka_nginx` (`80`), `abashyaka_minio` (`9000-9001`), `abashyaka_worker`: All running untouched; zero migrations applied to shared development database.
 
 ### Device & APK Verification Identity
-- **Package**: `local.grepmind.grepmind_mobile`
+- **Package**: `local.abashyaka.abashyaka_mobile`
 - **versionCode**: `8008`
 - **versionName**: `1.0.0`
 - **SHA-256**: `46E2D48982F743170D41A05025A1F6A00FBC2445C9B415F50801FBD17FE20074`
@@ -255,7 +255,7 @@ Attempting `POST /api/v1/admin/finance/orders/{orderId}/accrue-payable` across n
 
 ### A. Additive Migration 038
 - **File**: `backend/migrations/038_cancellation_return_refund_safeguards.sql`
-- **Applied to**: `grepmind_3e_qa_db` isolated PostGIS container.
+- **Applied to**: `abashyaka_3e_qa_db` isolated PostGIS container.
 - **Trigger Replacement**: Replaces trigger function `prevent_paid_platform_order_cancellation()` on `customer_orders` without modifying historic Migration 032.
 - **Enforced Invariants**:
   1. **Pre-pickup cancellation only**: Blocks `NEW.status = 'cancelled'` if delivery job has `execution_state IN ('picked_up', 'en_route', 'delivered', 'returned')`.
@@ -264,7 +264,7 @@ Attempting `POST /api/v1/admin/finance/orders/{orderId}/accrue-payable` across n
 
 ### B. `CancelOrder` Service Implementation
 - **File**: `backend/internal/operations/service.go`
-- **Container Build & Deploy**: Compiled with `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/api ./cmd/api`, deployed to `grepmind_4c_qa_api:/bin/api`.
+- **Container Build & Deploy**: Compiled with `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/api ./cmd/api`, deployed to `abashyaka_4c_qa_api:/bin/api`.
 - **Workflow**:
   1. Atomically locks order (`SELECT ... FOR UPDATE`).
   2. Restricts cancellation to pre-pickup statuses: `placed`, `accepted`, `confirmed`, `preparing`, `ready_for_pickup`.
@@ -280,7 +280,7 @@ Automated suite: `scripts/qa/run-phase4e3-validation.sh` (`scripts/qa/phase4e3-v
 
 ```bash
 # Executed via WSL in repository root:
-wsl bash -lc "cd /mnt/d/grepmind-near && ./scripts/qa/run-phase4e3-validation.sh"
+wsl bash -lc "cd /mnt/d/abashyaka && ./scripts/qa/run-phase4e3-validation.sh"
 ```
 
 **Results (Exit Code 0 — ALL PASS)**:
@@ -311,7 +311,7 @@ Automated script: `scripts/qa/run-phase4e3-closure-checks.sh` (`scripts/qa/phase
 
 ```bash
 # Executed via WSL in repository root:
-wsl --exec bash -c "cd /mnt/d/grepmind-near && ./scripts/qa/run-phase4e3-closure-checks.sh"
+wsl --exec bash -c "cd /mnt/d/abashyaka && ./scripts/qa/run-phase4e3-closure-checks.sh"
 ```
 
 ### Check 1: Migration 038 Authorization Boundary & Anti-Forgery
@@ -387,11 +387,11 @@ Automated script: `scripts/qa/run-phase4e4-g4b-validation.sh` (`scripts/qa/phase
 
 ```bash
 # Executed via WSL in repository root:
-wsl --exec bash -c "cd /mnt/d/grepmind-near && ./scripts/qa/run-phase4e4-g4b-validation.sh"
+wsl --exec bash -c "cd /mnt/d/abashyaka && ./scripts/qa/run-phase4e4-g4b-validation.sh"
 ```
 
 ### A. Architectural & Financial Deliverables
-- **Additive Migrations Applied to QA DB (`grepmind_3e_qa_db`)**:
+- **Additive Migrations Applied to QA DB (`abashyaka_3e_qa_db`)**:
   - `backend/migrations/039_payout_beneficiaries_and_transfers.sql`:
     - `bank_beneficiaries`: AES-GCM envelope encryption (`account_number_encrypted`), keyed HMAC-SHA256 (`account_number_hmac`), masked read API (`XXXXXXXX1098`), auto-invalidation on detail modification, penny-drop verification status.
     - `bank_beneficiary_audit_events`: Immutable audit trail for beneficiary registration and verification.
@@ -483,7 +483,7 @@ Execution Date: 14 November 2026
 | **Check 2** | **Contradictory Provider Events** | **PASS** | **2.1 Stale Failure after Success**: Quarantined (`processing_state = 'quarantined'`), transfer preserved as `succeeded`.<br>**2.2 Late Success after Failure**: Quarantined (`processing_state = 'quarantined'`), transfer preserved as `failed`.<br>**2.3 Duplicate Reversal**: Marked duplicate (`processing_state = 'duplicate'`), zero duplicate journals posted.<br>**2.4 Unknown Provider Event**: Quarantined (`processing_state = 'quarantined'`).<br>**2.5 Timeout followed by Late Success**: Processed (`processing_state = 'processed'`), transfer transitioned `reconciliation_required` -> `succeeded`, disbursement journal posted. |
 | **Check 3** | **Production & Staging Fail-Closed** | **PASS** | Database schema constraint `financial_feature_config_check` strictly rejects `real_money_enabled = true` at DB engine level. `DisabledProductionProvider` unit tests passed in both `production` and `staging` environments. Config flags restored safely (`real_money_enabled = false`, `payout_enabled = false`). |
 | **Check 4** | **Beneficiary Security & Key Rotation** | **PASS** | Merchant, Rider, and Admin read endpoints return masked account (`XXXXXXXX4567`) and zero plaintext. Audit trail metadata logs only masked accounts and IFSC. Modifying bank details automatically deactivated previous beneficiary (`status = 'deactivated'`). AES-GCM key rotation (`v1:`, `v2:`) and historical ciphertext decryption verified (`TestKeyRotationAndHistoricalDecryption` PASS). |
-| **Check 5** | **Fresh Migration Reproducibility** | **PASS** | Applied migrations 001 to 040 sequentially on disposable database `grepmind_fresh_mig_test`. Exactly 108 tables matched `grepmind_3e_qa`. All indexes (`merchant_payable_active_allocation_idx`, `rider_earning_active_allocation_idx`) and triggers (`payout_provider_events_immutable`, `bank_beneficiary_audit_immutable`) verified. Database dropped cleanly. |
+| **Check 5** | **Fresh Migration Reproducibility** | **PASS** | Applied migrations 001 to 040 sequentially on disposable database `abashyaka_fresh_mig_test`. Exactly 108 tables matched `abashyaka_3e_qa`. All indexes (`merchant_payable_active_allocation_idx`, `rider_earning_active_allocation_idx`) and triggers (`payout_provider_events_immutable`, `bank_beneficiary_audit_immutable`) verified. Database dropped cleanly. |
 
 ### Hardening Verification Summary Table
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/screen_illustration_card.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/screens/service_request_status_screen.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/screen_illustration_card.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
 
 /// Screen 15: Appointment Slot Scheduler.
 ///
@@ -233,7 +233,7 @@ class _BookingSchedulerScreenState
       ].join('\n');
 
       String? createdId;
-      // Live API booking call to Grepmind Near backend
+      // Live API booking call to Abashyaka backend
       try {
         final res = await apiClient.post(
           '/businesses/$bizId/requests',

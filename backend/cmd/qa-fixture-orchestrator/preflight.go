@@ -15,11 +15,11 @@ import (
 )
 
 const (
-	apiName      = "grepmind_4c_qa_api"
-	inboxName    = "grepmind_4c_qa_otp_inbox"
-	dbName       = "grepmind_3e_qa_db"
-	qaNetwork    = "grepmind_3e_qa_net"
-	databaseName = "grepmind_3e_qa"
+	apiName      = "abashyaka_4c_qa_api"
+	inboxName    = "abashyaka_4c_qa_otp_inbox"
+	dbName       = "abashyaka_3e_qa_db"
+	qaNetwork    = "abashyaka_3e_qa_net"
+	databaseName = "abashyaka_3e_qa"
 	apiOrigin    = "http://127.0.0.1:18083"
 	inboxOrigin  = "http://127.0.0.1:18085"
 )

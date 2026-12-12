@@ -25,7 +25,7 @@ func TestBuildPlanIsDeterministicAndNonMutating(t *testing.T) {
 }
 
 func TestValidateExecutionRequiresExplicitQAIsolation(t *testing.T) {
-	base := IsolationEvidence{AppEnv: "qa", DatabaseName: "grepmind_fixture_qa", DatabaseContainer: "grepmind_fixture_qa_db", ContainerRunning: true, ContainerImage: "postgres:16", AttachedNetworks: []string{"grepmind_fixture_qa_net"}, ExpectedQANetwork: "grepmind_fixture_qa_net", DatabaseNameMatches: true, ProviderMode: "fake", SyntheticActorsOnly: true}
+	base := IsolationEvidence{AppEnv: "qa", DatabaseName: "abashyaka_fixture_qa", DatabaseContainer: "abashyaka_fixture_qa_db", ContainerRunning: true, ContainerImage: "postgres:16", AttachedNetworks: []string{"abashyaka_fixture_qa_net"}, ExpectedQANetwork: "abashyaka_fixture_qa_net", DatabaseNameMatches: true, ProviderMode: "fake", SyntheticActorsOnly: true}
 	if err := ValidateExecution(base, false, true); err == nil {
 		t.Fatal("execute flag should be required")
 	}
@@ -50,13 +50,13 @@ func TestExecutionEnvironmentGuardFailsClosedWithoutLiveEvidence(t *testing.T) {
 }
 
 func TestValidateExecutionRejectsUnsafeTargetsAndFlags(t *testing.T) {
-	base := IsolationEvidence{AppEnv: "qa", DatabaseName: "grepmind_fixture_qa", DatabaseContainer: "grepmind_fixture_qa_db", ContainerRunning: true, ContainerImage: "postgres:16", AttachedNetworks: []string{"grepmind_fixture_qa_net"}, ExpectedQANetwork: "grepmind_fixture_qa_net", DatabaseNameMatches: true, ProviderMode: "fake", SyntheticActorsOnly: true}
+	base := IsolationEvidence{AppEnv: "qa", DatabaseName: "abashyaka_fixture_qa", DatabaseContainer: "abashyaka_fixture_qa_db", ContainerRunning: true, ContainerImage: "postgres:16", AttachedNetworks: []string{"abashyaka_fixture_qa_net"}, ExpectedQANetwork: "abashyaka_fixture_qa_net", DatabaseNameMatches: true, ProviderMode: "fake", SyntheticActorsOnly: true}
 	tests := []struct {
 		name   string
 		change func(*IsolationEvidence)
 	}{
 		{"production env", func(e *IsolationEvidence) { e.AppEnv = "production" }},
-		{"shared database", func(e *IsolationEvidence) { e.DatabaseName = "grepmind_shared" }},
+		{"shared database", func(e *IsolationEvidence) { e.DatabaseName = "abashyaka_shared" }},
 		{"identity mismatch", func(e *IsolationEvidence) { e.DatabaseNameMatches = false }},
 		{"persistent mount", func(e *IsolationEvidence) { e.PersistentMounts = 1 }},
 		{"network leak", func(e *IsolationEvidence) { e.AttachedNetworks = append(e.AttachedNetworks, "bridge") }},

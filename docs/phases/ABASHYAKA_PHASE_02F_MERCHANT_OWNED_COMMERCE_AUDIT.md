@@ -3,7 +3,7 @@
 
 **Document Reference**: `docs/phases/ABASHYAKA_PHASE_02F_MERCHANT_OWNED_COMMERCE_AUDIT.md`  
 **Date**: 19 November 2026  
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Status**: **AUDIT COMPLETE — PROPOSAL PENDING OPERATOR APPROVAL (READ-ONLY)**  
 **Role**: Principal Go Commerce Architect, Flutter Architect, PostgreSQL Engineer, and Marketplace Security Reviewer  
@@ -23,7 +23,7 @@ Phase 02F is a **strictly read-only architectural, database, security, and compa
 
 ## 2. Existing Commerce Audit: Model A vs. Model B
 
-The Grepmind Near codebase currently possesses two distinct commerce architectures that operate side-by-side:
+The Abashyaka codebase currently possesses two distinct commerce architectures that operate side-by-side:
 
 ```
 +-------------------------------------------------------------------------------------------------------------------------+
@@ -34,7 +34,7 @@ The Grepmind Near codebase currently possesses two distinct commerce architectur
 | Primary Tables           | platform_catalog_products,                        | businesses,                              |
 |                          | platform_catalog_variants,                        | products,                                |
 |                          | platform_partner_product_mappings                 | business_hours, business_categories      |
-| Product Ownership        | Grepmind Platform (Central standardized SKU/bar)  | Individual Local Business / Store Owner  |
+| Product Ownership        | Abashyaka Platform (Central standardized SKU/bar)  | Individual Local Business / Store Owner  |
 | Price Authority          | Platform price revision + partner supply price    | Merchant-set selling price (products.price)|
 | Merchant Identity        | Secondary (hidden partner assigned server-side)   | Primary (restaurant / shop front & center|
 | Cart Architecture        | platformCartProvider (scoped to locality/vertical)| cartProvider (scoped to businessId)      |

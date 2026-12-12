@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-container_name="grepmind_4e2_qa_$$"
-database_name="grepmind_4e2_${$}_qa"
+container_name="abashyaka_4e2_qa_$$"
+database_name="abashyaka_4e2_${$}_qa"
 created=false
 cleanup() {
   if [[ "$created" == true ]]; then
@@ -52,7 +52,7 @@ db_name="$(docker exec "$container_name" psql -U qa4e2 -d "$database_name" -Atc 
 [[ "$db_name" == *_qa ]] || { printf 'Database name is not isolated QA: %s\n' "$db_name" >&2; exit 1; }
 
 cd "$repo_root/backend"
-unset TEST_DATABASE_DSN TEST_DATABASE_URL GREPMIND_TEST_DATABASE_URL
+unset TEST_DATABASE_DSN TEST_DATABASE_URL ABASHYAKA_TEST_DATABASE_URL
 printf 'Running full Go suite without database DSNs.\n'
 go test -p 1 -count=1 ./...
 

@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:grepmind_mobile/core/l10n/service_strings.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_earnings_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_healthcare_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_hours_coverage_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:grepmind_mobile/core/widgets/premium_card.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/core/widgets/premium_network_image.dart';
+import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_earnings_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_healthcare_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_hours_coverage_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
 
 /// Merchant Workspace Screen - Main dashboard for business owners.
 /// Shows business profile, service requests, and management tools.

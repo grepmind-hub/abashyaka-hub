@@ -1,4 +1,4 @@
--- Disposable Phase 4D-E2E-R prerequisites; apply only to grepmind_3e_qa.
+-- Disposable Phase 4D-E2E-R prerequisites; apply only to abashyaka_3e_qa.
 -- Enables sandbox ledger paths without enabling live UPI, COD, settlement,
 -- real money, or any external transfer.
 

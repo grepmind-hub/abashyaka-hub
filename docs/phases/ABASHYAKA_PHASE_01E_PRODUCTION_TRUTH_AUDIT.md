@@ -3,7 +3,7 @@
 
 **Date:** 19 November 2026  
 **Auditor:** Principal Flutter Architect, Go Backend Architect & Systems Auditor  
-**Repository:** `D:\grepmind-near`  
+**Repository:** `D:\abashyaka`  
 **Branch:** `abashyaka-dev-01` (`e9aa8750036950609fab0d2d007470511efd213d`)  
 **Audit Standard:** Strict Read-Only Verification against Production-Truth & Regulatory Compliance  
 
@@ -25,7 +25,7 @@ This audit examines the current implementation of Phase 01E (Customer Home, Food
 | **6** | Call and Book Action Handling | **VERIFIED** (Call) / **UI ONLY** (Book for Health/Transport) | Medium | Call initiates `tel:` intent. Book opens `ServiceRequestScreen`, which creates a `service_requests` row suitable for trades, but not for doctor tokens or transport booking. |
 | **7** | Locality & Service Coverage Enforcement | **BLOCKED** / **REQUIRES APPROVAL** | High | App displays "near Kuanpal", but all database businesses are 25–50 km away in Badambadi or Jajpur Road. Checkout quotes later reject delivery due to distance. |
 | **8** | QA PREVIEW & Synthetic Listings in Production | **BLOCKED** / **REQUIRES APPROVAL** | Critical | 46 out of 49 approved businesses in the database are synthetic `QA Fixture` or `QA PREVIEW` records. Backend `GET /businesses` lacks environment gating. |
-| **9** | Elimination of Customer-Facing Grepmind Branding | **REQUIRES APPROVAL** | Medium | 14 customer-facing strings still display "Grepmind Near" across Explore, Hub, Cart, Product, Profile, and Support screens. |
+| **9** | Elimination of Customer-Facing Abashyaka Branding | **REQUIRES APPROVAL** | Medium | 14 customer-facing strings still display "Abashyaka" across Explore, Hub, Cart, Product, Profile, and Support screens. |
 | **10**| Core Commerce & Lifecycle Compatibility | **VERIFIED** | Low | Full Go test suite (`operations`, `discovery`, `cmd/api`) and mobile test suite (142/142) pass cleanly with zero breaking API contract changes. |
 
 ---
@@ -204,26 +204,26 @@ This audit examines the current implementation of Phase 01E (Customer Home, Food
 
 ---
 
-### 9. Customer-Facing Grepmind Near Branding Regressions
+### 9. Customer-Facing Abashyaka Branding Regressions
 - **Classification:** **REQUIRES APPROVAL** (14 Visible String Regressions)
 - **Concrete Source Evidence:**
-  A scan of `apps/mobile/lib/` identified 14 customer-visible strings referencing "Grepmind" rather than "Abashyaka":
-  1. `explore_screen.dart:1732`: `'Grepmind Near will provide services in this location soon!'`
-  2. `explore_screen.dart:1838`: `'...when Grepmind Near launches in ${appLocation.cityName}.'`
-  3. `order_history_screen.dart:592`: `'Grepmind Food order'`
-  4. `order_shopping_hub_screen.dart:156`: `'Order on Grepmind'`
-  5. `order_shopping_hub_screen.dart:307`: `'Curated locally · Prices set by Grepmind'`
-  6. `order_tracking_screen.dart:1172`: `'Grepmind is finding an approved rider for this locality.'`
-  7. `order_tracking_screen.dart:1174`: `'A rider is not available yet. Grepmind will retry when possible.'`
-  8. `platform_cart_screen.dart:380`: `'...Grepmind Near fulfills orders with double-entry accountability.'`
-  9. `platform_product_detail_screen.dart:214`: `'Grepmind verifies availability and final pricing before checkout...'`
-  10. `profile_screen.dart:907`: `'Apply to join the Grepmind rider network'`
-  11. `profile_screen.dart:1022`: `'List your shop or professional trade on Grepmind'`
-  12. `profile_screen.dart:1811`: `'Review Grepmind Near permissions in Android settings'`
-  13. `role_selection_screen.dart:136`: `'Welcome to Grepmind Near'`
-  14. `service_request_status_screen.dart:367`: `'Grepmind Help & Support'`
+  A scan of `apps/mobile/lib/` identified 14 customer-visible strings referencing "Abashyaka" rather than "Abashyaka":
+  1. `explore_screen.dart:1732`: `'Abashyaka will provide services in this location soon!'`
+  2. `explore_screen.dart:1838`: `'...when Abashyaka launches in ${appLocation.cityName}.'`
+  3. `order_history_screen.dart:592`: `'Abashyaka Food order'`
+  4. `order_shopping_hub_screen.dart:156`: `'Order on Abashyaka'`
+  5. `order_shopping_hub_screen.dart:307`: `'Curated locally · Prices set by Abashyaka'`
+  6. `order_tracking_screen.dart:1172`: `'Abashyaka is finding an approved rider for this locality.'`
+  7. `order_tracking_screen.dart:1174`: `'A rider is not available yet. Abashyaka will retry when possible.'`
+  8. `platform_cart_screen.dart:380`: `'...Abashyaka fulfills orders with double-entry accountability.'`
+  9. `platform_product_detail_screen.dart:214`: `'Abashyaka verifies availability and final pricing before checkout...'`
+  10. `profile_screen.dart:907`: `'Apply to join the Abashyaka rider network'`
+  11. `profile_screen.dart:1022`: `'List your shop or professional trade on Abashyaka'`
+  12. `profile_screen.dart:1811`: `'Review Abashyaka permissions in Android settings'`
+  13. `role_selection_screen.dart:136`: `'Welcome to Abashyaka'`
+  14. `service_request_status_screen.dart:367`: `'Abashyaka Help & Support'`
 - **Proposed Fix:**
-  - Update all 14 customer-facing user strings to "Abashyaka" while leaving internal IDs (`local.grepmind.grepmind_mobile`, package names, and backend endpoints) unchanged.
+  - Update all 14 customer-facing user strings to "Abashyaka" while leaving internal IDs (`local.abashyaka.abashyaka_mobile`, package names, and backend endpoints) unchanged.
 
 ---
 
@@ -231,9 +231,9 @@ This audit examines the current implementation of Phase 01E (Customer Home, Food
 - **Classification:** **VERIFIED**
 - **Concrete Source Evidence:**
   - Go Backend Test Suite:
-    - `grepmind-near/backend/internal/operations`: **PASS**
-    - `grepmind-near/backend/internal/discovery`: **PASS**
-    - `grepmind-near/backend/cmd/api`: **PASS**
+    - `abashyaka/backend/internal/operations`: **PASS**
+    - `abashyaka/backend/internal/discovery`: **PASS**
+    - `abashyaka/backend/cmd/api`: **PASS**
   - Flutter Mobile Test Suite: **142 / 142 tests passing (100%)** (`apps/mobile/test`).
   - Authoritative API contracts (`api/openapi.yaml`) and database migrations remain 100% backward-compatible.
 
@@ -246,7 +246,7 @@ This audit examines the current implementation of Phase 01E (Customer Home, Food
 | **P0 (Immediate)** | Hardcoded Cab/Auto Fares | Remove hardcoded fares (`₹25`, `₹180`, `₹40`, `₹350`) from `LocalTransportScreen`. Replace with honest driver contact disclaimer. | Yes |
 | **P0 (Immediate)** | Misleading "Licensed" & "Verified Driver" Badges | Replace `'Licensed'` on medical stores with `'Verified Listing'`; replace `'Verified Driver'` on automotive shops with `'Verified Operator'`. | Yes |
 | **P1** | Inert Filter Chips in UI | Wire or remove inert specialty chips (`DoctorDirectoryScreen`) and vehicle filter chips (`LocalTransportScreen`). | Yes |
-| **P1** | Customer-Facing Grepmind Branding | Update the 14 identified UI strings from "Grepmind Near" to "Abashyaka". | Yes |
+| **P1** | Customer-Facing Abashyaka Branding | Update the 14 identified UI strings from "Abashyaka" to "Abashyaka". | Yes |
 | **P2** | Backend Grocery Cart Gating | Expand `backend/internal/operations/service.go` (`ValidateCart`) to allow approved grocery merchants with `delivery_enabled = true`. | Yes |
 | **P2** | Synthetic QA Listings in Production | Implement `is_synthetic` filter on `businesses` query to ensure test fixtures never appear in live production environments. | Yes |
 

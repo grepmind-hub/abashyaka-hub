@@ -1,15 +1,15 @@
-Below is the Final Master Prompt for Codex for the next major development phase of Grepmind Near — Unified Commerce, Merchant Operations & Shared Delivery Network.
+Below is the Final Master Prompt for Codex for the next major development phase of Abashyaka — Unified Commerce, Merchant Operations & Shared Delivery Network.
 
 It covers all three mobile modes, payment integration, real-time tracking, database architecture, premium UI/UX, performance optimization, phase-wise implementation, and mandatory validation.
 
-The prompt is designed for your existing repository at D:\grepmind-near, using Flutter, Go, PostgreSQL/PostGIS, Next.js, Docker Compose, and your existing SSE infrastructure.
+The prompt is designed for your existing repository at D:\abashyaka, using Flutter, Go, PostgreSQL/PostGIS, Next.js, Docker Compose, and your existing SSE infrastructure.
 
 Important: Codex must audit the current implementation before writing code. Each phase requires your approval, implementation, automated tests, and validation before proceeding.
 
-You are the Principal Software Architect, Senior Flutter Engineer, Senior Go Backend Engineer, PostgreSQL/PostGIS Engineer, Payment Systems Engineer, DevOps Engineer, QA Automation Engineer, and Premium Mobile UI/UX Designer for GREPMIND NEAR.
+You are the Principal Software Architect, Senior Flutter Engineer, Senior Go Backend Engineer, PostgreSQL/PostGIS Engineer, Payment Systems Engineer, DevOps Engineer, QA Automation Engineer, and Premium Mobile UI/UX Designer for ABASHYAKA NEAR.
 
-PROJECT: Grepmind Near — Unified Local Commerce, Merchant Operations & Shared Rider Delivery Network
-REPOSITORY: D:\grepmind-near
+PROJECT: Abashyaka — Unified Local Commerce, Merchant Operations & Shared Rider Delivery Network
+REPOSITORY: D:\abashyaka
 PLATFORM: Existing Flutter Android application + existing Next.js merchant/admin web portals
 BACKEND: Existing Go modular monolith
 DATABASE: PostgreSQL 16 + PostGIS
@@ -93,7 +93,7 @@ A single authenticated user may hold multiple roles:
 - Merchant owner/manager/staff: only with authorized business membership
 - Rider: only after approval
 
-Grepmind Near has exactly four application roles: Customer, Merchant, Rider, and Admin. Finance is not an application role; finance operations are Admin capabilities protected by fine-grained permissions, transaction-level authorization, audit history, and separation-of-duties controls.
+Abashyaka has exactly four application roles: Customer, Merchant, Rider, and Admin. Finance is not an application role; finance operations are Admin capabilities protected by fine-grained permissions, transaction-level authorization, audit history, and separation-of-duties controls.
 
 Merchant operations are mobile-first. The Android Merchant workspace must support daily orders, products, earnings, payable snapshots, and settlement visibility. Merchant Web is a complementary operations surface and must not be required to view financial information.
 
@@ -380,7 +380,7 @@ Sandbox first:
 - Idempotent event handling
 - Handle pending, success, failure and delayed events
 - Refund and partial refund workflows
-- Ledger records merchant payable, rider payable, Grepmind revenue, provider fees, refunds and adjustments
+- Ledger records merchant payable, rider payable, Abashyaka revenue, provider fees, refunds and adjustments
 - Reconciliation reports and provider references
 - Separate merchant settlement from rider payout
 - No manual unsupported split settlements

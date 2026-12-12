@@ -4,7 +4,7 @@ Status at audit: not release ready. This is an engineering checklist, not legal 
 
 ## Android build and release identity
 
-- [ ] Replace `applicationId = "local.grepmind.grepmind_mobile"` with owned production application ID before first public release.
+- [ ] Replace `applicationId = "local.abashyaka.abashyaka_mobile"` with owned production application ID before first public release.
 - [ ] Set user-facing app label, launcher assets, version name/code and supported SDK targets.
 - [ ] Configure a dedicated upload/release signing key outside the repository and document secure custody, backup and Play App Signing enrollment.
 - [ ] Replace release debug signing in `apps/mobile/android/app/build.gradle.kts` with release signing. Verify release APK/AAB signature and reproducible CI artifact.

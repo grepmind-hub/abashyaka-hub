@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/platform_catalog_provider.dart';
-import 'package:grepmind_mobile/core/providers/platform_cart_provider.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/platform_cart_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/platform_catalog_provider.dart';
+import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/platform_cart_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 class PlatformProductDetailScreen extends ConsumerWidget {
   final String id;

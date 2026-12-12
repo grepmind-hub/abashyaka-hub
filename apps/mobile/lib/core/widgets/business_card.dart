@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/category_placeholder.dart';
-import 'package:grepmind_mobile/core/widgets/premium_network_image.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/category_placeholder.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Verification / open-status badge chip.

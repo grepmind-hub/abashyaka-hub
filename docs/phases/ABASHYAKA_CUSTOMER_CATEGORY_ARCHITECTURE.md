@@ -140,14 +140,14 @@ Transport Operator:
 
 ## 8. Customer Branding Migration Inventory (Phase J)
 
-Audit of user-facing strings to update from "Grepmind Near" to "Abashyaka / ଆବଶ୍ୟକ":
+Audit of user-facing strings to update from "Abashyaka" to "Abashyaka / ଆବଶ୍ୟକ":
 - Customer Home Header title & subtitle
 - Delivery bar labels & dialogs
 - Search hints ("Search shops, food, medicines in Abashyaka...")
 - Cart & Checkout headers
 - Order tracking notifications and receipt titles
 
-*Technical identifiers strictly preserved:* Package name `local.grepmind.grepmind_mobile`, database user `grepmind`, API paths `/api/v1/...`, internal models, and test harnesses remain untouched.
+*Technical identifiers strictly preserved:* Package name `local.abashyaka.abashyaka_mobile`, database user `abashyaka`, API paths `/api/v1/...`, internal models, and test harnesses remain untouched.
 
 ---
 
@@ -214,14 +214,14 @@ Audit of user-facing strings to update from "Grepmind Near" to "Abashyaka / ଆ�
 - **APK Installation:** Built debug APK (`7A17B4B3...`) and streamed install onto `Pixel_8` (`emulator-5554`) -> **Success**.
 
 ### Photographic Evidence Log
-- [Customer Home Polished](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_01_customer_home_polished.png): Shows the header card, delivery/search bar, 4×2 category grid, promo banner, and popular near you cards matching the design mockup.
-- [Customer Home Scrolled](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_01b_customer_home_scrolled.png): Shows Healthcare near you, Travel around your area, Nearby & Trending, and Live offers.
-- [Doctor Directory Screen](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_02_doctor_directory.png): Shows verified medical facilities, specialty chips, consultation badge, and Call/Book Visit dual CTAs.
-- [Local Transport Screen](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_03_local_transport.png): Shows local vehicle operators, union rate disclosure, vehicle chips, and Call/Book dual CTAs.
-- [Food Catalog Screen](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_04_food_catalog.png): Shows dedicated Food & Meals platform catalog.
-- [Grocery Catalog Screen](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_05_grocery_catalog.png): Shows dedicated Groceries platform catalog.
-- [Medicines Search Screen](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_06_medicines_search.png): Shows pharmacy & medical stores with `medical` active filter.
-- [All Categories Directory](file:///D:/grepmind-near/docs/phases/evidence/abashyaka-customer/phase01e_07_all_categories.png): Shows full 19-category taxonomy with search and section tabs.
+- [Customer Home Polished](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_01_customer_home_polished.png): Shows the header card, delivery/search bar, 4×2 category grid, promo banner, and popular near you cards matching the design mockup.
+- [Customer Home Scrolled](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_01b_customer_home_scrolled.png): Shows Healthcare near you, Travel around your area, Nearby & Trending, and Live offers.
+- [Doctor Directory Screen](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_02_doctor_directory.png): Shows verified medical facilities, specialty chips, consultation badge, and Call/Book Visit dual CTAs.
+- [Local Transport Screen](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_03_local_transport.png): Shows local vehicle operators, union rate disclosure, vehicle chips, and Call/Book dual CTAs.
+- [Food Catalog Screen](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_04_food_catalog.png): Shows dedicated Food & Meals platform catalog.
+- [Grocery Catalog Screen](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_05_grocery_catalog.png): Shows dedicated Groceries platform catalog.
+- [Medicines Search Screen](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_06_medicines_search.png): Shows pharmacy & medical stores with `medical` active filter.
+- [All Categories Directory](file:///D:/abashyaka/docs/phases/evidence/abashyaka-customer/phase01e_07_all_categories.png): Shows full 19-category taxonomy with search and section tabs.
 
 ---
 

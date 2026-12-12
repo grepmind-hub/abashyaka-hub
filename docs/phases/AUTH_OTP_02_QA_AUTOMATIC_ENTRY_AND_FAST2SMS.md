@@ -38,12 +38,12 @@ Read-only diagnostics found Windows ADB 1.0.41 / platform-tools 37.0.1, with sep
 Built from WSL using the existing Flutter 3.47.8 SDK and isolated QA API base `http://10.0.2.2:18083`:
 
 ```text
-wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --split-per-abi --no-pub --build-number=7 --dart-define=API_BASE_URL=http://10.0.2.2:18083 --dart-define=QA_OTP_AUTOMATION=true'
+wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --split-per-abi --no-pub --build-number=7 --dart-define=API_BASE_URL=http://10.0.2.2:18083 --dart-define=QA_OTP_AUTOMATION=true'
 ```
 
 - APK: `apps/mobile/build/app/outputs/flutter-apk/app-x86_64-debug.apk`
 - SHA-256: `4D492CABC6FC244A85E2D54C7859CEB2B76751A45F61A917A1EB7DCCCE24200C`
-- Installed package: `local.grepmind.grepmind_mobile`
+- Installed package: `local.abashyaka.abashyaka_mobile`
 - Installed `versionCode`: `4007`; `versionName`: `1.0.0`
 - The same APK hash and version were installed successfully on all three assigned emulators with `adb install -r`.
 
@@ -71,7 +71,7 @@ No OTP values appear in the screenshots. Intermediate diagnostic captures contai
 
 ## Security and negative-test evidence
 
-Fresh Go test runs passed for `./internal/auth`, `./internal/qaotpinbox`, and `./pkg/config`; the full Go suite also passed during this task. The QA inbox tests exercised unauthorized/wrong runner and capability, wrong challenge scope, non-allowlisted delivery, expired/missing/symlink records, concurrent one-time consumption, owner-only directory enforcement, and rejection outside QA or with an unprivileged inbox owner. Auth tests cover fail-closed production requests, OTP expiry/replay, challenge mismatch and resend invalidation where the PostgreSQL integration test DSN is available. PostgreSQL session lifecycle tests that require `GREPMIND_TEST_DATABASE_URL` were not claimed as run by the package-only test invocation. The live Admin UI test additionally observed replay rejection and the normal response's lack of an OTP field.
+Fresh Go test runs passed for `./internal/auth`, `./internal/qaotpinbox`, and `./pkg/config`; the full Go suite also passed during this task. The QA inbox tests exercised unauthorized/wrong runner and capability, wrong challenge scope, non-allowlisted delivery, expired/missing/symlink records, concurrent one-time consumption, owner-only directory enforcement, and rejection outside QA or with an unprivileged inbox owner. Auth tests cover fail-closed production requests, OTP expiry/replay, challenge mismatch and resend invalidation where the PostgreSQL integration test DSN is available. PostgreSQL session lifecycle tests that require `ABASHYAKA_TEST_DATABASE_URL` were not claimed as run by the package-only test invocation. The live Admin UI test additionally observed replay rejection and the normal response's lack of an OTP field.
 
 No fixed OTP, SMS inbox permission, QA-reader HTTP exposure through Nginx, root-superadmin allowlist, fabricated session, or OTP bypass was introduced. The runner credentials remained in the protected QA environment and process memory; no secret values are recorded in this report. The optional manual mode intentionally reveals one short-lived synthetic QA code only to the local trusted operator console after a normal request and scoped read; never capture that console in a transcript or screenshot.
 
@@ -144,13 +144,13 @@ Admin did not pass this rerun. The first Playwright invocation was incorrectly s
 
 ### Host recovery
 
-Read-only diagnostics through the low-integrity command bridge showed PowerShell 7.6.9 at Low Mandatory Level, with Administrators marked deny-only. The same bridge returned `Wsl/Service/E_ACCESSDENIED` for `wsl.exe --status` and `--list --verbose`. The host-approved execution path then succeeded without changing Windows policy, WSL configuration, or distribution state: Ubuntu was Running on WSL 2, `wsl.exe --exec bash -lc ...` reached `/mnt/d/grepmind-near` as user `grepmind` (UID 1000), and the QA container checks completed. This establishes that the earlier WSL error was specific to the restricted command-bridge execution context; it was not a failed Ubuntu distribution.
+Read-only diagnostics through the low-integrity command bridge showed PowerShell 7.6.9 at Low Mandatory Level, with Administrators marked deny-only. The same bridge returned `Wsl/Service/E_ACCESSDENIED` for `wsl.exe --status` and `--list --verbose`. The host-approved execution path then succeeded without changing Windows policy, WSL configuration, or distribution state: Ubuntu was Running on WSL 2, `wsl.exe --exec bash -lc ...` reached `/mnt/d/abashyaka` as user `abashyaka` (UID 1000), and the QA container checks completed. This establishes that the earlier WSL error was specific to the restricted command-bridge execution context; it was not a failed Ubuntu distribution.
 
 Windows ADB was `D:\emulator\android-sdk\platform-tools\adb.exe`, version 1.0.41 / platform-tools 37.0.1. In the host-approved context, ADB listed all three devices as `device` and `emu avd name` confirmed:
 
 | Role | AVD | Serial | Installed package |
 |---|---|---|---|
-| Customer | `Pixel_8` | `emulator-5560` | `local.grepmind.grepmind_mobile`, versionCode 4007 / versionName 1.0.0 |
+| Customer | `Pixel_8` | `emulator-5560` | `local.abashyaka.abashyaka_mobile`, versionCode 4007 / versionName 1.0.0 |
 | Merchant | `Pixel_8_Merchant_QA` | `emulator-5558` | Same package/build |
 | Rider | `Pixel_8_Rider_QA` | `emulator-5556` | Same package/build |
 
@@ -181,7 +181,7 @@ Rider initially encountered Android's system not-responding dialog during app re
 
 ### Commands and checks
 
-- Host WSL diagnostics: `wsl.exe --status`, `wsl.exe --list --verbose`; then `wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near ...'` — **PASS in host-approved context; E_ACCESSDENIED in low-integrity bridge**.
+- Host WSL diagnostics: `wsl.exe --status`, `wsl.exe --list --verbose`; then `wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka ...'` — **PASS in host-approved context; E_ACCESSDENIED in low-integrity bridge**.
 - ADB identity: `adb devices -l` and `adb -s <serial> emu avd name` for each required serial — **PASS** in host-approved context; all three required AVD mappings confirmed online.
 - Existing package version inspection on all three emulators — **PASS**, all versionCode 4007 / versionName 1.0.0. No APK was rebuilt or reinstalled because mobile application source was not changed.
 - Focused Go tests: `go test -count=1 ./internal/auth ./internal/qaotpinbox ./pkg/config` — **PASS** through the recovered WSL host path.

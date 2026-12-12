@@ -10,12 +10,12 @@ import (
 
 func main() {
 	logger.Init("info")
-	logger.Log.Info().Msg("grepmind-near worker service started")
+	logger.Log.Info().Msg("abashyaka worker service started")
 
 	// Block until termination signal
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)
 	<-sigChan
 
-	logger.Log.Info().Msg("grepmind-near worker service shutting down gracefully")
+	logger.Log.Info().Msg("abashyaka worker service shutting down gracefully")
 }

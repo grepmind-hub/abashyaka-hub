@@ -6,7 +6,7 @@
 
 ## Outcome
 
-Implemented partner-scoped operations for Grepmind platform catalog orders. An authorized member of the assigned business can inspect preparation details, accept or reject a placed order, start preparation, and mark an order ready for pickup. Customer tracking displays the persisted status history and receives the existing scoped SSE status event. Customer tracking shows no rider location or ETA, and payment remains `not_collected`.
+Implemented partner-scoped operations for Abashyaka platform catalog orders. An authorized member of the assigned business can inspect preparation details, accept or reject a placed order, start preparation, and mark an order ready for pickup. Customer tracking displays the persisted status history and receives the existing scoped SSE status event. Customer tracking shows no rider location or ETA, and payment remains `not_collected`.
 
 ## State and security rules
 
@@ -43,7 +43,7 @@ Implemented partner-scoped operations for Grepmind platform catalog orders. An a
 
 | Check | Result |
 |---|---|
-| `GREPMIND_TEST_DATABASE_URL=... go test -count=1 ./...` against disposable PostGIS DB | PASS, all packages |
+| `ABASHYAKA_TEST_DATABASE_URL=... go test -count=1 ./...` against disposable PostGIS DB | PASS, all packages |
 | `flutter test --no-pub` | PASS, 73 tests |
 | Focused `dart analyze` on `customer_order.dart`, `merchant_platform_orders_screen.dart`, `order_tracking_screen.dart`, and `order_history_screen.dart` | PASS, no issues |
 | Full `flutter analyze --no-pub` | Did not finish within the 90-second retry; analyzer server was terminated by timeout. The prior recorded baseline is 18 diagnostics (3 warnings, 15 infos), but this run did not produce a current comparable total. |

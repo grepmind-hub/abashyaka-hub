@@ -1,8 +1,8 @@
 # Antigravity Architecture & Implementation Changelog
 
 > **Authoritative Handover Document**  
-> **Platform:** Grepmind Near (Local Business & Service Discovery Platform — Odisha)  
-> **Repository:** `d:/grepmind-near`  
+> **Platform:** Abashyaka (Local Business & Service Discovery Platform — Odisha)  
+> **Repository:** `d:/abashyaka`  
 > **Current Status:** All 22 Mobile Screens, Merchant Desktop Web Portal (`apps/merchant-web`), Admin Web Portal (`apps/admin-web`), Direct MinIO Photo Uploads (Option 4), and Real-Time SSE Booking Updates & Push Notifications (Option 5) are 100% complete, containerized, and verified.  
 > **Next Active Task:** **Option 6 — Automated End-to-End Integration Testing & CI/CD Pipeline**.
 
@@ -10,7 +10,7 @@
 
 ## 1. System Architecture & Topology
 
-Grepmind Near is structured as a modular monolith backend with unified reverse proxy routing and isolated frontends:
+Abashyaka is structured as a modular monolith backend with unified reverse proxy routing and isolated frontends:
 
 ```
                                   ┌─────────────────────────────┐
@@ -27,7 +27,7 @@ Grepmind Near is structured as a modular monolith backend with unified reverse p
 ├───────────────────┬───────────────────┬───────────────────┬─────────────────┤
 │ Path: /admin/     │ Path: /merchant/  │ Path: /api/       │ Path: /media/   │
 │ -> admin-web:3000 │ -> merchant-web:  │ -> api:8080/api/  │ -> minio:9000/  │
-│                   │    3001           │                   │    grepmind-    │
+│                   │    3001           │                   │    abashyaka-    │
 │                   │                   │                   │    near/        │
 └───────────────────┴───────────────────┴─────────┬─────────┴─────────────────┘
                                                   │
@@ -48,19 +48,19 @@ Grepmind Near is structured as a modular monolith backend with unified reverse p
 ### Container & Port Mapping
 | Service | Container Name | Internal Port | Host / Exposed Port | Routing URL |
 |---|---|---|---|---|
-| **Nginx Proxy** | `grepmind_nginx` | `80` | `0.0.0.0:80` | `http://localhost/` |
-| **Go REST API** | `grepmind_api` | `8080` | `0.0.0.0:8080` | `http://localhost/api/` / `api.near.grepmind.com` |
-| **Admin Portal** | `grepmind_admin_web` | `3000` | `0.0.0.0:3000` | `http://localhost/admin/` / `admin.near.grepmind.com` |
-| **Merchant Portal** | `grepmind_merchant_web` | `3001` | `0.0.0.0:3001` | `http://localhost/merchant/` / `merchant.near.grepmind.com` |
-| **PostgreSQL / PostGIS**| `grepmind_postgres` | `5432` | `0.0.0.0:5432` | `localhost:5432` (db: `grepmind_near`) |
-| **MinIO S3 Storage** | `grepmind_minio` | `9000`, `9001` | `0.0.0.0:9000`, `9001` | `http://localhost:9000` (API), `:9001` (Console) |
+| **Nginx Proxy** | `abashyaka_nginx` | `80` | `0.0.0.0:80` | `http://localhost/` |
+| **Go REST API** | `abashyaka_api` | `8080` | `0.0.0.0:8080` | `http://localhost/api/` / `api.near.abashyaka.com` |
+| **Admin Portal** | `abashyaka_admin_web` | `3000` | `0.0.0.0:3000` | `http://localhost/admin/` / `admin.near.abashyaka.com` |
+| **Merchant Portal** | `abashyaka_merchant_web` | `3001` | `0.0.0.0:3001` | `http://localhost/merchant/` / `merchant.near.abashyaka.com` |
+| **PostgreSQL / PostGIS**| `abashyaka_postgres` | `5432` | `0.0.0.0:5432` | `localhost:5432` (db: `abashyaka`) |
+| **MinIO S3 Storage** | `abashyaka_minio` | `9000`, `9001` | `0.0.0.0:9000`, `9001` | `http://localhost:9000` (API), `:9001` (Console) |
 
 ---
 
 ## 2. Inventory of Completed Work & File Locations
 
 ### 2.1 22-Screen Flutter Mobile Application (`apps/mobile`)
-Authoritative showcase: `Grepmind Near UI_UX App Showcase.png`.
+Authoritative showcase: `Abashyaka UI_UX App Showcase.png`.
 All 22 screens are implemented using Material Design 3, Riverpod state management, Dio networking, and verified on Android emulator (`Pixel_8`):
 
 1. **Splash Screen:** `apps/mobile/lib/core/screens/splash_screen.dart`
@@ -221,7 +221,7 @@ Deliver zero-latency booking updates, service request notifications, and status 
 
 | Milestone | Component | Status | Verification Evidence |
 |---|---|---|---|
-| **1. 22-Screen UI Showcase** | Mobile App (`apps/mobile`) | ✅ Complete | Verified on Android emulator across all 22 screens matching `ref-image/` and `Grepmind Near UI_UX App Showcase.png`. |
+| **1. 22-Screen UI Showcase** | Mobile App (`apps/mobile`) | ✅ Complete | Verified on Android emulator across all 22 screens matching `ref-image/` and `Abashyaka UI_UX App Showcase.png`. |
 | **2. Merchant Web Portal** | Desktop Web (`apps/merchant-web`) | ✅ Complete | Next.js 14 container on port 3001, reverse proxied at `http://localhost/merchant/`. Passwordless Phone OTP, multi-branch switcher, bookings pipeline, team RBAC. |
 | **3. Admin Web Portal** | Admin Web (`apps/admin-web`) | ✅ Complete | Next.js 14 container on port 3000, reverse proxied at `http://localhost/admin/`. Charts (SVG area, bar, donut, hourly), KYC review modal, Reports, Audit trail, Admin RBAC. |
 | **4. Direct Photo Upload to MinIO** | Storage & API (`/media/upload`) | ✅ Complete | MinIO S3 integration (`minio-go/v7@v7.0.66`), Nginx `/media/` proxy, PostgreSQL migration `006_media_uploads.sql`, OpenAPI spec, Merchant Web Catalog dropzone with preview, verified HTTP 201 Created & HTTP 200 OK asset serving. |

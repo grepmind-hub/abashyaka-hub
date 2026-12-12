@@ -1,20 +1,20 @@
 openapi: 3.0.3
 info:
-  title: Grepmind Near API
+  title: Abashyaka API
   version: v1
   description: |
     Local discovery platform API for customers, merchants, professionals,
     and administrators. Base path: /api/v1
     Active business coverage is restricted to Cuttack and Jajpur.
   contact:
-    name: Grepmind Near
-    email: support@grepmind.local
+    name: Abashyaka
+    email: support@abashyaka.local
   license:
     name: Proprietary
 servers:
   - url: http://localhost:8080/api/v1
     description: Local development
-  - url: https://api.grepmind.local/api/v1
+  - url: https://api.abashyaka.local/api/v1
     description: Staging
 tags:
   - name: auth
@@ -24,7 +24,7 @@ tags:
   - name: discovery
     description: Categories, business search, nearby, business details
   - name: catalog
-    description: Public Grepmind-owned Food and Grocery catalog
+    description: Public Abashyaka-owned Food and Grocery catalog
   - name: merchant
     description: Merchant business, products, offers, service requests
   - name: customer
@@ -3251,7 +3251,7 @@ paths:
 
   /merchant/businesses/{businessId}/platform-orders:
     get:
-      summary: List Grepmind platform orders assigned to an authorized merchant business
+      summary: List Abashyaka platform orders assigned to an authorized merchant business
       description: Returns only platform_catalog orders assigned to this business. Customer address, phone, and customer selling prices are not exposed. Active owners, managers, and staff may view assigned fulfillment tasks.
       tags: [merchant]
       security: [{bearerAuth: []}]
@@ -5291,9 +5291,9 @@ paths:
         - in: path
           name: provider
           required: true
-          schema: {type: string, enum: [grepmind_sandbox]}
+          schema: {type: string, enum: [abashyaka_sandbox]}
         - in: header
-          name: X-Grepmind-Sandbox-Signature
+          name: X-Abashyaka-Sandbox-Signature
           required: true
           description: "t=<unix-seconds>,kid=<key-id>,v1=<hex HMAC-SHA256 of `t + '.' + raw body>"
           schema: {type: string, maxLength: 512}
@@ -5306,7 +5306,7 @@ paths:
               required: [provider, event_id, provider_reference, status, amount_minor, currency, event_at]
               properties:
                 object_type: {type: string, enum: [payment, refund], default: payment}
-                provider: {type: string, enum: [grepmind_sandbox]}
+                provider: {type: string, enum: [abashyaka_sandbox]}
                 event_id: {type: string, minLength: 1, maxLength: 180}
                 provider_reference: {type: string, minLength: 1, maxLength: 180}
                 status: {type: string, enum: [pending, succeeded, failed, expired]}
@@ -5562,7 +5562,7 @@ paths:
   /platform/orders/quote:
     post:
       summary: Create a server-priced platform cart quote with one eligible partner
-      description: The customer chooses platform products, a saved address, and a backend-enabled payment method. Grepmind selects one approved partner capable of fulfilling the complete cart. Quotes expire after five minutes and do not reserve stock. Payment method availability is returned by the backend; no payment is collected by quoting.
+      description: The customer chooses platform products, a saved address, and a backend-enabled payment method. Abashyaka selects one approved partner capable of fulfilling the complete cart. Quotes expire after five minutes and do not reserve stock. Payment method availability is returned by the backend; no payment is collected by quoting.
       tags: [customer]
       security: [{bearerAuth: []}]
       requestBody:
@@ -5578,7 +5578,7 @@ paths:
         '422': {description: Address ownership or locality validation failed}
   /platform/orders:
     post:
-      summary: Submit an idempotent Grepmind platform catalog order
+      summary: Submit an idempotent Abashyaka platform catalog order
       description: Requires an explicitly selected backend-eligible payment method, revalidates the quote and partner, reserves applicable stock atomically, stores immutable item and address snapshots, and leaves payment not_collected until verified UPI capture or eligible COD collection.
       tags: [customer]
       security: [{bearerAuth: []}]
@@ -5622,7 +5622,7 @@ paths:
         '400': {description: Invalid catalog filters}
   /catalog/products:
     get:
-      summary: Browse active Grepmind-owned catalog products
+      summary: Browse active Abashyaka-owned catalog products
       tags: [catalog]
       parameters:
         - {in: query, name: vertical, required: true, schema: {type: string, enum: [food, grocery]}}
@@ -7772,7 +7772,7 @@ components:
         recipient_name: {type: string, minLength: 1, maxLength: 100}
         address_line1: {type: string, minLength: 3, maxLength: 200}
         locality: {type: string, minLength: 1, maxLength: 100}
-        locality_id: {type: string, format: uuid, description: Stable delivery locality ID; required for Grepmind platform checkout}
+        locality_id: {type: string, format: uuid, description: Stable delivery locality ID; required for Abashyaka platform checkout}
         landmark: {type: string, maxLength: 120}
         city: {type: string, enum: [Cuttack, Jajpur]}
         state: {type: string, minLength: 1, maxLength: 80}

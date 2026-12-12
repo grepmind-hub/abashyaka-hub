@@ -6,7 +6,7 @@
 
 ## Summary
 
-Phase 3B adds rider applications to the existing Grepmind Near identity and Flutter application. A `rider` role by itself no longer unlocks Rider mode: the backend checks the current role, active user account, and an approved rider profile on every protected rider request. Admin approval grants the role and requested locality permissions in one transaction. Suspension removes the rider role and revokes sessions in the same transaction; a stale access JWT is denied on the next protected request.
+Phase 3B adds rider applications to the existing Abashyaka identity and Flutter application. A `rider` role by itself no longer unlocks Rider mode: the backend checks the current role, active user account, and an approved rider profile on every protected rider request. Admin approval grants the role and requested locality permissions in one transaction. Suspension removes the rider role and revokes sessions in the same transaction; a stale access JWT is denied on the next protected request.
 
 The rider application uses stable locality IDs and only returns currently enabled localities. With the current location configuration, the selectable areas are Kuanpal (Cuttack) and Chhatia (Jajpur). Planned localities remain unavailable. Approval grants only the localities explicitly selected by the reviewer; omitted requested localities are recorded as rejected.
 
@@ -56,7 +56,7 @@ OpenAPI was updated in `api/openapi.yaml`. The implementation adds no delivery/d
 
 ## Private document handling
 
-Rider evidence is stored in the separately configured `S3_PRIVATE_BUCKET` (default name `grepmind-near-private`), not the public listing-media bucket. Uploads are authenticated and owner-scoped, capped at 8 MiB, MIME-sniffed to JPEG/PNG/WebP, assigned unguessable object keys, and stored without returning bucket names, keys, or public URLs. Admin retrieval is authenticated, non-cacheable, content-sniffing protected, and audited. A public wildcard bucket policy causes uploads to fail closed.
+Rider evidence is stored in the separately configured `S3_PRIVATE_BUCKET` (default name `abashyaka-private`), not the public listing-media bucket. Uploads are authenticated and owner-scoped, capped at 8 MiB, MIME-sniffed to JPEG/PNG/WebP, assigned unguessable object keys, and stored without returning bucket names, keys, or public URLs. Admin retrieval is authenticated, non-cacheable, content-sniffing protected, and audited. A public wildcard bucket policy causes uploads to fail closed.
 
 Limitations: the current Flutter picker accepts images only (not PDF); malware scanning and an automated object-expiry/deletion job are not implemented. The service uses the configured S3 credentials, so production deployment should grant those credentials only the needed private-bucket permissions. The initial implementation pass did not upload evidence; the final acceptance recovery below exercised a synthetic image upload, private Admin retrieval, anonymous denial, review, and disposable-object cleanup.
 
@@ -96,7 +96,7 @@ Limitations: the current Flutter picker accepts images only (not PDF); malware s
 
 ## Final acceptance recovery — 7 November 2026
 
-The WSL and ADB blockers were checked from the Windows host. The WSL denial occurred in this restricted, non-elevated Codex process. Running the user's `wsl` command in the authorized host context successfully entered Ubuntu at `/mnt/d/grepmind-near`, and Docker remained accessible. No Flutter SDK, Android SDK, signing, or project WSL configuration defect was found.
+The WSL and ADB blockers were checked from the Windows host. The WSL denial occurred in this restricted, non-elevated Codex process. Running the user's `wsl` command in the authorized host context successfully entered Ubuntu at `/mnt/d/abashyaka`, and Docker remained accessible. No Flutter SDK, Android SDK, signing, or project WSL configuration defect was found.
 
 The runner's alternate Windows ADB port 58991 failed its daemon handshake; a restricted foreground ADB start also reported `fdevent_poll.cpp:62 failed to create fdevent interrupt socketpair: Invalid argument`. The installed Windows SDK ADB worked from the authorized host context on the existing port 5037. It exposed both `emulator-5554` and `localhost:5555`, so device actions had to specify `-s emulator-5554`; commands without a serial were ambiguous. This was a host process/ADB daemon/transport issue, not an app or SDK build defect. No permanent environment changes were made.
 

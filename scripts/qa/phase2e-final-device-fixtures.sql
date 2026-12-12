@@ -1,5 +1,5 @@
 -- Disposable Phase 2E final device acceptance fixture.
--- Load only into the tmpfs-backed grepmind-phase2e-qa database.
+-- Load only into the tmpfs-backed abashyaka-phase2e-qa database.
 INSERT INTO platform_catalog_categories(vertical,slug,name,is_system,sort_order)
 VALUES ('food','food','Food',true,10)
 ON CONFLICT DO NOTHING;

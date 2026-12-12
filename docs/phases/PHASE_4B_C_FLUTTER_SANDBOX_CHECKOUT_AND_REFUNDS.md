@@ -70,11 +70,11 @@ OpenAPI includes customer-owned payment summary and refund request/history, fina
 | Customer refund completion | PASS — customer used the QA-only success control; the same order showed `Verified paid` and refund history `Verified sandbox refund` after process restart |
 | Exact order/payment references | PASS — payment intent `4353a301-3fc6-49fc-99cf-c48872f3a968`; attempt `e61cf453-8756-44bf-b92c-f7ce70ca6170`; provider reference `qa_a31b305c9b975c762093048e` |
 | Financial journals | PASS — capture journal `e7b476b9-24a1-441d-8099-9fd031ef87d0` and refund journal `f441488c-cd7b-48c4-b90c-528546eae34c`, each posted in INR with debit total equal to credit total at 12,500 paise |
-| QA cleanup | PASS — removed only `grepmind_4bc_e2e_api`, `grepmind_4bc_e2e_otp_proxy`, `grepmind_4bc_e2e_db`, `grepmind_4bc_e2e_net` and the QA-only `/tmp/phase4bc_e2e_nginx.conf`; verified no named QA container/network remained. The disposable DB used tmpfs/no volume; shared containers remained running. |
+| QA cleanup | PASS — removed only `abashyaka_4bc_e2e_api`, `abashyaka_4bc_e2e_otp_proxy`, `abashyaka_4bc_e2e_db`, `abashyaka_4bc_e2e_net` and the QA-only `/tmp/phase4bc_e2e_nginx.conf`; verified no named QA container/network remained. The disposable DB used tmpfs/no volume; shared containers remained running. |
 
 WSL was reachable from the Windows host through the authorized execution path. A normal restricted invocation still returned `Wsl/Service/E_ACCESSDENIED`. Windows ADB startup similarly failed in the restricted path on ports 5037 and 5039; starting ADB through the authorized host path succeeded. No WSL or Android SDK configuration was changed.
 
-Installed APK SHA-256: `42d44ba3d58a58022491aa43ed37efd0a42144e4b8001a75065828e2b6a02255`. Installed package: `local.grepmind.grepmind_mobile`, version `1.0.0` (`versionCode=1`).
+Installed APK SHA-256: `42d44ba3d58a58022491aa43ed37efd0a42144e4b8001a75065828e2b6a02255`. Installed package: `local.abashyaka.abashyaka_mobile`, version `1.0.0` (`versionCode=1`).
 
 ## Security and safety status
 

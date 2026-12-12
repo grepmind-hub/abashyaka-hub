@@ -13,7 +13,7 @@ The worktree contained extensive pre-existing modifications and untracked files.
 
 ## Executive assessment
 
-Grepmind already has substantial delivery operations: approved-rider/locality eligibility, sequential expiring offers, transactional assignment, rider availability leases, pickup and customer-delivery OTP verification, exception reporting and return flow, Admin retry/manual assignment, customer-scoped SSE, and an append-only earnings ledger. The most consequential gap is **recovery after a rider has accepted an assignment**. A stale heartbeat only takes the rider offline; it does not create a visible incident or safely release/reassign the active job. Admin manual assignment currently applies before assignment, while retry handles exhausted dispatch, so a job can remain assigned to a disconnected rider indefinitely.
+Abashyaka already has substantial delivery operations: approved-rider/locality eligibility, sequential expiring offers, transactional assignment, rider availability leases, pickup and customer-delivery OTP verification, exception reporting and return flow, Admin retry/manual assignment, customer-scoped SSE, and an append-only earnings ledger. The most consequential gap is **recovery after a rider has accepted an assignment**. A stale heartbeat only takes the rider offline; it does not create a visible incident or safely release/reassign the active job. Admin manual assignment currently applies before assignment, while retry handles exhausted dispatch, so a job can remain assigned to a disconnected rider indefinitely.
 
 The design must distinguish lost connectivity from abandonment and physical custody. Before pickup, a reviewed, conditional release-and-reassign may be safe after partner-confirmed non-handover and invalidation of pickup verification credentials. After pickup, automatic reassignment is unsafe; preserve custody and use a controlled continuation or verified return. A returned delivery also needs an explicit terminal order disposition: current return completion closes delivery execution but does not itself establish a customer-order disposition or inventory outcome.
 
@@ -136,7 +136,7 @@ Potential order-disposition schema/API changes must be designed against the curr
 
 ### Customer tracking
 
-- Display only committed canonical events. During recovery, use truthful states such as “Grepmind is resolving a delivery issue”; do not claim a new rider is assigned until backend assignment commits.
+- Display only committed canonical events. During recovery, use truthful states such as “Abashyaka is resolving a delivery issue”; do not claim a new rider is assigned until backend assignment commits.
 - SSE remains a notification mechanism; reconcile via scoped API after reconnect and app restart.
 
 ## Security, concurrency and reliability requirements

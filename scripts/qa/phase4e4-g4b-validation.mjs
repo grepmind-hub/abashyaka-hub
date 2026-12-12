@@ -9,7 +9,7 @@ const businessId = '4e300000-0000-4000-8000-000000000101'; // Kalinga Fresh Groc
 const riderUserId = '4e300000-0000-4000-8000-000000000003'; // Ashok Samal
 
 function psql(query) {
-  const cmd = `docker exec grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
+  const cmd = `docker exec abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
   return execSync(cmd, { encoding: 'utf-8' }).trim();
 }
 
@@ -194,7 +194,7 @@ async function fulfillPlatformOrder(orderId, customerToken, merchantToken, rider
 
 async function main() {
   console.log('================================================================');
-  console.log('  GREPMIND NEAR — PHASE 4E.4 GATE G4-B ACCEPTANCE SUITE');
+  console.log('  ABASHYAKA NEAR — PHASE 4E.4 GATE G4-B ACCEPTANCE SUITE');
   console.log('================================================================\n');
 
   const customerToken = await getAuthToken('+919990000181');
@@ -682,7 +682,7 @@ async function main() {
 
   const webhookSecret = 'qa_isolated_payout_webhook_secret_key_32_bytes_min!';
   const reversePayload = JSON.stringify({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: `EVT_REV_${randomUUID().slice(0,8)}`,
     provider_transfer_id: `qa_tx_${timeoutTransferId.slice(0,8)}_1`,
     transfer_id: timeoutTransferId,
@@ -697,11 +697,11 @@ async function main() {
   const hmacSig = createHmac('sha256', webhookSecret).update(reversePayload).digest('hex');
 
   // Send reverse webhook
-  const whRes1 = await fetch(`${base}/payouts/webhooks/grepmind_qa_payout`, {
+  const whRes1 = await fetch(`${base}/payouts/webhooks/abashyaka_qa_payout`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Grepmind-Payout-Signature': hmacSig,
+      'X-Abashyaka-Payout-Signature': hmacSig,
     },
     body: reversePayload,
   });
@@ -715,11 +715,11 @@ async function main() {
   console.log('✓ Partner payable balance cleanly restored without mutating historical disbursement journals.');
 
   // Send DUPLICATE webhook
-  const whRes2 = await fetch(`${base}/payouts/webhooks/grepmind_qa_payout`, {
+  const whRes2 = await fetch(`${base}/payouts/webhooks/abashyaka_qa_payout`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Grepmind-Payout-Signature': hmacSig,
+      'X-Abashyaka-Payout-Signature': hmacSig,
     },
     body: reversePayload,
   });

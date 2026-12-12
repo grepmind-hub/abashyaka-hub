@@ -70,8 +70,8 @@ test('linked queue history and filters paginate past 50 live records', async ({ 
   `;
   type Fixture = { reference_code: string; attempt_id: string; attempt_status: string; attempt_number: number; day: string; count: number };
   const records: Fixture[] = JSON.parse(execFileSync('docker', [
-    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'grepmind_5c_qa_db',
-    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'grepmind_5c_qa', '-c', query,
+    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'abashyaka_5c_qa_db',
+    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'abashyaka_5c_qa', '-c', query,
   ], { encoding: 'utf8' }));
   const active = records.find((row) => row.attempt_status === 'reconciliation_required');
   const resolved = records.find((row) => row.attempt_status === 'succeeded');
@@ -148,7 +148,7 @@ test('linked queue history and filters paginate past 50 live records', async ({ 
   await expect(page.getByRole('button', { name: 'Back to Admin dashboard' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Apply filters' })).toBeInViewport();
   await expect(history.getByRole('link', { name: resolved.reference_code })).toBeInViewport();
-  await expect(page.getByText('Grepmind Near', { exact: true })).toBeInViewport();
+  await expect(page.getByText('Abashyaka', { exact: true })).toBeInViewport();
   const scrollArea = page.getByRole('region', { name: 'Recorded history table scroll area' });
   expect(await scrollArea.evaluate((node) => node.scrollWidth > node.clientWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('history-mobile.png'), fullPage: true });

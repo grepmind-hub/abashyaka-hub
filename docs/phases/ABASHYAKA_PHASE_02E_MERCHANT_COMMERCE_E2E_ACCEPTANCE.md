@@ -2,7 +2,7 @@
 ## Merchant Orders, Inventory, and Delivery Integration Acceptance
 
 **Date**: 19 November 2026  
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Status**: **PASS — Fully Validated Across Multi-Emulator Fleet & Isolated Backend QA**  
 **Role**: Principal Go Backend Engineer, Flutter Architect, Commerce Security Engineer, and QA Lead
@@ -43,7 +43,7 @@ In accordance with the mandatory multi-emulator agent validation rule:
 - **Binary Path**: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`
 - **Build Number**: `9104`
 - **SHA-256**: `F62F40901F1AB7EAF6FAD5AA31AFE553D1C00934675FA2B4582B4D5A02665BBD`
-- **Installation Verification**: Streamed install confirmed on all three assigned emulators; packages verified via `pm list packages local.grepmind.grepmind_mobile`.
+- **Installation Verification**: Streamed install confirmed on all three assigned emulators; packages verified via `pm list packages local.abashyaka.abashyaka_mobile`.
 
 ---
 
@@ -283,7 +283,7 @@ To satisfy the operator's explicit requirement for 100% on-device UI interaction
 ## 4. Known Limitations & Remaining Boundaries
 
 1. **Shared Database Protection**:
-   - Migrations 023 through 042 remain strictly isolated to the disposable QA environment (`grepmind_3e_qa_db`). Zero unapproved schema modifications have been applied to shared development or production databases.
+   - Migrations 023 through 042 remain strictly isolated to the disposable QA environment (`abashyaka_3e_qa_db`). Zero unapproved schema modifications have been applied to shared development or production databases.
 2. **Real-Money Inactivity**:
    - Real funds movement, live bank payouts, and production Fast2SMS provider integrations remain explicitly disabled. All payments and COD settlements were executed using isolated synthetic QA mechanisms.
 3. **No Unapproved Architecture**:

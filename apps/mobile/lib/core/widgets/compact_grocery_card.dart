@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 /// Compact grocery product card for 2-column quick-commerce grids (inspired by Blinkit & Zepto).
 /// Features 18-20dp rounded corners, pure white surface, high-contrast imagery, unit labels,

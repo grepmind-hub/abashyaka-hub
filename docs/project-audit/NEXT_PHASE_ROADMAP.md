@@ -1,4 +1,4 @@
-# Grepmind Near — Updated Next Phase Roadmap
+# Abashyaka — Updated Next Phase Roadmap
 
 Audit date: 5 November 2026. Priorities account for work completed since the November 3 audit. Effort is a solo-developer estimate for code plus focused tests and excludes provider/legal lead times.
 

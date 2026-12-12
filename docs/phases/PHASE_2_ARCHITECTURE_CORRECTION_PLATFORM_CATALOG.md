@@ -6,7 +6,7 @@
 
 ## Executive decision
 
-Adopt a **Grepmind-owned customer catalog with local-partner fulfillment** for the next customer-commerce architecture. Grepmind controls customer-facing product identity, availability policy, and selling price. Customers select products from the Grepmind catalog; they do not have to select a restaurant or shop first. The Go backend selects one eligible partner for the complete order. Local business discovery, restaurant reservations, hotel stays, and professional-service booking remain separate experiences.
+Adopt a **Abashyaka-owned customer catalog with local-partner fulfillment** for the next customer-commerce architecture. Abashyaka controls customer-facing product identity, availability policy, and selling price. Customers select products from the Abashyaka catalog; they do not have to select a restaurant or shop first. The Go backend selects one eligible partner for the complete order. Local business discovery, restaurant reservations, hotel stays, and professional-service booking remain separate experiences.
 
 The existing Phase 2B/2C implementation is real, but it implements the earlier merchant-menu model: carts and checkout quotes are keyed to a merchant `business_id`, and order lines reference merchant-owned `products`. Phase 2D order history/tracking code also exists in the current worktree and has been tested for that order model. The pasted prompt's statement that Phase 2D has not started is therefore stale for this checkout. This correction does not erase those records or claim the new platform model is implemented. Preserve the current implementation as a compatibility path while designing and then migrating the customer commerce entry point.
 
@@ -16,12 +16,12 @@ The existing Phase 2B/2C implementation is real, but it implements the earlier m
 
 | Concern | Current implementation (verified) | Corrected target |
 |---|---|---|
-| Customer selection | Opens a business profile/menu; cart requires that business | Starts in Orders → Grepmind catalog; partner is selected server-side |
-| Catalog ownership | `products.business_id` is required; merchant APIs create/update/delete catalog records | Platform catalog records are owned/approved by Grepmind; partner mappings describe supply, capacity, and availability |
+| Customer selection | Opens a business profile/menu; cart requires that business | Starts in Orders → Abashyaka catalog; partner is selected server-side |
+| Catalog ownership | `products.business_id` is required; merchant APIs create/update/delete catalog records | Platform catalog records are owned/approved by Abashyaka; partner mappings describe supply, capacity, and availability |
 | Cart identity | Flutter cart persists `business_id`; it rejects another merchant's items | Cart is keyed by customer and commerce vertical, with platform product/variant IDs; no required customer-facing partner ID |
 | Quote | `POST /businesses/{id}/orders/quote`; quote stores `business_id` | Quote validates platform items, address/area, one-partner fulfillability, platform prices, and quote expiry |
 | Order lines | `customer_order_items.product_id` references merchant `products` | One existing order model with immutable platform item/variant/price snapshots and an optional fulfillment partner assignment |
-| Fulfillment | The chosen business is the seller/fulfiller at checkout | A mapped, approved partner accepts one Grepmind order; Grepmind coordinates future shared delivery |
+| Fulfillment | The chosen business is the seller/fulfiller at checkout | A mapped, approved partner accepts one Abashyaka order; Abashyaka coordinates future shared delivery |
 | Operations portals | Merchant catalog CRUD can set merchant item price; admin has listing/KYC/offers/report operations, but no verified platform catalog management module | Admin owns platform catalog/price and partner mapping governance; merchants manage partner opt-in, supply stock/capacity, and assigned fulfillment |
 | Orders tab | Customer order history and bookings | Shopping hub with catalog entry, search, cart, active-order shortcut, and separate “My Orders & Bookings” destination |
 
@@ -38,7 +38,7 @@ Relevant existing code includes `apps/mobile/lib/core/screens/business_detail_sc
 | Cart | Riverpod state/lifecycle, persistence/error patterns, quantity controls | Replace merchant-scoped identity with vertical + platform item/variant ID; separate Food/Grocery carts | Platform catalog line model and migration-safe persistence version |
 | Pricing/checkout | Customer addresses, quote expiry, idempotency, integer minor-unit arithmetic, transactional submission | Quote must resolve partner eligibility and platform selling price; stock belongs to partner mapping | Platform catalog price/revision and fulfillment quote contracts |
 | Orders | `customer_orders`, `customer_order_items`, exact customer ownership, cancellation/history, event timeline | Support platform order origin and nullable/unselected partner assignment; retain old merchant orders | Partner assignment/offer records and separate fulfillment/delivery states |
-| Partner supply | Merchant business/branch, membership RBAC, coverage/hours, inventory controls | Merchant cannot alter platform selling price; expose mapped products and assigned Grepmind orders | Partner-product mapping, stock/capacity and acceptance workflow |
+| Partner supply | Merchant business/branch, membership RBAC, coverage/hours, inventory controls | Merchant cannot alter platform selling price; expose mapped products and assigned Abashyaka orders | Partner-product mapping, stock/capacity and acceptance workflow |
 | Admin | Existing authentication, root protections, audit log, moderation layout | Reuse admin design system and audit service | Platform catalog, variants/prices, partner mappings and exception workspaces |
 | Events | Existing authenticated SSE hub and notifications | Publish order/assignment transitions with customer/business scopes | Assignment timeout processing using existing worker after it is upgraded; no new broker |
 
@@ -48,8 +48,8 @@ Do not change historical migrations 001–020. The next schema work starts at mi
 
 ```mermaid
 flowchart TD
-  O[Orders tab: Order on Grepmind] --> L[Delivery location / address]
-  O --> S[Search Grepmind catalog]
+  O[Orders tab: Order on Abashyaka] --> L[Delivery location / address]
+  O --> S[Search Abashyaka catalog]
   O --> F[Food]
   O --> G[Groceries]
   O --> A[Active order shortcut, only when real]
@@ -70,7 +70,7 @@ flowchart TD
 
 Orders hub design: address/locality selector; catalog search; accessible cart badge; Food and Grocery entry cards; other verticals only when explicitly enabled; featured products/offers only from live, approved data; real active-order status; and “My Orders & Bookings.” Food and Grocery share reusable components but launch as separate carts. “Popular” requires actual ranking evidence; otherwise omit it or label content as curated with an auditable admin source. Empty, unavailable, offline, and location-required states must not invent products, prices, ratings, availability, orders, ETAs, or partner capacity.
 
-Home/Explore/Nearby continue local discovery. Business profiles may retain reservations, hotel booking, service requests, calling, and informational menus where appropriate. A restaurant menu is no longer a prerequisite for ordering from the Grepmind catalog; the existing merchant-specific food ordering path must remain clearly identified as legacy/compatibility until its use is decided, not silently presented as the new platform catalog.
+Home/Explore/Nearby continue local discovery. Business profiles may retain reservations, hotel booking, service requests, calling, and informational menus where appropriate. A restaurant menu is no longer a prerequisite for ordering from the Abashyaka catalog; the existing merchant-specific food ordering path must remain clearly identified as legacy/compatibility until its use is decided, not silently presented as the new platform catalog.
 
 ## 4. Proposed catalog domain
 
@@ -177,14 +177,14 @@ Do not modify migrations 001–020. Start at the next confirmed sequential numbe
 2. **Order compatibility (2R.3/2R.4):** add an explicit order source/model discriminator. Preserve existing `business_id` values for legacy selected-business orders. For platform orders, introduce separate nullable fulfillment partner linkage/assignment rather than putting platform catalog ownership in `business_id`. Before allowing `business_id` to be null, enumerate all readers, handlers, indexes, and reports; use a checked constraint distinguishing legacy/platform rows. Keep new order lines in the existing table with mutually exclusive nullable legacy `product_id` and platform variant ID plus immutable snapshots. Do not delete or rewrite historic rows.
 3. **Fulfillment:** partner assignment/offer rows with unique active assignment per order, attempt number, deadline, state, actor, reason, reservation linkage, and timestamps; separate delivery fields/table only when Phase 4 is approved.
 4. **Inventory reservations:** reservation rows or an equivalent constrained ledger with unique order/partner/item keys and release/consume state. Lock partner mappings or inventory rows in a consistent order. Make release/consume idempotent and transactionally tied to order cancellation/acceptance.
-5. **Backfill:** no automatic assumption that current merchant products are Grepmind catalog items. Admin-approved explicit mappings only. Existing orders remain unchanged and queryable.
+5. **Backfill:** no automatic assumption that current merchant products are Abashyaka catalog items. Admin-approved explicit mappings only. Existing orders remain unchanged and queryable.
 6. Test both clean database setup and upgrade from the current locally applied 001–020 state on disposable PostgreSQL/PostGIS. Historical migrations 005/008 have already documented clean-chain fixture prerequisites; do not “fix” them in this design task.
 
 ## 9. Merchant, admin, and rider impacts
 
 ### Merchant
 
-Keep Merchant tabs: Dashboard, Orders, Catalog, Earnings, Profile. The partner Catalog view becomes **Mapped Grepmind items / availability**, not global customer price editing. Merchants can request mapping/opt in, set stock or preparation capacity, and accept assigned orders. Existing merchant-owned catalog CRUD remains for local discovery and legacy supported operations. Preserve branch/member `business_id` isolation and existing owner/manager/staff rules. Earnings remain unavailable until real settlement data exists.
+Keep Merchant tabs: Dashboard, Orders, Catalog, Earnings, Profile. The partner Catalog view becomes **Mapped Abashyaka items / availability**, not global customer price editing. Merchants can request mapping/opt in, set stock or preparation capacity, and accept assigned orders. Existing merchant-owned catalog CRUD remains for local discovery and legacy supported operations. Preserve branch/member `business_id` isolation and existing owner/manager/staff rules. Earnings remain unavailable until real settlement data exists.
 
 ### Admin
 
@@ -197,7 +197,7 @@ Rider Mode stays role-gated. Partner acceptance and rider assignment are distinc
 ## 10. Security, RBAC, concurrency, and compatibility
 
 - Admin catalog writes: authenticated admin policy, root protections where applicable, audit history, bounded uploads/fields, validation, and no client-trusted actor or price revision.
-- Merchant mappings/stock/orders: every read/write derives membership from the authenticated user and scopes `business_id`; merchant may mutate only its own mapping/capacity and assigned fulfillment, never Grepmind selling price or another branch's order.
+- Merchant mappings/stock/orders: every read/write derives membership from the authenticated user and scopes `business_id`; merchant may mutate only its own mapping/capacity and assigned fulfillment, never Abashyaka selling price or another branch's order.
 - Customer carts, quotes, orders, cancellations, and events: authenticated customer ownership; 404 for another user's order/address/quote where needed; cart line IDs and totals are revalidated server-side.
 - Catalog and price changes: quote binds user, vertical, address revision, product variant, quantities, price revision, and expiry. Submit checks the same revision and returns explicit changed-price/unavailable details; no silent repricing.
 - Stock contention: transaction plus ordered row locks/reservation ledger, bounds on cart/item/quantity, no oversell, release on reject/timeout/cancel, and idempotent order/partner decisions.
@@ -228,7 +228,7 @@ Rider Mode stays role-gated. Partner acceptance and rider assignment are distinc
 
 ## 12. Decisions requiring product-owner approval
 
-1. Approve Grepmind-owned catalog and server-selected partner as the customer-commerce model.
+1. Approve Abashyaka-owned catalog and server-selected partner as the customer-commerce model.
 2. Approve separate Food and Grocery carts for MVP; mixed vertical cart stays disabled until an explicit one-partner capability is configured and approved.
 3. Define who creates/reviews product content and photos, who approves partner mappings, and whether partner mapping begins via request or admin assignment.
 4. Confirm launch verticals and scope: Food/Grocery only or other catalog categories later; “other enabled categories” must remain disabled until rules exist.

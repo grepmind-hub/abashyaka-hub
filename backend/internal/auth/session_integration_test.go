@@ -289,12 +289,12 @@ func refreshRequest(svc *Service, token string) *httptest.ResponseRecorder {
 
 func newSessionIntegrationService(t *testing.T) (*Service, string) {
 	t.Helper()
-	dsn := os.Getenv("GREPMIND_TEST_DATABASE_URL")
+	dsn := os.Getenv("ABASHYAKA_TEST_DATABASE_URL")
 	if dsn == "" {
 		dsn = os.Getenv("TEST_DATABASE_URL")
 	}
 	if dsn == "" {
-		t.Skip("set GREPMIND_TEST_DATABASE_URL to run PostgreSQL session lifecycle integration tests")
+		t.Skip("set ABASHYAKA_TEST_DATABASE_URL to run PostgreSQL session lifecycle integration tests")
 	}
 	adminDB, err := sqlx.Open("pgx", dsn)
 	if err != nil {

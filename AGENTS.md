@@ -1,10 +1,10 @@
 # AGENTS.md — Abashyaka
 
-Workspace: `D:\abashyaka-hub` (`/mnt/d/abashyaka-hub`). The original `D:\grepmind-near` workspace remains a preserved source; do not modify or remove it as part of this migration. Existing development deployment cutover requires separate approval.
+Workspace: `D:\abashyaka-hub` (`/mnt/d/abashyaka-hub`). The original `D:\abashyaka` workspace remains a preserved source; do not modify or remove it as part of this migration. Existing development deployment cutover requires separate approval.
 
 ## Project identity
 
-Abashyaka is a local business and service discovery platform under the Grepmind brand. Everything nearby. One tap away.
+Abashyaka is a local business and service discovery platform under the Abashyaka brand. Everything nearby. One tap away.
 
 
 ## Abashyaka Official Mobile UI Design Standard
@@ -42,7 +42,7 @@ All visual changes must be tested and compared with the approved reference desig
 
 > **Workspace note (2026-12-10):** the screen-by-screen `ref-image/` kit was
 > removed during the workspace migration cleanup (692 files) and is **archived
-> in the original workspace** (`/mnt/d/grepmind-near/ref-image/`, read-only).
+> in the original workspace** (`/mnt/d/abashyaka/ref-image/`, read-only).
 > Do not restore it wholesale into this workspace. The two references required
 > for day-to-day UI work live in `docs/design/reference/` (already present):
 > `premium_five_screens.webp` and `Abashyaka Choose Your Role Screen.png`.
@@ -165,7 +165,7 @@ Before installation or login:
 All debug and QA validation APKs must be built using the authoritative command below. Missing parameters will break backend API connectivity and FCM push OTP delivery:
 
 ```bash
-cd /mnt/d/abashyaka-hub/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
+cd /mnt/d/abashyaka-hub/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
 ```
 
 Whenever a new debug APK is built for validation:
@@ -221,8 +221,8 @@ Do not claim success unless checks were actually executed. If a check cannot run
 - Phase records and current approval boundaries are maintained in `docs/phases/README.md`; phase evidence must distinguish implemented, tested, blocked, and planned work.
 - Phase 0 repository audit and Phase 0B runtime baseline are historical records. Recheck current source and runtime before reusing any finding.
 - Phase 1 Unified Customer/Merchant/Rider navigation passed its documented validation on 6 November 2026. This does not imply that every historic screen inventory workflow is production-ready.
-- Phase 2A commerce audit/design was accepted. Phase 2B/2C and Phase 2D implementation records describe the earlier business-selected merchant-menu ordering model; those files are historical evidence and must not be rewritten as platform-catalog work. Phase 2R's Grepmind-owned catalog direction is accepted and documented in `docs/phases/PHASE_2_ARCHITECTURE_CORRECTION_PLATFORM_CATALOG.md`. Phases 2R.1–2R.4 passed for their documented scopes; see their phase reports. Migrations 023 and 024 remain unapplied to the shared development database. The Flutter analyzer baseline is 18 diagnostics (3 warnings, 15 infos); the latest full analysis attempt timed out, so do not assume the count remains unchanged. Run Go/Flutter commands from the user's interactive Windows-host PowerShell using plain `wsl` to enter Ubuntu. Do not invoke WSL through the sandboxed command bridge: it may return `Wsl/Service/E_ACCESSDENIED` even when interactive host PowerShell works. Phase 2E is approved; see the current acceptance status below.
-- The accepted platform-commerce direction is a Grepmind-owned customer catalog with explicit local-partner mappings and server-side one-partner fulfillment. Preserve existing `customer_orders` / `customer_order_items` for legacy orders, table reservations, and hotel bookings; extend them compatibly instead of introducing a competing legacy order model.
+- Phase 2A commerce audit/design was accepted. Phase 2B/2C and Phase 2D implementation records describe the earlier business-selected merchant-menu ordering model; those files are historical evidence and must not be rewritten as platform-catalog work. Phase 2R's Abashyaka-owned catalog direction is accepted and documented in `docs/phases/PHASE_2_ARCHITECTURE_CORRECTION_PLATFORM_CATALOG.md`. Phases 2R.1–2R.4 passed for their documented scopes; see their phase reports. Migrations 023 and 024 remain unapplied to the shared development database. The Flutter analyzer baseline is 18 diagnostics (3 warnings, 15 infos); the latest full analysis attempt timed out, so do not assume the count remains unchanged. Run Go/Flutter commands from the user's interactive Windows-host PowerShell using plain `wsl` to enter Ubuntu. Do not invoke WSL through the sandboxed command bridge: it may return `Wsl/Service/E_ACCESSDENIED` even when interactive host PowerShell works. Phase 2E is approved; see the current acceptance status below.
+- The accepted platform-commerce direction is a Abashyaka-owned customer catalog with explicit local-partner mappings and server-side one-partner fulfillment. Preserve existing `customer_orders` / `customer_order_items` for legacy orders, table reservations, and hotel bookings; extend them compatibly instead of introducing a competing legacy order model.
 - Customer online payment collection and claims that an order is paid remain out of scope through Phase 2. The approved payment roadmap is Phase 4: sandbox integration only after Phase 4A design review, with server-side provider verification. Phase 4A-Build, Phase 4B-A, and Phase 4B-B passed isolated QA; migrations 030–034 remain unapplied to shared development/production. Real-money activity, COD cash handling, merchant transfers, and rider payouts remain disabled during Phase 4 implementation and QA; see `docs/phases/README.md` and the corresponding Phase 4 reports.
 - Keep each Phase 2 subphase independently reviewable and validated. Stop at each stated gate; do not start a later subphase automatically.
 - Never treat older changelog claims, design mockups, QA fixtures, or local database counts as proof of current behavior. Cite actual files, executed commands, and runtime evidence. Phase 3F Rider Earnings is PASS for isolated QA only; migration 028 remains unapplied to shared development/production and real compensation/payouts remain disabled. Phase 3G-A is complete as a documentation/source audit; Phases 3G-B/C/D passed their documented isolated-QA scopes; migration 029 remains unapplied to shared development/production. No Phase 3 acceptance authorizes production recovery, customer payments/COD, payouts, GPS/ETA, or real compensation activation. Phase 4A design, 4A-Build, 4B-A, 4B-B, 4B-C, 4C and 4D passed their documented isolated-QA scopes. Phase 4C used synthetic QA only; migration 034 remains unapplied to shared development/production, and no physical cash or real-money transaction occurred. Phase 4D is PASS for isolated QA: both ₹220 UPI/COD payable batches were simulated and reconciled with balanced journals, and Merchant Web/Android read-only finance views matched; migrations 035/037 remain unapplied to shared/production and no real funds moved. Phase 4E.1–4E.3 passed their documented isolated-QA gates (G1, G2 and G3). Phase 4E.4 passed G4-B and its hardening suite for isolated QA. G4-C production provider activation remains disabled and unauthorized. G1's decision remains: backend may determine payable eligibility, but actual posting is explicit Admin `finance.post`; do not auto-post or add a fifth Finance role. The 30-race matrix was not executed as a whole; cite gate-specific executed scenarios only. Phase 3H remains deferred. Phase 5B is authorized for read-only Merchant/Rider Android settlement visibility only; no payout action, live money movement, migration, or additional application role is authorized. See `docs/phases/README.md` and the phase reports.
@@ -332,7 +332,7 @@ Authoritative showcase reference: `Abashyaka UI_UX App Showcase.png` (archived i
 ### Merchant Desktop & Multi-User Access Management Milestone
 - **Option 2 (Merchant Desktop Web Portal `apps/merchant-web`)**:
   - Containerized with Next.js 14 multi-stage Docker build on port 3001.
-  - Reverse proxied through Nginx via `/merchant/` and virtual host `merchant.near.grepmind.com`.
+  - Reverse proxied through Nginx via `/merchant/` and virtual host `merchant.near.abashyaka.com`.
   - Built-in multi-branch switcher, live bookings pipeline, catalog management, operating hours, and radius setup.
 - **Merchant Team & Multi-User Access Control (RBAC)**:
   - Database: `business_members` table linking `users` with `businesses` with roles: `owner`, `manager`, `staff`.
@@ -349,7 +349,7 @@ Authoritative showcase reference: `Abashyaka UI_UX App Showcase.png` (archived i
 ### Admin Web Portal & Operational Analytics Milestone
 - **Option 3 (Admin Web Portal `apps/admin-web`)**:
   - Containerized with Next.js 14 multi-stage Docker build on port 3000.
-  - Reverse proxied via Nginx path routing `http://localhost/admin/` and virtual host `admin.near.grepmind.com`.
+  - Reverse proxied via Nginx path routing `http://localhost/admin/` and virtual host `admin.near.abashyaka.com`.
   - Design adheres to 2026 Reference UI Kit (archived `ref-image/Admin web portal.png` in the original workspace): light-first interface, deep blue (`#2457D6`) primary, teal (`#0F766E`) accent, 16px card radius, Inter typography.
 - **Graphical Metrics View & Analytics Engine**:
   - Multi-Series SVG Area Chart: Tracks daily service inquiry volume vs completed jobs vs cancellations with gradient fills and hover tooltip.
@@ -375,9 +375,9 @@ Authoritative showcase reference: `Abashyaka UI_UX App Showcase.png` (archived i
 - **Option 4 (Object Storage & Direct Media Upload)**:
   - Database: Applied `backend/migrations/006_media_uploads.sql` (`media_uploads` tracking table).
   - Go Backend: MinIO S3 integration (`backend/internal/media/service.go`) using `minio-go/v7@v7.0.66` (compatible with Go 1.22 in Docker).
-  - Automatic bucket provisioning: Automatically verifies and creates bucket `grepmind-near` and attaches a public read policy (`s3:GetObject`).
+  - Automatic bucket provisioning: Automatically verifies and creates bucket `abashyaka` and attaches a public read policy (`s3:GetObject`).
   - Endpoints: `POST /api/v1/media/upload` (multipart with MIME validation, 10MB limit, timestamped UUID keying) and `GET /api/v1/media` (list media by purpose).
-  - Reverse Proxy: Nginx proxies `/media/` directly to `http://minio:9000/grepmind-near/`.
+  - Reverse Proxy: Nginx proxies `/media/` directly to `http://minio:9000/abashyaka/`.
   - API Contract: Documented in `api/openapi.yaml` under `media` tag.
   - Flutter Mobile: Added `uploadMedia` helper in `ApiClient` (`apps/mobile/lib/core/network/api_client.dart`).
   - Merchant Web Portal: Added `uploadMediaFile` in `apps/merchant-web/lib/api.ts` and interactive photo upload dropzone with preview thumbnail in `CatalogManager.tsx`.
@@ -402,7 +402,7 @@ Authoritative showcase reference: `Abashyaka UI_UX App Showcase.png` (archived i
 ### Hospitality, Hotels & Food Delivery Expansion Milestone
 - **Food Home Delivery & Multi-Item Ordering**:
   - Database: Applied `backend/migrations/008_hospitality_and_food_delivery.sql` adding `delivery_enabled`, `delivery_time_mins`, `delivery_fee`, `min_order_amount`, `table_booking_enabled`, `room_booking_enabled`, `amenities` to `businesses` and `dietary_type`, `food_category`, `preparation_time_min` to `products`.
-  - Go Backend: Extended `Business` and `Product` structs, updated `GetBusiness` to scan hospitality/amenity metadata and `ListProducts` to return dietary and food courses. Rebuilt and verified `grepmind_api` container.
+  - Go Backend: Extended `Business` and `Product` structs, updated `GetBusiness` to scan hospitality/amenity metadata and `ListProducts` to return dietary and food courses. Rebuilt and verified `abashyaka_api` container.
   - Mobile Models (`apps/mobile/lib/core/models/business.dart`): Added delivery, booking, amenity properties and `isVeg` / `isNonVeg` getters to `Business` and `Product`.
   - Categories Directory (`apps/mobile/lib/core/screens/categories_screen.dart`): Added `hotel` ("Hotels & Stays") with `Icons.hotel_rounded` and Teal styling.
   - Business Detail Screen (`apps/mobile/lib/core/screens/business_detail_screen.dart`):
@@ -443,7 +443,7 @@ Authoritative showcase reference: `Abashyaka UI_UX App Showcase.png` (archived i
 
 ### Phase 6 — Automated E2E Testing & CI/CD Pipeline
 - **Option 6 (Automated End-to-End Integration Testing & CI/CD)**:
-  - **Flutter Integration Tests**: `apps/mobile/integration_test/grepmind_e2e_test.dart` — OTP auth, search, service request, order history, merchant registration flows
+  - **Flutter Integration Tests**: `apps/mobile/integration_test/abashyaka_e2e_test.dart` — OTP auth, search, service request, order history, merchant registration flows
   - **Go Backend Tests**: `backend/tests/auth_test.go` — JWT token issuance, expiry, invalid secret token validation (3 tests passing)
   - **Next.js Web Portal Tests**: `apps/merchant-web/e2e/merchant.workspace.spec.ts` and `apps/admin-web/e2e/admin.workspace.spec.ts` — Playwright E2E tests
   - **CI/CD Pipeline**: `.github/workflows/ci.yml` — Automated testing pipeline for Flutter, Go, and Next.js
@@ -457,7 +457,7 @@ Authoritative showcase reference: `Abashyaka UI_UX App Showcase.png` (archived i
 ### Hospitality, Hotels & Food Delivery Expansion Milestone
 - **Food Home Delivery & Multi-Item Ordering**:
   - Database: Applied `backend/migrations/008_hospitality_and_food_delivery.sql` adding `delivery_enabled`, `delivery_time_mins`, `delivery_fee`, `min_order_amount`, `table_booking_enabled`, `room_booking_enabled`, `amenities` to `businesses` and `dietary_type`, `food_category`, `preparation_time_min` to `products`.
-  - Go Backend: Extended `Business` and `Product` structs, updated `GetBusiness` to scan hospitality/amenity metadata and `ListProducts` to return dietary and food courses. Rebuilt and verified `grepmind_api` container.
+  - Go Backend: Extended `Business` and `Product` structs, updated `GetBusiness` to scan hospitality/amenity metadata and `ListProducts` to return dietary and food courses. Rebuilt and verified `abashyaka_api` container.
   - Mobile Models (`apps/mobile/lib/core/models/business.dart`): Added delivery, booking, amenity properties and `isVeg` / `isNonVeg` getters to `Business` and `Product`.
   - Categories Directory (`apps/mobile/lib/core/screens/categories_screen.dart`): Added `hotel` ("Hotels & Stays") with `Icons.hotel_rounded` and Teal styling.
   - Business Detail Screen (`apps/mobile/lib/core/screens/business_detail_screen.dart`):

@@ -4,9 +4,9 @@
 **Date:** 19 November 2026  
 **Branch:** `abashyaka-dev-01`  
 **HEAD Commit:** `e9aa8750036950609fab0d2d007470511efd213d`  
-**Repository:** `D:\grepmind-near` (`/mnt/d/grepmind-near`)  
+**Repository:** `D:\abashyaka` (`/mnt/d/abashyaka`)  
 **Target Surface:** Customer Android App (`Pixel_8` / `emulator-5554`)  
-**Target APK Version:** Version Code 9101 (`local.grepmind.grepmind_mobile`)  
+**Target APK Version:** Version Code 9101 (`local.abashyaka.abashyaka_mobile`)  
 **Candidate APK SHA-256:** `942E8800C8CE9B87D68489B7BAAF9121457166D48D7457CC7DEC89353C208A01`  
 **Status / Decision:** **PASS** (Isolated QA Acceptance)
 
@@ -100,7 +100,7 @@ Command executed:
 flutter build apk --debug
 ```
 **Result:** `✓ Built build/app/outputs/flutter-apk/app-debug.apk in 163.9s`  
-**Package ID:** `local.grepmind.grepmind_mobile`  
+**Package ID:** `local.abashyaka.abashyaka_mobile`  
 **Version Code:** `9101`  
 **APK SHA-256:** `942E8800C8CE9B87D68489B7BAAF9121457166D48D7457CC7DEC89353C208A01`
 

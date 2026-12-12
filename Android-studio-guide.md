@@ -36,7 +36,7 @@ The Android emulator is a Windows application, but Flutter and Gradle run inside
 
 | SDK | Location | Used for |
 |---|---|---|
-| Linux SDK | `/home/grepmind/Android/Sdk` | Flutter, Gradle, `aapt`, `aapt2`, `zipalign`, Linux `adb` client, APK builds |
+| Linux SDK | `/home/abashyaka/Android/Sdk` | Flutter, Gradle, `aapt`, `aapt2`, `zipalign`, Linux `adb` client, APK builds |
 | Windows SDK | `D:\emulator\android-sdk` | Windows `adb.exe` server, `emulator.exe`, AVDs, emulator images |
 
 Do not point WSL `ANDROID_HOME` at the Windows SDK. The Windows SDK contains `aapt.exe` and `adb.exe` but no Linux executables, so Flutter on Linux cannot build with it.
@@ -52,7 +52,7 @@ Do not point WSL `ANDROID_HOME` at the Windows SDK. The Windows SDK contains `aa
 | Flutter | 3.47.8 stable |
 | Dart | 3.13.7 |
 | Java | OpenJDK 17.0.20.1 |
-| Linux Android SDK | `/home/grepmind/Android/Sdk` |
+| Linux Android SDK | `/home/abashyaka/Android/Sdk` |
 | Linux platform | `android-36` |
 | Linux build-tools | `36.0.0` |
 | Windows Android SDK | `D:\emulator\android-sdk` |
@@ -111,7 +111,7 @@ sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 The Linux command-line tools are installed at:
 
 ```text
-/home/grepmind/Android/Sdk/cmdline-tools/latest/bin/sdkmanager
+/home/abashyaka/Android/Sdk/cmdline-tools/latest/bin/sdkmanager
 ```
 
 If the Linux SDK is lost, rebuild it from scratch:
@@ -231,9 +231,9 @@ adb devices -l
 Expected values:
 
 ```text
-/home/grepmind/Android/Sdk
+/home/abashyaka/Android/Sdk
 tcp:<gateway-ip>:5037
-/home/grepmind/Android/Sdk/platform-tools/adb
+/home/abashyaka/Android/Sdk/platform-tools/adb
 Android Debug Bridge version 1.0.41
 emulator-5554    device    product:sdk_gphone64_x86_64 ...
 ```
@@ -363,7 +363,7 @@ The two SDKs are intentional:
 | `error: 10048` on Windows | Port 5037 is already held by an existing ADB server | Do not start a second server; find and stop the existing process, then restart with `-a` |
 | `adb devices` shows nothing in WSL | Emulator not running, ADB server not broadcast, or stale env | Start emulator, restart ADB bridge, reopen WSL terminal |
 | `flutter devices` shows only Linux | Flutter cannot see the emulator | Run `adb devices`, then `flutter doctor -v` |
-| `Android SDK file not found: .../aapt` | `ANDROID_HOME` points to the Windows SDK | Point it to `/home/grepmind/Android/Sdk` and install Linux build-tools |
+| `Android SDK file not found: .../aapt` | `ANDROID_HOME` points to the Windows SDK | Point it to `/home/abashyaka/Android/Sdk` and install Linux build-tools |
 | Multiple adb binaries warning | Ubuntu `adb` package and SDK `adb` are both installed | Harmless if the SDK path wins; optionally remove the Ubuntu package |
 | ADB version mismatch | Linux and Windows platform-tools differ | Update both to the same version, then restart the Windows server |
 | Emulator `offline` / `unauthorized` | Stale ADB connection or incomplete boot | Wait for boot, run `adb reconnect`, or restart the ADB server |
@@ -566,7 +566,7 @@ Typical warning:
 
 ```text
 ! Multiple adb binaries found:
-  - /home/grepmind/Android/Sdk/platform-tools/adb
+  - /home/abashyaka/Android/Sdk/platform-tools/adb
   - /usr/lib/android-sdk/platform-tools/adb
 ```
 
@@ -580,7 +580,7 @@ adb version
 Expected:
 
 ```text
-/home/grepmind/Android/Sdk/platform-tools/adb
+/home/abashyaka/Android/Sdk/platform-tools/adb
 ```
 
 Optional cleanup of the old Ubuntu package:
@@ -589,7 +589,7 @@ Optional cleanup of the old Ubuntu package:
 sudo apt remove adb
 ```
 
-Do not remove the SDK copy under `/home/grepmind/Android/Sdk/platform-tools`.
+Do not remove the SDK copy under `/home/abashyaka/Android/Sdk/platform-tools`.
 
 ### 7.9 ADB version mismatch
 

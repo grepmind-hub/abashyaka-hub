@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Executes the Complete Grepmind Near End-to-End UI and Platform Automation Suite.
+  Executes the Complete Abashyaka End-to-End UI and Platform Automation Suite.
 
 .DESCRIPTION
   Automates the complete lifecycle:
@@ -54,11 +54,11 @@ param(
 $ErrorActionPreference = 'Stop'
 
 Write-Host "========================================================================" -ForegroundColor Cyan
-Write-Host "  GREPMIND NEAR -- COMPLETE END-TO-END UI AND PLATFORM AUTOMATION SUITE" -ForegroundColor Cyan
+Write-Host "  ABASHYAKA NEAR -- COMPLETE END-TO-END UI AND PLATFORM AUTOMATION SUITE" -ForegroundColor Cyan
 Write-Host "========================================================================" -ForegroundColor Cyan
 
 # Locate active QA runner environment file in WSL
-$envFile = wsl -d Ubuntu bash -c "ls -t /home/grepmind/.cache/grepmind/qa-otp-runs/auth-otp-*.env 2>/dev/null | head -n 1"
+$envFile = wsl -d Ubuntu bash -c "ls -t /home/abashyaka/.cache/abashyaka/qa-otp-runs/auth-otp-*.env 2>/dev/null | head -n 1"
 $envFile = $envFile.Trim()
 if (-not $envFile) {
   throw "No active QA OTP runner environment file found in WSL."

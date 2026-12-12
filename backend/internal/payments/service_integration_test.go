@@ -436,7 +436,7 @@ func TestSandboxPaymentWebhookAndLedgerPostGISAcceptance(t *testing.T) {
 	callWebhook := func(raw []byte, signature string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(http.MethodPost, "/api/v1/payments/webhooks/"+sandboxProviderName, bytes.NewReader(raw))
 		req.SetPathValue("provider", sandboxProviderName)
-		req.Header.Set("X-Grepmind-Sandbox-Signature", signature)
+		req.Header.Set("X-Abashyaka-Sandbox-Signature", signature)
 		rec := httptest.NewRecorder()
 		svc.ReceiveSandboxWebhook(rec, req)
 		return rec

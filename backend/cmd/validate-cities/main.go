@@ -726,7 +726,7 @@ func (r *runner) uploadFixtureImage(slug, sourceURL string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	request.Header.Set("User-Agent", "Grepmind-Near-Local-QA/1.0")
+	request.Header.Set("User-Agent", "Abashyaka-Near-Local-QA/1.0")
 	response, err := r.client.Do(request)
 	if err != nil {
 		return "", fmt.Errorf("download category image: %w", err)

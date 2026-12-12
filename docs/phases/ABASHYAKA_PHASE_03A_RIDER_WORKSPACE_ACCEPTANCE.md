@@ -1,7 +1,7 @@
 # ABASHYAKA — PHASE 03A ACCEPTANCE REPORT
 ## Rider Welcome, Brand Polish & Modern Dashboard Acceptance
 
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Date**: 19 November 2026  
 **Status**: **PASS (Isolated QA Verified & 3-Emulator Validated)**  
@@ -16,7 +16,7 @@ Phase 03A initiates the comprehensive modernization of the Abashyaka Rider exper
 In this phase, legacy branding was eradicated across the rider codebase and replaced with official **Abashyaka Rider** identity (emerald green `#064D3A` / `#0B6B4A`, deep forest tones, and clean card hierarchy). The primary rider dashboard was restructured to deliver:
 - **Screen 8 (Offline State)**: Rider avatar, greeting (`Hello, Phase 3E QA Rider`), short ID pill (`ID: 0DC71C8B`), live `OFFLINE` status badge, prominent `Go Online` call to action, and summary metrics (`Today: ₹0`, `Orders: 0`).
 - **Screen 9 (Online State)**: Real-time transition to `ONLINE`, green pulse indicator, active shift status (`Receiving nearby orders...`), prominent `Go Offline` action, dynamic earnings and order stats (`Today: ₹680`, `Orders: 6`), vehicle specifications (`Vehicle: two wheeler`), status (`Verified`), and operating hub (`Odisha`).
-- **Full Brand Eradication**: Replaced all remaining legacy Grepmind strings, partner email addresses (`rider.partner@abashyaka.near`), and verification badges (`Verified Abashyaka Partner`, `UPI · verified by Abashyaka`).
+- **Full Brand Eradication**: Replaced all remaining legacy Abashyaka strings, partner email addresses (`rider.partner@abashyaka.near`), and verification badges (`Verified Abashyaka Partner`, `UPI · verified by Abashyaka`).
 
 ---
 
@@ -26,8 +26,8 @@ The debug APK candidate was built under WSL with the isolated QA environment def
 
 ```
 Build Command: flutter build apk --debug --no-pub --target-platform android-x64 --build-number=9101 --dart-define=API_BASE_URL=http://10.0.2.2:18083 --dart-define=QA_OTP_AUTOMATION=true
-Package: local.grepmind.grepmind_mobile
-APK Path: D:\grepmind-near\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk
+Package: local.abashyaka.abashyaka_mobile
+APK Path: D:\abashyaka\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk
 SHA-256: A20B979BA84BFA9A6054C8E33A9A969A0B34904EE477F9B78220EF55CE65FCBE
 ```
 
@@ -96,7 +96,7 @@ All evidence artifacts are recorded in `docs/phases/evidence/abashyaka-03a/`:
 1. **Brand Identity**: Complete transition to Abashyaka Rider theme (`#064D3A` emerald dark app bar, `#0F766E` accents, `#10B981` online pill, `#64748B` offline pill).
 2. **Privacy & Tracking**: Confirmed truthful note displayed: *"Dispatch availability is controlled by approved service localities. No GPS is collected."* No unsolicited device GPS tracking is initiated.
 3. **No Payout Activation**: Rider earnings display remains strictly read-only and backed by the verified financial ledger. Live payout or real money withdrawal buttons remain firmly disabled.
-4. **Isolated QA Database**: All testing occurred against isolated disposable QA containers (`grepmind_3e_qa_db` on port 55432 and `grepmind_4c_qa_api` on port 18083). Zero changes were made to shared development or production databases.
+4. **Isolated QA Database**: All testing occurred against isolated disposable QA containers (`abashyaka_3e_qa_db` on port 55432 and `abashyaka_4c_qa_api` on port 18083). Zero changes were made to shared development or production databases.
 
 ---
 

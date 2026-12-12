@@ -26,7 +26,7 @@ mechanism (all 28 files: 10 modified + 18 untracked verified accounted for:
 
 ## 2. Migration compatibility (existing staging/dev DB)
 
-- Live dev DB already has migrations **001–107** applied (incl. 101–107 from 8C). Candidate code = same tree as the currently running dev stack images (grepmind-near `abashyaka-*`), so **no migration run is required for cutover**; schema is identical.
+- Live dev DB already has migrations **001–107** applied (incl. 101–107 from 8C). Candidate code = same tree as the currently running dev stack images (abashyaka `abashyaka-*`), so **no migration run is required for cutover**; schema is identical.
 - **Fresh-database caveat (pre-existing repo defect, found during validation):** numbered migrations do **not** replay cleanly from zero — (a) 005 seeds a `fashion` business before the category exists (sanctioned replay script inserts it first), (b) 008 seeds products for a business inserted by the replay script, (c) **091 references `public.commercial_commission_policies`, a table no migration creates** (live table is `commercial_policies` from 059; 091's inserts silently target the missing relation on a fresh DB), (d) 055's product-code backfill assumes seeded merchant codes. The catalog `deploy/abashyaka/system-reference.sql` + `bootstrap-database.py` (schema-dump restore) remains the sanctioned fresh-provision path. **Fix-before-any-fresh-provision:** a small forward migration (108 is taken by the preserved COD branch — use the next free number on the dev-13 line) creating/renaming the commission table reference, or patch 091. Not done here (no code changes in freeze scope).
 - Validation DB note: isolated replay used the script's prerequisite inserts + FK-deferred replay for seed files, then verified 0 FK violations, 197-table parity with live (incl. the 091 shim table), and all 8C tables present (`customer_saved_items`, `experience_collections`, `pg_trgm`).
 
@@ -66,7 +66,7 @@ No env changes, no Cloudflare changes, no migration run (see §2). QA OTP inbox 
 
 - Preservation: local branch `abashyaka-dev-15-cod-enhancement` @ `6f89169` ("INCOMPLETE — not approved for deployment"). Local only; **not pushed**.
 - Candidate: `abashyaka-dev-14-workspace-migration` @ `9b5831f` + this plan's doc commit (hash in final report).
-- Original workspace `/mnt/d/grepmind-near` untouched by this task (read-only reference source for the two image files' provenance check; no writes made there).
+- Original workspace `/mnt/d/abashyaka` untouched by this task (read-only reference source for the two image files' provenance check; no writes made there).
 
 ## 8. Validation evidence (isolated hubval run, 10 Dec 2026)
 

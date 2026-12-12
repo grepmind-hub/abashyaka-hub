@@ -4,16 +4,16 @@ set +x
 
 # One-time synthetic Admin bootstrap for the specifically authorized isolated
 # Phase 4D QA settlement simulator. This creates no financial permission grant.
-readonly db=grepmind_3e_qa_db
-readonly dbname=grepmind_3e_qa
-readonly network=grepmind_3e_qa_net
+readonly db=abashyaka_3e_qa_db
+readonly dbname=abashyaka_3e_qa
+readonly network=abashyaka_3e_qa_net
 readonly phone='+919990000177'
 
 [[ "$(docker inspect -f '{{.Name}}' "$db" 2>/dev/null || true)" == "/$db" ]] || { echo "Expected isolated QA database container is missing." >&2; exit 2; }
 [[ "$(docker inspect -f '{{json .Mounts}}' "$db")" == '[]' ]] || { echo "Refusing a database with persistent mounts." >&2; exit 2; }
 [[ "$(docker inspect -f '{{json .HostConfig.Tmpfs}}' "$db")" == *"/var/lib/postgresql/data"* ]] || { echo "Refusing a database that is not tmpfs-backed." >&2; exit 2; }
 [[ "$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{println $k}}{{end}}' "$db" | tr -d '\r')" == "$network" ]] || { echo "Refusing a database outside the dedicated QA network." >&2; exit 2; }
-if docker network inspect "$network" -f '{{range $id,$c := .Containers}}{{println $c.Name}}{{end}}' | grep -Eq '^(grepmind_postgres|aayara-postgres)$'; then
+if docker network inspect "$network" -f '{{range $id,$c := .Containers}}{{println $c.Name}}{{end}}' | grep -Eq '^(abashyaka_postgres|aayara-postgres)$'; then
   echo "Shared PostgreSQL is attached to the QA network; refusing to proceed." >&2; exit 2
 fi
 

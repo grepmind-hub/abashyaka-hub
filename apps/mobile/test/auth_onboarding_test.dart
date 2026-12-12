@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/onboarding_screen.dart';
-import 'package:grepmind_mobile/core/screens/splash_screen.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
+import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
 
 class _FakeAuthNotifier extends AuthNotifier {
   int requestCount = 0;

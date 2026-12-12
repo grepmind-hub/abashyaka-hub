@@ -67,7 +67,7 @@ func TestAdminMerchantProductImage(t *testing.T) {
 		mediaSvc, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 	token := func(subject string) string {
 		t.Helper()
-		claims := jwt.RegisteredClaims{Subject: subject, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
+		claims := jwt.RegisteredClaims{Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
 		value, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)

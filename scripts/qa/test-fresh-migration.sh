@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-db="grepmind_3e_qa_db"
-dbname="grepmind_fresh_mig_test"
+db="abashyaka_3e_qa_db"
+dbname="abashyaka_fresh_mig_test"
 repo_root="/mnt/d/abashyaka-hub"
 
 echo "=== Dropping and recreating test database $dbname ==="
@@ -49,10 +49,10 @@ docker exec "$db" psql -U qa3e -d "$dbname" -t -A -c "SELECT count(*) FROM pg_in
 docker exec "$db" psql -U qa3e -d "$dbname" -t -A -c "SELECT count(*) FROM pg_trigger WHERE tgname='payout_provider_events_immutable';" | grep -q 1 && echo "✓ Trigger payout_provider_events_immutable exists"
 docker exec "$db" psql -U qa3e -d "$dbname" -t -A -c "SELECT count(*) FROM pg_trigger WHERE tgname='bank_beneficiary_audit_immutable';" | grep -q 1 && echo "✓ Trigger bank_beneficiary_audit_immutable exists"
 
-# Compare schema difference between fresh DB and grepmind_3e_qa
-qa_tables=$(docker exec "$db" psql -U qa3e -d grepmind_3e_qa -t -A -c "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';")
-echo "Tables in grepmind_3e_qa: $qa_tables"
-echo "Tables in grepmind_fresh_mig_test: $table_count"
+# Compare schema difference between fresh DB and abashyaka_3e_qa
+qa_tables=$(docker exec "$db" psql -U qa3e -d abashyaka_3e_qa -t -A -c "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';")
+echo "Tables in abashyaka_3e_qa: $qa_tables"
+echo "Tables in abashyaka_fresh_mig_test: $table_count"
 
 # Clean up disposable database
 docker exec "$db" psql -U qa3e -d postgres -c "DROP DATABASE $dbname;"

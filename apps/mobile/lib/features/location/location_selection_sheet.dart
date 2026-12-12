@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/theme/abashyaka_palette.dart';
-import 'package:grepmind_mobile/features/branding/abashyaka_theme.dart';
-import 'package:grepmind_mobile/features/location/serviceability_service.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
+import 'package:abashyaka_mobile/features/branding/abashyaka_theme.dart';
+import 'package:abashyaka_mobile/features/location/serviceability_service.dart';
 
 class LocationSelectionSheet extends ConsumerStatefulWidget {
   const LocationSelectionSheet({super.key});

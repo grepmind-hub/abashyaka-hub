@@ -10,8 +10,8 @@ test('updates the selected store profile and submits grocery pack prices', async
   };
   const products: unknown[] = [];
   await page.addInitScript(() => {
-    localStorage.setItem('grepmind_merchant_token', 'fixture-browser-token');
-    localStorage.setItem('grepmind_merchant_web_session', JSON.stringify({
+    localStorage.setItem('abashyaka_merchant_token', 'fixture-browser-token');
+    localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify({
       userId: 'fixture-owner', name: 'Fixture Owner', phone: '+919900000001', role: 'merchant',
     }));
   });

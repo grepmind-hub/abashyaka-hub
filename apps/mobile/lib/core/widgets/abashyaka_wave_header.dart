@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
 
 /// Shared compact Metallic Teal FluidWave header with the official Option 2
 /// [AbashyakaLogoMark] badge, optional back button, subtitle, action icons,

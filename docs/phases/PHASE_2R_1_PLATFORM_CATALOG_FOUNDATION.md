@@ -6,7 +6,7 @@
 
 ## Goal and boundaries
 
-This phase establishes the Grepmind-owned Food and Grocery catalog and explicit partner-to-variant fulfillment mappings. It is a separate domain from merchant-owned discovery products. It does not change the Phase 2B/2C/2D customer cart, checkout, or `customer_orders` workflows. No products are seeded. Customer Flutter screens, payment collection, dispatch, and rider GPS remain out of scope.
+This phase establishes the Abashyaka-owned Food and Grocery catalog and explicit partner-to-variant fulfillment mappings. It is a separate domain from merchant-owned discovery products. It does not change the Phase 2B/2C/2D customer cart, checkout, or `customer_orders` workflows. No products are seeded. Customer Flutter screens, payment collection, dispatch, and rider GPS remain out of scope.
 
 ## Implemented design
 
@@ -32,7 +32,7 @@ All Admin routes use existing `requireAdmin` authentication. Merchant capability
 |---|---|
 | Admin portal `npm run typecheck` | Passed after final UI and E2E edits |
 | Targeted Admin ESLint | Passed with 0 errors and no diagnostics on the changed Admin layout, catalog view, or E2E spec |
-| Admin production Docker build | Passed using `docker build --build-arg NEXT_PUBLIC_MERCHANT_PORTAL_URL=http://localhost:3001/ -t grepmind-admin-phase2r1-qa .` from `apps/admin-web`; no Google Fonts access was required |
+| Admin production Docker build | Passed using `docker build --build-arg NEXT_PUBLIC_MERCHANT_PORTAL_URL=http://localhost:3001/ -t abashyaka-admin-phase2r1-qa .` from `apps/admin-web`; no Google Fonts access was required |
 | Admin Playwright suite | Passed 4/4 tests against isolated Admin/API containers: OTP login screen, unauthenticated dashboard redirect, authenticated Admin workspace and sign-out, and full platform catalog workflow |
 | Admin browser catalog workflow | Passed: unauthenticated catalog request returned 401; Food and Grocery products created; Food description and selling price edited; activation/deactivation tested; search filter tested; eligible Jajpur partner coverage and finite-stock mapping configured and approved; Admin displayed private partner cost |
 | Merchant price isolation | Passed in Go API integration test: merchant attempt to change a platform variant selling price returned 403 |

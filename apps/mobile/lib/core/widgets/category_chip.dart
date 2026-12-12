@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 /// Circular category item matching Screen 7 (Home / Explore) in the UI showcase.
 class CategoryCircleItem extends StatelessWidget {

@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	adminDeviceCookie    = "__Host-grepmind-admin-device"
+	adminDeviceCookie    = "__Host-abashyaka-admin-device"
 	adminMPINLifetime    = 30 * 24 * time.Hour
 	adminMPINMaxFailures = 5
 )

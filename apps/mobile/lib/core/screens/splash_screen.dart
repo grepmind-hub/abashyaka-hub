@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/admin_portal_screen.dart';
-import 'package:grepmind_mobile/core/screens/role_selection_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/features/onboarding/introduction_screen.dart';
-import 'package:grepmind_mobile/main.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
+import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/features/onboarding/introduction_screen.dart';
+import 'package:abashyaka_mobile/main.dart';
 
 /// Screen 01 & 02: Opening & Splash Screen.
 ///

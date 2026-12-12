@@ -1,5 +1,5 @@
 -- Seed new synthetic QA identities for Grocery Merchant, new Customer, and new Rider
--- Target database: grepmind_3e_qa (isolated QA only)
+-- Target database: abashyaka_3e_qa (isolated QA only)
 
 -- 1. Users
 INSERT INTO users(id, phone_e164, display_name, status, preferred_language) VALUES

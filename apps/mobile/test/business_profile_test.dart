@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/providers/business_profile_provider.dart';
-import 'package:grepmind_mobile/core/screens/about_abashyaka_screen.dart';
+import 'package:abashyaka_mobile/core/providers/business_profile_provider.dart';
+import 'package:abashyaka_mobile/core/screens/about_abashyaka_screen.dart';
 
 PublicBusinessProfile profile(String version) =>
     PublicBusinessProfile.fromJson({

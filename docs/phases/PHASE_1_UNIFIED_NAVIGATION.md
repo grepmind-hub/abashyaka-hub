@@ -27,7 +27,7 @@ Android Back from a non-root workspace tab returns to that workspace's root tab.
 - `git diff --check`: PASS.
 - Existing `scripts/mobile_emulator.ps1 -Action BuildRun ... -ApiBaseUrl http://10.0.2.2:80`: PASS. Debug APK built with Flutter 3.47.8 in WSL, installed and launched on Windows emulator `emulator-5554`.
 - Emulator UI checks: Customer Home selected Cuttack; Orders opened; Android Back returned to Home; Saved opened from Profile; role chooser showed authorized Customer/Merchant roles and Rider locked; Merchant workspace and Catalog navigation opened; Earnings showed its unavailable state; Merchant workspace restored after force-stop/relaunch.
-- Screenshots are in the local Windows temp directory as `grepmind-phase1-final-home.png`, `grepmind-phase1-final-orders.png`, `grepmind-phase1-final-saved.png`, `grepmind-phase1-final-role-sheet.png`, `grepmind-phase1-final-merchant.png`, `grepmind-phase1-final-merchant-catalog.png`, `grepmind-phase1-final-merchant-earnings.png`, and `grepmind-phase1-final-session-restore.png`.
+- Screenshots are in the local Windows temp directory as `abashyaka-phase1-final-home.png`, `abashyaka-phase1-final-orders.png`, `abashyaka-phase1-final-saved.png`, `abashyaka-phase1-final-role-sheet.png`, `abashyaka-phase1-final-merchant.png`, `abashyaka-phase1-final-merchant-catalog.png`, `abashyaka-phase1-final-merchant-earnings.png`, and `abashyaka-phase1-final-session-restore.png`.
 
 ## Acceptance limits
 

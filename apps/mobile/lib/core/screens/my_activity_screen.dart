@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/l10n/experience_strings.dart';
-import 'package:grepmind_mobile/core/providers/cart_provider.dart';
-import 'package:grepmind_mobile/core/providers/customer_activity_provider.dart';
-import 'package:grepmind_mobile/core/screens/appointment_history_screen.dart';
-import 'package:grepmind_mobile/core/screens/billing_pdf_viewer_screen.dart';
-import 'package:grepmind_mobile/core/screens/customer_cart_screen.dart';
-import 'package:grepmind_mobile/core/screens/order_tracking_screen.dart';
-import 'package:grepmind_mobile/core/screens/service_request_screen.dart';
-import 'package:grepmind_mobile/core/screens/service_request_status_screen.dart';
-import 'package:grepmind_mobile/core/services/billing_document_service.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/core/widgets/premium_network_image.dart';
-import 'package:grepmind_mobile/core/widgets/skeleton_loader.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
+import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
+import 'package:abashyaka_mobile/core/providers/customer_activity_provider.dart';
+import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
+import 'package:abashyaka_mobile/core/screens/billing_pdf_viewer_screen.dart';
+import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
+import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
+import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
+import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
+import 'package:abashyaka_mobile/core/services/billing_document_service.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
 
 /// Phase 8C.8 — My Activity: revalidated Buy Again / Book Again with fresh
 /// confirmation, plus the unified orders/services/appointments timeline.

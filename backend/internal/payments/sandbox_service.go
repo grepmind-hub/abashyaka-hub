@@ -212,7 +212,7 @@ func (s *Service) ReceiveSandboxWebhook(w http.ResponseWriter, r *http.Request) 
 			writeFailure(w, 400, "WEBHOOK_EVENT_INVALID", "Refund event status is invalid.")
 			return
 		}
-		result, err := s.processVerifiedRefundEvent(r.Context(), verified, body, r.Header.Get("X-Grepmind-Sandbox-Signature"))
+		result, err := s.processVerifiedRefundEvent(r.Context(), verified, body, r.Header.Get("X-Abashyaka-Sandbox-Signature"))
 		if errors.Is(err, ErrWebhookReplayConflict) {
 			writeFailure(w, 409, "WEBHOOK_EVENT_CONFLICT", "Provider event ID was previously received with different content.")
 			return
@@ -234,7 +234,7 @@ func (s *Service) ReceiveSandboxWebhook(w http.ResponseWriter, r *http.Request) 
 		writeFailure(w, 400, "WEBHOOK_EVENT_INVALID", "Provider event object type is invalid.")
 		return
 	}
-	result, err := s.processVerifiedEvent(r.Context(), verified, body, r.Header.Get("X-Grepmind-Sandbox-Signature"))
+	result, err := s.processVerifiedEvent(r.Context(), verified, body, r.Header.Get("X-Abashyaka-Sandbox-Signature"))
 	if errors.Is(err, ErrWebhookReplayConflict) {
 		writeFailure(w, 409, "WEBHOOK_EVENT_CONFLICT", "Provider event ID was previously received with different content.")
 		return

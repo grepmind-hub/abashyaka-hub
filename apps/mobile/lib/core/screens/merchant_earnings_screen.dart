@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/models/merchant_finance.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/providers/merchant_finance_provider.dart';
-import 'package:grepmind_mobile/core/screens/merchant_billing_documents_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_statements_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/core/widgets/luxe_components.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/models/merchant_finance.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/providers/merchant_finance_provider.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_billing_documents_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_statements_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/widgets/luxe_components.dart';
 
 class MerchantEarningsScreen extends ConsumerStatefulWidget {
   const MerchantEarningsScreen({super.key, this.businessId});

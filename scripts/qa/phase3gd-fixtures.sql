@@ -1,5 +1,5 @@
 -- Disposable Phase 3G-D QA actors and one Kuanpal Food partner/catalog item.
--- Apply only to grepmind_3e_qa (tmpfs) after migrations through 029.
+-- Apply only to abashyaka_3e_qa (tmpfs) after migrations through 029.
 INSERT INTO users(id,phone_e164,display_name,status) VALUES
  ('3d000000-0000-4000-8000-000000000001','+919990000181','Phase 3G-D QA Customer','active'),
  ('3d000000-0000-4000-8000-000000000002','+919990000182','Phase 3G-D QA Merchant','active'),

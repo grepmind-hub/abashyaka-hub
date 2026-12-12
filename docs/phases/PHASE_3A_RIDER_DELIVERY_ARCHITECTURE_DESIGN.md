@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-Grepmind has a working platform-owned Food/Grocery order flow through partner preparation and `ready_for_pickup`. The repository has a Flutter Rider workspace shell, a backend `rider` role, locality IDs, partner locality coverage, order status events, and SSE infrastructure. It does **not** have rider applications, rider profiles, verification records, dispatch jobs/offers, assignments, pickup/delivery confirmation, rider location ingestion, or rider earnings.
+Abashyaka has a working platform-owned Food/Grocery order flow through partner preparation and `ready_for_pickup`. The repository has a Flutter Rider workspace shell, a backend `rider` role, locality IDs, partner locality coverage, order status events, and SSE infrastructure. It does **not** have rider applications, rider profiles, verification records, dispatch jobs/offers, assignments, pickup/delivery confirmation, rider location ingestion, or rider earnings.
 
 The recommended MVP is a single Flutter app and the existing Go modular monolith, backed by additive PostgreSQL/PostGIS tables. It starts only in **Cuttack → Kuanpal** and **Jajpur → Chhatia**. Jagatpur, Tangi, and Chandikhol remain planned and unavailable. Admin controls dispatch, with deterministic server-generated recommendations and manual override. Dispatch begins when partner preparation starts. One rider may hold at most one active delivery. Delivery status is authoritative first; live GPS, payments, batching, and payouts remain deferred.
 
@@ -56,7 +56,7 @@ Compatibility requirements:
 
 ## 3. Product model and operating assumptions
 
-Grepmind owns the customer catalog, order acceptance, partner eligibility, dispatch controls, and delivery coordination. One approved partner fulfills the entire order; one assigned rider carries it. Food and Grocery stay separate carts. Delivery runs only in explicitly enabled stable localities. A partner's `ready_for_pickup` is not proof that a rider has collected the order.
+Abashyaka owns the customer catalog, order acceptance, partner eligibility, dispatch controls, and delivery coordination. One approved partner fulfills the entire order; one assigned rider carries it. Food and Grocery stay separate carts. Delivery runs only in explicitly enabled stable localities. A partner's `ready_for_pickup` is not proof that a rider has collected the order.
 
 Initial rollout is limited to Cuttack/Kuanpal and Jajpur/Chhatia. Existing locality records for Jagatpur, Tangi, and Chandikhol are planned, not live. District catalog visibility, product locality availability, partner coverage, rider locality eligibility, and delivery-zone coverage are separate checks.
 
@@ -144,7 +144,7 @@ Collect only fields necessary to contact the rider, operate in assigned localiti
 - Reviewer, decision, reason code, timestamps, document check result, and audit references.
 - Emergency contact only if operations/legal review demonstrates a need and defines access and deletion.
 
-Do not collect Aadhaar copies by default; do not presume a single licence/registration rule covers bicycle, two-wheeler, or other vehicle types. Obtain India/Odisha legal advice on vehicle class, insurance, worker classification, police verification, medical/fitness checks, written terms, social-security obligations, and licensing applicability before onboarding real riders. The current Motor Vehicles Aggregator Guidelines include driver onboarding requirements; counsel must determine their applicability to Grepmind's goods-delivery model and any Odisha/state rules. The DPDP Act and 2025 Rules also require a reviewed privacy notice, purpose limitation, safeguards, retention and data-principal request workflow. These are design flags, not a finding of legal compliance.
+Do not collect Aadhaar copies by default; do not presume a single licence/registration rule covers bicycle, two-wheeler, or other vehicle types. Obtain India/Odisha legal advice on vehicle class, insurance, worker classification, police verification, medical/fitness checks, written terms, social-security obligations, and licensing applicability before onboarding real riders. The current Motor Vehicles Aggregator Guidelines include driver onboarding requirements; counsel must determine their applicability to Abashyaka's goods-delivery model and any Odisha/state rules. The DPDP Act and 2025 Rules also require a reviewed privacy notice, purpose limitation, safeguards, retention and data-principal request workflow. These are design flags, not a finding of legal compliance.
 
 Keep original KYC files separated from ordinary profile data. Store object key, media type, byte size, checksum, uploader, document type, expiry, review status, reviewer and audit timestamps. Do not persist public URLs. Use private buckets, least-privilege access, time-limited download authorization, encryption in transit/at rest where supported, malware/type validation, access logging, and deletion/retention jobs. Define exact retention periods with counsel before production use.
 
@@ -383,7 +383,7 @@ Keep these as separate money concepts and records:
 1. Customer delivery charge in the server quote/order snapshot.
 2. Partner settlement/supply basis (already private in platform mapping).
 3. Rider earning accrued for completed work.
-4. Grepmind gross margin/revenue and provider cost.
+4. Abashyaka gross margin/revenue and provider cost.
 5. Customer collection/payment state.
 6. Rider payout/settlement state.
 
@@ -410,7 +410,7 @@ Suggested permission separation: `rider_reviewer`, `dispatch_operator`, `deliver
 
 Merchant can view the same assigned platform order it already fulfills, plus a minimal rider handover panel: dispatch status, assigned rider display name/vehicle descriptor where justified, arrival status, pickup code when order ready and rider assignment active, handover confirmation, and report-exception action. Restrict every query by assigned `business_id` and membership. Do not display customer contact/address unless the existing operational policy requires a minimum field, and then reveal only while active fulfillment with audit/privacy controls.
 
-Merchant cannot select or assign arbitrary riders; search rider registry; see another business's deliveries; see rider identity documents, personal home/current off-duty location, or earnings; change Grepmind price/fees; change rider compensation; consume rider OTP; or mark `delivered`. The rider verifies pickup; partner confirms handover; only the assigned rider with valid customer proof can complete delivery, subject to audited support override.
+Merchant cannot select or assign arbitrary riders; search rider registry; see another business's deliveries; see rider identity documents, personal home/current off-duty location, or earnings; change Abashyaka price/fees; change rider compensation; consume rider OTP; or mark `delivered`. The rider verifies pickup; partner confirms handover; only the assigned rider with valid customer proof can complete delivery, subject to audited support override.
 
 ## 15. Proposed API contract outline (not added to OpenAPI)
 
@@ -513,7 +513,7 @@ Recommendations are defaults for discussion, not silently finalized policy. Comp
 
 | # | Decision and recommendation | Alternative / trade-off | Complexity / operational risk | Blocks |
 |---:|---|---|---|---|
-| 1 | **Rider model:** Grepmind-approved local riders (recommended for dispatch/accountability). | Independent delivery partners reduce direct onboarding but create more integration/contract boundaries. | M / worker classification and liability. | 3B operating launch. |
+| 1 | **Rider model:** Abashyaka-approved local riders (recommended for dispatch/accountability). | Independent delivery partners reduce direct onboarding but create more integration/contract boundaries. | M / worker classification and liability. | 3B operating launch. |
 | 2 | **Dispatch:** deterministic automatic recommendation + sequential offer, Admin override. | Fully manual is simpler but slower; open broadcast risks double claims and rider notification spam. | M / fairness and staffing. | 3C. |
 | 3 | **Dispatch timing:** begin when partner enters `preparing`. | At partner accept may create too-early waits; only at ready adds customer delay. | S / variable preparation duration. | 3C. |
 | 4 | **Offer timeout:** configurable 60-second pilot default. | Shorter wastes riders with poor connectivity; longer delays fallback. | S / response-time SLA. | 3C. |
@@ -527,7 +527,7 @@ Recommendations are defaults for discussion, not silently finalized policy. Comp
 | 12 | **Onboarding evidence:** minimal role/vehicle-specific checklist approved by legal review. | Uniform identity/licence/documents can over-collect or under-check some vehicle classes. | M / regulatory exposure. | Real 3B applications. |
 | 13 | **Service eligibility:** explicit stable locality ID grant plus enabled locality and partner coverage. | GPS radius alone is imprecise and can cross unsupported localities. | S / coverage gaps. | 3B/3C. |
 | 14 | **No rider available:** keep unassigned, alert Admin, retry/escalate; no fake ETA or silent cancel. | Cross-locality fallback needs approved boundaries and compensation. | S / delayed/cancelled orders. | 3C policy. |
-| 15 | **Unpaid orders:** `not_collected` is not COD; block production dispatch until funding/collection/risk ownership is decided. | Merchant collection, customer prepay, Grepmind-funded pilot, or another model each carries legal/accounting risk. | M / direct financial loss. | Blocks live 3C/3G; isolated QA can proceed. |
+| 15 | **Unpaid orders:** `not_collected` is not COD; block production dispatch until funding/collection/risk ownership is decided. | Merchant collection, customer prepay, Abashyaka-funded pilot, or another model each carries legal/accounting risk. | M / direct financial loss. | Blocks live 3C/3G; isolated QA can proceed. |
 | 16 | **Sensitive-data retention:** purpose-based minimum retention, private KYC, access audit; exact durations set after counsel/privacy review. | Fixed retention without legal basis risks over-retention or premature deletion. | M / regulatory and incident response. | Production onboarding/GPS. |
 | 17 | **Support overrides:** reason + evidence, audited; consider dual approval for delivery-complete override. | Single operator is faster but increases insider/fraud risk. | M / support staffing. | Final 3D workflow. |
 | 18 | **Adjacent locality fallback:** disabled by default; admin cannot cross locality unless coverage is explicitly enabled. | Wider pool improves availability but expands service promises and cost. | S / mis-delivery. | 3C. |

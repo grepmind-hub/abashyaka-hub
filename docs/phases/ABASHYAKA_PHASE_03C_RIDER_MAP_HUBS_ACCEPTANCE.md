@@ -1,7 +1,7 @@
 # ABASHYAKA — PHASE 03C ACCEPTANCE REPORT
 ## Rider Live Delivery Map, Route Guidance & Multi-Locality Hubs Acceptance
 
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Date**: 19 November 2026  
 **Status**: **PASS (Isolated QA Verified & 3-Emulator Validated)**  
@@ -47,8 +47,8 @@ The debug candidate APK was built with isolated QA flags and installed and verif
 
 ```
 Build Command: flutter build apk --debug --no-pub --target-platform android-x64 --build-number=9104 --dart-define=API_BASE_URL=http://10.0.2.2:18083 --dart-define=QA_OTP_AUTOMATION=true
-Package: local.grepmind.grepmind_mobile
-APK Path: D:\grepmind-near\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk
+Package: local.abashyaka.abashyaka_mobile
+APK Path: D:\abashyaka\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk
 SHA-256: F62F40901F1AB7EAF6FAD5AA31AFE553D1C00934675FA2B4582B4D5A02665BBD
 ```
 

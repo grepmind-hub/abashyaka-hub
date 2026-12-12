@@ -1,5 +1,5 @@
 {
-  "name": "grepmind-admin-web",
+  "name": "abashyaka-admin-web",
   "version": "1.0.0",
   "private": true,
   "description": "Abashyaka administrator portal (Next.js + TypeScript + Tailwind)",

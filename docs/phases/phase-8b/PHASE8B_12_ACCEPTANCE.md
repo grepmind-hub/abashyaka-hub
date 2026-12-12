@@ -16,7 +16,7 @@ Merchant/Admin web containers were also rebuilt/redeployed this day (they had be
 
 ## 1. Environment & constraints honored
 
-- **No new containers were created.** One incident to record honestly: an initial `docker compose -f docker-compose.yml build api` (root compose, `grepmind_*` names) started a parallel `grepmind_api/postgres/minio` set; it was stopped and removed in the same session, and the running stack was verified untouched and healthy. The actual rebuild used the authoritative deployment compose (`deploy/abashyaka/compose.yaml`, project `abashyaka`) for the `api` service only.
+- **No new containers were created.** One incident to record honestly: an initial `docker compose -f docker-compose.yml build api` (root compose, `abashyaka_*` names) started a parallel `abashyaka_api/postgres/minio` set; it was stopped and removed in the same session, and the running stack was verified untouched and healthy. The actual rebuild used the authoritative deployment compose (`deploy/abashyaka/compose.yaml`, project `abashyaka`) for the `api` service only.
 - **No alternate compose files** (`docker-compose.test.yml`/`staging.yml`) were used for any runtime validation. Automated tests ran against the pre-existing disposable test database only.
 - **No Cloudflare changes.** The tunnel and the 8 running `abashyaka-*` containers were not recreated (only `abashyaka-api` was rebuilt/redeployed in place, same container name).
 

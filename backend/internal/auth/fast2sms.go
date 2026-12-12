@@ -20,7 +20,7 @@ const fast2SMSSendOTPEndpoint = "https://www.fast2sms.com/dev/otp/send"
 
 // fast2SMSOTPProvider sends the backend-generated code through Fast2SMS's
 // current Smart OTP template endpoint. Provider-side verification is not used:
-// Grepmind remains the sole authority for challenge verification.
+// Abashyaka remains the sole authority for challenge verification.
 type fast2SMSOTPProvider struct {
 	endpoint   string
 	apiKey     string

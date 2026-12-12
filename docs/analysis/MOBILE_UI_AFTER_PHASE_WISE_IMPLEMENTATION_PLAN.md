@@ -2,8 +2,8 @@
 
 > **Date:** 26 November 2026  
 > **Branch:** `abashyaka-dev-4-analysis-fix` (10 commits ahead of `abashyaka-dev-03`)  
-> **Baseline Report:** [MOBILE_UI_ANALYSIS_REPORT.md](file:///d:/grepmind-near/docs/analysis/MOBILE_UI_ANALYSIS_REPORT.md)  
-> **Implementation Plan:** [MOBILE_UI_PHASE_WISE_IMPROVEMENT_PLAN.md](file:///d:/grepmind-near/docs/analysis/MOBILE_UI_PHASE_WISE_IMPROVEMENT_PLAN.md)
+> **Baseline Report:** [MOBILE_UI_ANALYSIS_REPORT.md](file:///d:/abashyaka/docs/analysis/MOBILE_UI_ANALYSIS_REPORT.md)  
+> **Implementation Plan:** [MOBILE_UI_PHASE_WISE_IMPROVEMENT_PLAN.md](file:///d:/abashyaka/docs/analysis/MOBILE_UI_PHASE_WISE_IMPROVEMENT_PLAN.md)
 
 ---
 

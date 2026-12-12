@@ -51,7 +51,7 @@ blindly over the only copy. Re-grant app role after restore.
 New host (cloud snapshot/volume attach if provider-managed) → scenario 6.
 
 ### 6. Complete server loss
-New host → clone repo (`grepmind-hub/abashyaka-hub`, branch at manifest commit
+New host → clone repo (`abashyaka-hub/abashyaka-hub`, branch at manifest commit
 family) → install secrets from password manager → deploy compose stack →
 restore latest set (offsite R2/S3 download + age decrypt offline if encrypted) →
 verification checklist below → DNS/tunnel re-point (Cloudflare routes unchanged

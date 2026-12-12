@@ -4,7 +4,7 @@
 
 ## Current evidence
 
-- Checkout `D:\grepmind-near`, branch `abashyaka-dev-02`; unrelated existing mobile modifications remain intact.
+- Checkout `D:\abashyaka`, branch `abashyaka-dev-02`; unrelated existing mobile modifications remain intact.
 - The deployed `https://api.abashyaka.com/healthz` returned HTTP 200. A public empty OTP request returned HTTP 503 `OTP_UNAVAILABLE`; the server is configured with the stub provider and no production SMS delivery.
 - Deployment database reports 0 users, 0 businesses and 0 delivery localities. Discovery, business operations, orders and delivery cannot be accepted as complete against this empty dataset.
 - The Flutter default API URL is `http://10.0.2.2:80`, an emulator-only address. `API_BASE_URL` accepts a build-time override, and the client adds `/api/v1` itself. Public builds must use `--dart-define=API_BASE_URL=https://api.abashyaka.com` and must not append `/api/v1` to the define.

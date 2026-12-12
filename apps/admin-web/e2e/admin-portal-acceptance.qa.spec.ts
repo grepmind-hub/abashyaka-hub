@@ -58,8 +58,8 @@ test('one QA Admin can enroll a PIN and use all read-only finance views', async 
   await page.screenshot({ path: testInfo.outputPath('finance-overview.png'), fullPage: true });
 
   const captured = execFileSync('docker', [
-    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'grepmind_5c_qa_db',
-    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'grepmind_5c_qa', '-c',
+    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'abashyaka_5c_qa_db',
+    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'abashyaka_5c_qa', '-c',
     `SELECT o.reference_code FROM customer_orders o JOIN payment_refunds r ON r.order_id=o.id`,
   ], { encoding: 'utf8' }).trim();
   expect(captured).toMatch(/^GN-[A-F0-9]{8}$/);

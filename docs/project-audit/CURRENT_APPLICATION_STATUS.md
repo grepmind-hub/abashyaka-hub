@@ -1,4 +1,4 @@
-# Grepmind Near — Current Application Status
+# Abashyaka — Current Application Status
 
 Audit date: 5 November 2026
 Git baseline: `409932a` (`feat(booking): add atomic appointment rescheduling`). The audit began with unrelated pre-existing changes in the Android debug manifest, local QA artifacts, and injection payload files; they were preserved. Only the requested audit documents were changed.
@@ -16,7 +16,7 @@ The local stack was running during this audit. Read-only queries found 50 busine
 
 | Area | Current implementation and evidence | Acceptance status |
 |---|---|---|
-| Mobile | Flutter app, Riverpod state, Dio API client; source under `apps/mobile/lib`. Android application ID is `local.grepmind.grepmind_mobile`. | Unit/widget suite passes; authenticated full-device acceptance was not rerun in this audit. |
+| Mobile | Flutter app, Riverpod state, Dio API client; source under `apps/mobile/lib`. Android application ID is `local.abashyaka.abashyaka_mobile`. | Unit/widget suite passes; authenticated full-device acceptance was not rerun in this audit. |
 | Backend | Go modular monolith using `net/http`, PostgreSQL/sqlx and domain packages under `backend/internal`; OpenAPI at `api/openapi.yaml`. | Full Go package suite and a fresh isolated PostgreSQL authorization/rescheduling integration test pass. |
 | Database | PostgreSQL 16 + PostGIS, migrations `001`–`016`; current local tables include availability exceptions, claim requests and merchant view analytics. | Local schema is populated. No migration ledger/forward migration runner or verified backup/restore process was found. Compose mounts SQL into PostgreSQL's first-initialization directory only. |
 | Merchant web | Next.js 14; authenticated snapshots and mutation calls in `apps/merchant-web/lib/api.ts` and `app/page.tsx`; uploads, requests, catalog, services, hours, offers, team and SSE clients are API-backed in source. | Build and browser E2E not verified in this environment. Current E2E source covers login screen and unauthenticated access, not authenticated CRUD. |
@@ -57,7 +57,7 @@ Statuses describe implementation maturity, not a percentage complete. “Verifie
 ## Fresh verification summary
 
 - `go test -count=1 ./...` in WSL: passed all Go packages.
-- `GREPMIND_TEST_DATABASE_URL=... go test ./cmd/api -run ^TestOwnershipAndTenantRoutes$ -count=1 -v`: passed against local PostgreSQL using a temporary isolated schema that the test removes.
+- `ABASHYAKA_TEST_DATABASE_URL=... go test ./cmd/api -run ^TestOwnershipAndTenantRoutes$ -count=1 -v`: passed against local PostgreSQL using a temporary isolated schema that the test removes.
 - Flutter `test/`: all 53 tests passed.
 - Flutter `analyze`: returned 119 lint findings, including warnings and informational findings; no clean analysis claim. Examples include unused declarations/imports and an unreachable switch default.
 - Local Compose: all listed services were up; API reported healthy. Read-only API smoke returned health `ok` and unauthenticated merchant access 401. Database counts are local-only as stated above.

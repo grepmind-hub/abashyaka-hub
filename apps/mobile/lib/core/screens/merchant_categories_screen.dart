@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
 
 /// Merchant-owned catalog categories persisted by the API.
 class MerchantCategoriesScreen extends StatefulWidget {

@@ -1,6 +1,6 @@
 # ABASHYAKA — PHASE 02A & 02B MERCHANT ONBOARDING & DASHBOARD ACCEPTANCE REPORT
 
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Phase Date**: 19 November 2026  
 **Status**: **PASS (Isolated QA & Mobile Multi-Emulator Verified)**  
@@ -65,25 +65,25 @@ Phase 02 Merchant Development implements the merchant experience for Abashyaka, 
 
 ### Go Backend Test Suite
 ```text
-ok  	grepmind-near/backend/internal/auth	(cached)
-ok  	grepmind-near/backend/internal/businessclaims	(cached)
-ok  	grepmind-near/backend/internal/codcash	(cached)
-ok  	grepmind-near/backend/internal/deliverydispatch	(cached)
-ok  	grepmind-near/backend/internal/discovery	(cached)
-ok  	grepmind-near/backend/internal/financialaccess	(cached)
-ok  	grepmind-near/backend/internal/financialledger	(cached)
-ok  	grepmind-near/backend/internal/merchantfinance	(cached)
-ok  	grepmind-near/backend/internal/moderation	(cached)
-ok  	grepmind-near/backend/internal/notifications	(cached)
-ok  	grepmind-near/backend/internal/operations	(cached)
-ok  	grepmind-near/backend/internal/payments	(cached)
-ok  	grepmind-near/backend/internal/payouts	(cached)
-ok  	grepmind-near/backend/internal/platformcatalog	(cached)
-ok  	grepmind-near/backend/internal/platformcommerce	(cached)
-ok  	grepmind-near/backend/internal/platformfulfillment	(cached)
-ok  	grepmind-near/backend/internal/qafixtures	(cached)
-ok  	grepmind-near/backend/internal/qaotpinbox	(cached)
-ok  	grepmind-near/backend/internal/riderearnings	(cached)
+ok  	abashyaka/backend/internal/auth	(cached)
+ok  	abashyaka/backend/internal/businessclaims	(cached)
+ok  	abashyaka/backend/internal/codcash	(cached)
+ok  	abashyaka/backend/internal/deliverydispatch	(cached)
+ok  	abashyaka/backend/internal/discovery	(cached)
+ok  	abashyaka/backend/internal/financialaccess	(cached)
+ok  	abashyaka/backend/internal/financialledger	(cached)
+ok  	abashyaka/backend/internal/merchantfinance	(cached)
+ok  	abashyaka/backend/internal/moderation	(cached)
+ok  	abashyaka/backend/internal/notifications	(cached)
+ok  	abashyaka/backend/internal/operations	(cached)
+ok  	abashyaka/backend/internal/payments	(cached)
+ok  	abashyaka/backend/internal/payouts	(cached)
+ok  	abashyaka/backend/internal/platformcatalog	(cached)
+ok  	abashyaka/backend/internal/platformcommerce	(cached)
+ok  	abashyaka/backend/internal/platformfulfillment	(cached)
+ok  	abashyaka/backend/internal/qafixtures	(cached)
+ok  	abashyaka/backend/internal/qaotpinbox	(cached)
+ok  	abashyaka/backend/internal/riderearnings	(cached)
 ```
 - All backend tests passing.
 
@@ -93,7 +93,7 @@ ok  	grepmind-near/backend/internal/riderearnings	(cached)
 ### Debug APK Build
 - **APK Path**: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`
 - **SHA-256**: `D648EA6FDCDD38CE798F309571ED7AB2D91E5CC5522944FE74DFF49005407618`
-- **Package**: `local.grepmind.grepmind_mobile`
+- **Package**: `local.abashyaka.abashyaka_mobile`
 
 ---
 

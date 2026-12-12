@@ -16,7 +16,7 @@ The Pixel 8 displayed the same platform order before and after the assigned part
 | Customer API and order history | PASS | `scripts/qa/phase2e-verify-customer-order.mjs` authenticated the QA customer, fetched `GET /api/v1/orders/{id}` and customer order history, then asserted the exact ID and status sequence. It printed no OTP or token. |
 | PostgreSQL state | PASS | The isolated database recorded `ready_for_pickup`, `not_collected`, and four append-only events in order. |
 | Payment and delivery claims | PASS | Payment remained `not_collected`. No rider assignment or ETA was present; the app stated that delivery estimate and live location were unavailable. |
-| QA cleanup | PASS | Removed all five isolated containers, `grepmind-phase2e-qa-net`, and the two QA-only API/Merchant images. Shared Grepmind containers remained running and healthy. |
+| QA cleanup | PASS | Removed all five isolated containers, `abashyaka-phase2e-qa-net`, and the two QA-only API/Merchant images. Shared Abashyaka containers remained running and healthy. |
 
 ## Order evidence
 
@@ -41,12 +41,12 @@ The first isolated Merchant Portal container was an older image and did not incl
 
 Commands executed in this final acceptance run:
 
-- `wsl -e bash -lc 'cd /mnt/d/grepmind-near && docker build --build-arg API_PROXY_TARGET=http://grepmind-phase2e-qa-nginx/api/v1 -t grepmind-near-merchant-web:phase2e-final-qa ./apps/merchant-web'` — **PASS**, Next.js production build completed. Docker emitted five existing legacy `ENV` syntax warnings from the Dockerfile.
-- `wsl -e bash -lc 'cd /mnt/d/grepmind-near && node scripts/qa/phase2e-verify-customer-order.mjs dce70c14-7da8-480a-9161-d73aa0563b59'` — **PASS**, exact customer-owned order and history, ordered status list, and unpaid state verified.
-- Read-only PostgreSQL queries against `grepmind_phase2e_qa` — **PASS**, final order/payment status and four event rows matched API/UI.
+- `wsl -e bash -lc 'cd /mnt/d/abashyaka && docker build --build-arg API_PROXY_TARGET=http://abashyaka-phase2e-qa-nginx/api/v1 -t abashyaka-merchant-web:phase2e-final-qa ./apps/merchant-web'` — **PASS**, Next.js production build completed. Docker emitted five existing legacy `ENV` syntax warnings from the Dockerfile.
+- `wsl -e bash -lc 'cd /mnt/d/abashyaka && node scripts/qa/phase2e-verify-customer-order.mjs dce70c14-7da8-480a-9161-d73aa0563b59'` — **PASS**, exact customer-owned order and history, ordered status list, and unpaid state verified.
+- Read-only PostgreSQL queries against `abashyaka_phase2e_qa` — **PASS**, final order/payment status and four event rows matched API/UI.
 - Pixel 8 UI — **PASS**, opened exact order details, observed full status timeline, tapped refresh, and observed the same current status and event history.
-- `docker rm -f` for the five named QA containers, `docker network rm grepmind-phase2e-qa-net`, and removal of the two QA-only images — **PASS**.
-- Post-cleanup `docker ps` — **PASS**, shared `grepmind_api`, Merchant Portal, Admin Portal, worker, Nginx, MinIO and PostgreSQL remained running; QA containers/network/images were absent.
+- `docker rm -f` for the five named QA containers, `docker network rm abashyaka-phase2e-qa-net`, and removal of the two QA-only images — **PASS**.
+- Post-cleanup `docker ps` — **PASS**, shared `abashyaka_api`, Merchant Portal, Admin Portal, worker, Nginx, MinIO and PostgreSQL remained running; QA containers/network/images were absent.
 
 Earlier Phase 2E work recorded in the previous report remains applicable: Go suite passed against isolated PostgreSQL; Flutter tests passed (73); Admin and Merchant typecheck/build passed; OpenAPI parsed as 3.0.3 with 109 paths; Flutter analysis reported 18 existing diagnostics (3 warnings, 15 infos, no errors; exit code 1); ownership, isolation, rejection, idempotency, stock and concurrency tests passed. These suites were not rerun during this narrow final device check.
 

@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/notifications/notification_manager.dart';
+import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
 
 /// Lightweight in-app notification item populated from live FCM foreground messages.
 class InAppNotificationItem {

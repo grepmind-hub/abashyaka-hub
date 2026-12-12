@@ -25,8 +25,8 @@ test('finance Admin can open Payment Tracking from the live reconciliation queue
     attempt_status: string; attempt_number: number; amount_minor: number; currency: string; outcome: string;
   };
   const fixtures: Exception[] = JSON.parse(execFileSync('docker', [
-    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'grepmind_5c_qa_db',
-    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'grepmind_5c_qa', '-c', sql,
+    'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'abashyaka_5c_qa_db',
+    'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'abashyaka_5c_qa', '-c', sql,
   ], { encoding: 'utf8' }));
   expect(fixtures).toHaveLength(2);
   const outstanding = fixtures.find((entry) => entry.attempt_status === 'reconciliation_required');

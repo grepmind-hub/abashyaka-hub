@@ -8,7 +8,7 @@ The user authorized internal database, storage, backend, portal and Nginx deploy
 
 | Check | Actual result |
 |---|---|
-| Checkout | `D:\grepmind-near`, `abashyaka-dev-02`, HEAD `8d5eb0fec1e10417073c01419201ac1859c3e78c` |
+| Checkout | `D:\abashyaka`, `abashyaka-dev-02`, HEAD `8d5eb0fec1e10417073c01419201ac1859c3e78c` |
 | Preserved branch | `git branch -v` shows `abashyaka-dev-01` still at `8d5eb0f`; no branch switch, reset, checkout creation or Git mutation performed |
 | Existing mobile work | `order_tracking_screen.dart`: 38 insertions, 16 deletions; `order_history_test.dart`: 90 insertions, 4 deletions; left untouched |
 | Mobile file SHA-256 | screen: `03982411e0b4b8b3efe39456230cbba53b68046351a79cb95a3b4f698b0f97ab`; test: `74094f54beab8af07e150d3ff84a68855730b8085fc23ee7ecdbb85104563591` |
@@ -28,7 +28,7 @@ SSH checks used `BatchMode=yes`, `ConnectTimeout=10`, and supported Windows host
 
 The original committed-source archive contains tracked QA test results, QA runners and fixtures. It was not transferred. A separately named cleaned archive was prepared from it without changing the checkout or either original archive:
 
-`D:\grepmind-near\dist\deployment-20261120\abashyaka-base-clean.tar.gz`
+`D:\abashyaka\dist\deployment-20261120\abashyaka-base-clean.tar.gz`
 
 SHA-256: `5cbaf640dcc8411608edcfd5ffe645709749c3ff16f36567ae7fc0b22a7b0195`.
 

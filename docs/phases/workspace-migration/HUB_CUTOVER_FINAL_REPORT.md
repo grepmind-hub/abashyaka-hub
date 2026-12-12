@@ -94,7 +94,7 @@ No rebuild was performed for cutover beyond the candidate build in preparation.
 
 ## Original workspace preservation
 
-`/mnt/d/grepmind-near` untouched: same branch `abashyaka-dev-12-customer-web`, only the two
+`/mnt/d/abashyaka` untouched: same branch `abashyaka-dev-12-customer-web`, only the two
 intentionally-untracked reference folders (`Customer_Experience/`, `LocalServices/`) present.
 No writes were made there during cutover preparation or execution.
 

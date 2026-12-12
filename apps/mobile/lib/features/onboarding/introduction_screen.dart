@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/admin_portal_screen.dart';
-import 'package:grepmind_mobile/core/screens/onboarding_screen.dart';
-import 'package:grepmind_mobile/core/screens/role_selection_screen.dart';
-import 'package:grepmind_mobile/core/screens/splash_screen.dart';
-import 'package:grepmind_mobile/core/widgets/metallic_button.dart';
-import 'package:grepmind_mobile/features/branding/abashyaka_theme.dart';
-import 'package:grepmind_mobile/features/onboarding/introduction_preferences.dart';
-import 'package:grepmind_mobile/main.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
+import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
+import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
+import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
+import 'package:abashyaka_mobile/core/widgets/metallic_button.dart';
+import 'package:abashyaka_mobile/features/branding/abashyaka_theme.dart';
+import 'package:abashyaka_mobile/features/onboarding/introduction_preferences.dart';
+import 'package:abashyaka_mobile/main.dart';
 
 /// Screen 03: Get Started / Onboarding Screen.
 ///

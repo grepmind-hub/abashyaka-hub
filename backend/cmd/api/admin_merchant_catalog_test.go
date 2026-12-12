@@ -41,7 +41,7 @@ func TestAdminMerchantCatalog(t *testing.T) {
 			r.Header.Set("Idempotency-Key", creationKey)
 		}
 		if user != "" {
-			claims := jwt.RegisteredClaims{Subject: user, Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
+			claims := jwt.RegisteredClaims{Subject: user, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
 			token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(cfg.JWTSecret))
 			if err != nil {
 				t.Fatal(err)

@@ -1,4 +1,4 @@
-# Grepmind Near — End-to-End UI & Platform Automation Suite Report
+# Abashyaka — End-to-End UI & Platform Automation Suite Report
 
 **Execution Timestamp**: 2026-11-15T12:38:58.753Z  
 **Target API**: `http://127.0.0.1:18083/api/v1`  
@@ -29,7 +29,7 @@
 | **TC-03** | Food Platform Order with UPI Payment & Dual-Code Delivery | ❌ FAIL | 4.24s | Pickup code failed: {"error":{"code":"NOT_FOUND","message":"Delivery job not found for this business."}} |
 | **TC-04** | Grocery Platform Order with COD Payment & Dual-Code Delivery | ✅ PASS | 0.91s | orderReference: `GN-D323BA5E`, orderId: `d323ba5e-1086-4b80-a834-c0416b3d65f8`, paymentMethod: `cash_on_delivery`, amountRupees: `180`, deliveryJobId: `ed3f476f-c03a-47cf-88fb-2fbeef4a9c98`, pickupCode: `05172715`, deliveryCode: `72641726`, codLiabilityCollected: `₹180`, finalStatus: `delivered` |
 | **TC-05** | Rider COD Remittance & Settlement Double-Entry Ledger Verification | ✅ PASS | 0.18s | remittanceId: `637a2eb2-dc28-4e41-ac5e-2e5fe088ecbf`, settlementBatchId: `Completed`, payoutTransferId: `Executed`, bankUtr: `QA_UTR_VERIFIED`, doubleEntryInvariant: `PASSED (Zero-Balance)` |
-| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 1.76s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/grepmind-near/reports/evidence` |
+| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 1.76s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/abashyaka/reports/evidence` |
 
 ---
 
@@ -91,7 +91,7 @@
 
 ## 5. Screen Capture Evidence
 
-Evidence captured under `/mnt/d/grepmind-near/reports/evidence`:
+Evidence captured under `/mnt/d/abashyaka/reports/evidence`:
 - `customer_live.png`: Customer Home / Orders view
 - `merchant_live.png`: Merchant Workspace & Catalog
 - `rider_live.png`: Rider Dashboard & Active Delivery view

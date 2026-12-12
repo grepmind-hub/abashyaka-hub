@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:grepmind_mobile/core/notifications/notification_manager.dart';
+import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
 
 /// Foreground OTP notification banner matching the approved Abashyaka design.
 ///

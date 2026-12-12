@@ -65,7 +65,7 @@ Phase 3E extends the accepted Phase 3D delivery state machine with authenticated
 | Command/check | Result |
 |---|---|
 | `env -u TEST_DATABASE_DSN go test -count=1 ./...` | PASS; full Go suite, with opt-in DB tests excluded from this broad run. |
-| `TEST_DATABASE_DSN="host=127.0.0.1 port=55432 user=qa3e password=… dbname=grepmind_3e_qa sslmode=disable" go test -count=1 ./internal/deliverydispatch -run TestDispatchPrepareOfferAcceptAndIsolation` | PASS against the disposable QA database, including no-assignment summary behavior and ownership checks. The password is omitted from this record. |
+| `TEST_DATABASE_DSN="host=127.0.0.1 port=55432 user=qa3e password=… dbname=abashyaka_3e_qa sslmode=disable" go test -count=1 ./internal/deliverydispatch -run TestDispatchPrepareOfferAcceptAndIsolation` | PASS against the disposable QA database, including no-assignment summary behavior and ownership checks. The password is omitted from this record. |
 | `flutter test --no-pub` | PASS, 87 tests. |
 | `flutter test --no-pub test/order_tracking_format_test.dart` | PASS, 5 focused terminal-state/timeline tests. |
 | `flutter analyze --no-pub lib/core/screens/order_tracking_screen.dart` | PASS, no issues in the touched tracking screen. |
@@ -78,7 +78,7 @@ Phase 3E extends the accepted Phase 3D delivery state machine with authenticated
 
 | Command/check | Result |
 |---|---|
-| `wsl -e bash -lc 'cd /mnt/d/grepmind-near/backend && go test -count=1 ./...'` | PASS; all Go packages. Opt-in DB tests are separate. |
+| `wsl -e bash -lc 'cd /mnt/d/abashyaka/backend && go test -count=1 ./...'` | PASS; all Go packages. Opt-in DB tests are separate. |
 | `TEST_DATABASE_DSN=<disposable _qa DSN> go test -count=1 ./internal/deliverydispatch -run TestDispatchPrepareOfferAcceptAndIsolation` | PASS against the tmpfs-backed QA DB. The DSN/password is intentionally omitted. |
 | `flutter test --no-pub` | PASS; 87 tests. |
 | `flutter analyze --no-pub` | Completed; exit 1 with 18 diagnostics (3 warnings, 15 infos, 0 errors), equal to the recorded 18-diagnostic baseline. |

@@ -421,12 +421,12 @@ func verifyRefundAfterRuntimeAllocation(t *testing.T, db, runtime *database.DB, 
 		t.Fatal(err)
 	}
 	at := time.Now().UTC()
-	raw, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "grepmind_sandbox",
+	raw, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "abashyaka_sandbox",
 		EventID: uuid.NewString(), ProviderReference: ref, Status: "succeeded", AmountMinor: amount, Currency: "INR", EventAt: at})
 	for range 2 {
-		req := httptest.NewRequest(http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(raw))
-		req.SetPathValue("provider", "grepmind_sandbox")
-		req.Header.Set("X-Grepmind-Sandbox-Signature", provider.Sign(raw, at))
+		req := httptest.NewRequest(http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(raw))
+		req.SetPathValue("provider", "abashyaka_sandbox")
+		req.Header.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(raw, at))
 		result = httptest.NewRecorder()
 		svc.ReceiveSandboxWebhook(result, req)
 		if result.Code != http.StatusOK {
@@ -1028,12 +1028,12 @@ func verifyWorkerRefundRace(t *testing.T, owner, runtime *database.DB, provider 
 		t.Fatal(err)
 	}
 	now := time.Now().UTC()
-	raw, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "grepmind_sandbox",
+	raw, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "abashyaka_sandbox",
 		EventID: uuid.NewString(), ProviderReference: reference, Status: "succeeded", AmountMinor: amount, Currency: "INR", EventAt: now})
 	webhook := func() *httptest.ResponseRecorder {
-		req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(raw))
-		req.SetPathValue("provider", "grepmind_sandbox")
-		req.Header.Set("X-Grepmind-Sandbox-Signature", provider.Sign(raw, now))
+		req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(raw))
+		req.SetPathValue("provider", "abashyaka_sandbox")
+		req.Header.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(raw, now))
 		rec := httptest.NewRecorder()
 		svc.ReceiveSandboxWebhook(rec, req)
 		return rec
@@ -1120,12 +1120,12 @@ func verifyWorkerRefundRace(t *testing.T, owner, runtime *database.DB, provider 
 				t.Fatal(err)
 			}
 			at := time.Now().UTC()
-			body, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "grepmind_sandbox",
+			body, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "abashyaka_sandbox",
 				EventID: uuid.NewString(), ProviderReference: secondRef, Status: "succeeded", AmountMinor: secondAmount, Currency: "INR", EventAt: at})
 			for range 2 {
-				req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(body))
-				req.SetPathValue("provider", "grepmind_sandbox")
-				req.Header.Set("X-Grepmind-Sandbox-Signature", provider.Sign(body, at))
+				req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(body))
+				req.SetPathValue("provider", "abashyaka_sandbox")
+				req.Header.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(body, at))
 				rec := httptest.NewRecorder()
 				svc.ReceiveSandboxWebhook(rec, req)
 				if rec.Code != http.StatusOK {
@@ -2483,7 +2483,7 @@ func TestSettlementAllocationLifecycle062PostGIS(t *testing.T) {
 				exec(`UPDATE payment_refunds SET status='processing',provider_reference=$2 WHERE id=$1`, refund, provider)
 				var evidence string
 				if err := tx.Get(&evidence, `INSERT INTO payment_provider_events(provider,provider_event_id,provider_reference,event_type,amount_minor,currency,event_at,payload_sha256,signature_key_id)
-					VALUES('grepmind_sandbox',$1::text,$1::text,'refund.succeeded',$2,'INR',now(),sha256(convert_to($1::text,'UTF8')),'qa-evidence') RETURNING id::text`, provider, amount); err != nil {
+					VALUES('abashyaka_sandbox',$1::text,$1::text,'refund.succeeded',$2,'INR',now(),sha256(convert_to($1::text,'UTF8')),'qa-evidence') RETURNING id::text`, provider, amount); err != nil {
 					t.Fatal(err)
 				}
 				var journal, retry string
@@ -2707,15 +2707,15 @@ func TestSettlementAllocationLifecycle062PostGIS(t *testing.T) {
 					}
 				}
 				now := time.Now().UTC()
-				raw, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "grepmind_sandbox",
+				raw, _ := json.Marshal(payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "abashyaka_sandbox",
 					EventID: uuid.NewString(), ProviderReference: reference, Status: "succeeded", AmountMinor: amount, Currency: "INR", EventAt: now})
 				signedRefunds = append(signedRefunds, signedRefund{raw, now, refundID, reference})
 			}
 			send := func(ctx context.Context, event signedRefund) {
 				for i := 0; i < 2; i++ {
-					req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(event.body))
-					req.SetPathValue("provider", "grepmind_sandbox")
-					req.Header.Set("X-Grepmind-Sandbox-Signature", prov.Sign(event.body, event.at))
+					req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(event.body))
+					req.SetPathValue("provider", "abashyaka_sandbox")
+					req.Header.Set("X-Abashyaka-Sandbox-Signature", prov.Sign(event.body, event.at))
 					rec := httptest.NewRecorder()
 					componentSvc.ReceiveSandboxWebhook(rec, req)
 					if rec.Code != http.StatusOK {
@@ -2798,9 +2798,9 @@ func TestSettlementAllocationLifecycle062PostGIS(t *testing.T) {
 					defer close(refundDone)
 					if settlementFirst || transitionSecond {
 						event := signedRefunds[0]
-						req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(event.body))
-						req.SetPathValue("provider", "grepmind_sandbox")
-						req.Header.Set("X-Grepmind-Sandbox-Signature", prov.Sign(event.body, event.at))
+						req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(event.body))
+						req.SetPathValue("provider", "abashyaka_sandbox")
+						req.Header.Set("X-Abashyaka-Sandbox-Signature", prov.Sign(event.body, event.at))
 						result := httptest.NewRecorder()
 						componentSvc.ReceiveSandboxWebhook(result, req)
 						if result.Code != http.StatusAccepted {
@@ -3222,9 +3222,9 @@ func TestSettlementAllocationLifecycle062PostGIS(t *testing.T) {
 			}
 			if mode == "pending" {
 				event := signedRefunds[0]
-				req := httptest.NewRequest(http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(event.body))
-				req.SetPathValue("provider", "grepmind_sandbox")
-				req.Header.Set("X-Grepmind-Sandbox-Signature", prov.Sign(event.body, event.at))
+				req := httptest.NewRequest(http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(event.body))
+				req.SetPathValue("provider", "abashyaka_sandbox")
+				req.Header.Set("X-Abashyaka-Sandbox-Signature", prov.Sign(event.body, event.at))
 				rec := httptest.NewRecorder()
 				componentSvc.ReceiveSandboxWebhook(rec, req)
 				if rec.Code != http.StatusAccepted {
@@ -3369,12 +3369,12 @@ func TestSettlementAllocationLifecycle062PostGIS(t *testing.T) {
 				}
 			}
 			now := time.Now().UTC()
-			providerEvent := payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "grepmind_sandbox",
+			providerEvent := payments.VerifiedProviderEvent{ObjectType: "refund", Provider: "abashyaka_sandbox",
 				EventID: uuid.NewString(), ProviderReference: ref, Status: "succeeded", AmountMinor: refundAmount, Currency: "INR", EventAt: now}
 			raw, _ := json.Marshal(providerEvent)
-			req := httptest.NewRequest(http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(raw))
-			req.SetPathValue("provider", "grepmind_sandbox")
-			req.Header.Set("X-Grepmind-Sandbox-Signature", prov.Sign(raw, now))
+			req := httptest.NewRequest(http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(raw))
+			req.SetPathValue("provider", "abashyaka_sandbox")
+			req.Header.Set("X-Abashyaka-Sandbox-Signature", prov.Sign(raw, now))
 			webhook := httptest.NewRecorder()
 			refundSvc := paySvc
 			if fullRefund {
@@ -3401,9 +3401,9 @@ func TestSettlementAllocationLifecycle062PostGIS(t *testing.T) {
 				if got := draft(); got.Code != http.StatusConflict || !strings.Contains(got.Body.String(), "REFUND_ACCOUNTING_REQUIRED") {
 					t.Fatalf("fully refunded payable accepted for settlement: %d %s", got.Code, got.Body.String())
 				}
-				replay := httptest.NewRequest(http.MethodPost, "/webhooks/grepmind_sandbox", bytes.NewReader(raw))
-				replay.SetPathValue("provider", "grepmind_sandbox")
-				replay.Header.Set("X-Grepmind-Sandbox-Signature", prov.Sign(raw, now))
+				replay := httptest.NewRequest(http.MethodPost, "/webhooks/abashyaka_sandbox", bytes.NewReader(raw))
+				replay.SetPathValue("provider", "abashyaka_sandbox")
+				replay.Header.Set("X-Abashyaka-Sandbox-Signature", prov.Sign(raw, now))
 				replayResponse := httptest.NewRecorder()
 				refundSvc.ReceiveSandboxWebhook(replayResponse, replay)
 				if replayResponse.Code != http.StatusOK || !strings.Contains(replayResponse.Body.String(), "duplicate") {

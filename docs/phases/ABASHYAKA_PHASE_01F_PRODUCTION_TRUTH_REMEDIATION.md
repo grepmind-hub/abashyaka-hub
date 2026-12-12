@@ -1,7 +1,7 @@
 # ABASHYAKA — PHASE 01F PRODUCTION-TRUTH REMEDIATION REPORT
 
 **Phase**: 01F — Production-Truth Remediation & Customer Release-Safety  
-**Repository**: `D:\grepmind-near`  
+**Repository**: `D:\abashyaka`  
 **Branch**: `abashyaka-dev-01`  
 **Date**: 19 November 2026  
 **Status**: ✅ PASS (Verified on Customer Emulator Pixel_8, Automated Suites 142/142 Flutter & Go Discovery Tests)
@@ -12,7 +12,7 @@
 
 Phase 01F resolves all critical data integrity gaps, unsupported claims, and branding inconsistencies discovered during the Phase 01E Production-Truth Audit. 
 
-Synthetic QA businesses are now strictly isolated at the PostgreSQL database and Go backend discovery layers. In production, public clients can no longer see synthetic test fixtures, and client-supplied headers cannot bypass isolation. Customer app workflows in Pharmacy, Healthcare Facilities, and Local Transport have been stripped of fabricated badges, false prescription workflows, fake doctor hours, and hardcoded fares. All 14 legacy customer-facing Grepmind Near branding strings have been replaced with the approved Abashyaka identity while maintaining zero test regressions across the entire mobile test suite (142/142 passing).
+Synthetic QA businesses are now strictly isolated at the PostgreSQL database and Go backend discovery layers. In production, public clients can no longer see synthetic test fixtures, and client-supplied headers cannot bypass isolation. Customer app workflows in Pharmacy, Healthcare Facilities, and Local Transport have been stripped of fabricated badges, false prescription workflows, fake doctor hours, and hardcoded fares. All 14 legacy customer-facing Abashyaka branding strings have been replaced with the approved Abashyaka identity while maintaining zero test regressions across the entire mobile test suite (142/142 passing).
 
 ---
 
@@ -56,7 +56,7 @@ Synthetic QA businesses are now strictly isolated at the PostgreSQL database and
   - Badges restaurants with `'Delivery'` when `delivery_enabled == true`, or `'Dine-in Only'` when `delivery_enabled == false`.
 
 ### Step 5 (P1): Complete Visible Abashyaka Branding
-Replaced all 14 customer-facing legacy Grepmind Near branding strings:
+Replaced all 14 customer-facing legacy Abashyaka branding strings:
 1. `apps/mobile/lib/core/screens/explore_screen.dart` (lines 1732 & 1838) -> Replaced with Abashyaka.
 2. `apps/mobile/lib/core/screens/order_history_screen.dart` (line 592) -> `'Abashyaka Food order'`.
 3. `apps/mobile/lib/core/screens/order_shopping_hub_screen.dart` (lines 156 & 307) -> `'Order on Abashyaka'`, `'Prices set by Abashyaka'`.
@@ -79,7 +79,7 @@ Replaced all 14 customer-facing legacy Grepmind Near branding strings:
 - **APK Target**: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`
 - **APK SHA-256**: `AC6BBD848AC1784D549F35D71AA00A97E7D0747C7532A2419F3F5E2A2F050477`
 - **Installation Surface**: Customer Emulator (`Pixel_8` / `emulator-5554`)
-- **Package Installed**: `local.grepmind.grepmind_mobile` (`Streamed Install: Success`)
+- **Package Installed**: `local.abashyaka.abashyaka_mobile` (`Streamed Install: Success`)
 
 ### 3. Screen Captures (Pixel_8)
 - `phase01f_01_home_screen.png`: Validated 4x2 Category Grid, Abashyaka top branding, "Popular near you", "Shop from nearby stores" banner.

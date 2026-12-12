@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/customer_preferences.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/providers/customer_activity_provider.dart';
-import 'package:grepmind_mobile/core/providers/saved_items_provider.dart';
-import 'package:grepmind_mobile/core/widgets/premium_network_image.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/providers/customer_activity_provider.dart';
+import 'package:abashyaka_mobile/core/providers/saved_items_provider.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Screen 12: Product Details screen from Grepmind Near UI showcase.
+/// Screen 12: Product Details screen from Abashyaka UI showcase.
 class ProductDetailScreen extends ConsumerStatefulWidget {
   final Product product;
   final Business? business;

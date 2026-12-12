@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-db="grepmind_3e_qa_db"
-dbname="grepmind_3e_qa"
+db="abashyaka_3e_qa_db"
+dbname="abashyaka_3e_qa"
 
 echo "Checking container $db..."
 docker inspect "$db" >/dev/null

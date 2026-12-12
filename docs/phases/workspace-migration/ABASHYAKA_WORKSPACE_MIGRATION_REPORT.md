@@ -4,7 +4,7 @@ Status: **PARTIAL — fresh migration 091 and Admin lint fail.** This is not dep
 
 ## Source and destination
 
-- Source: `D:\grepmind-near` (`/mnt/d/grepmind-near`), commit `c9f491c8ce5041bd60d8d2dc01d9dfcb023d57ef`.
+- Source: `D:\abashyaka` (`/mnt/d/abashyaka`), commit `c9f491c8ce5041bd60d8d2dc01d9dfcb023d57ef`.
 - Destination: `D:\abashyaka-hub` (`/mnt/d/abashyaka-hub`), branch `abashyaka-dev-14-workspace-migration`. The Git commit can be identified with `git rev-parse HEAD`.
 - All 2,018 tracked and 35 nonignored untracked files were copied and initially matched their source SHA-256. The untracked `Customer_Experience/` and `LocalServices/` directories were retained as untracked user material and are not included in the migration commit.
 - The copied Git repository has all 40 source refs; the sole extra ref is the migration branch. `git fsck --full --no-reflogs --no-dangling` passed. Stale source worktree and fsmonitor metadata were excluded; no object alternates were present.
@@ -18,7 +18,7 @@ The four applications, backend, all 108 SQL migration files, deployment configur
 
 ## Naming and compatibility
 
-The root README and workspace instructions now identify Abashyaka Hub. Fifteen reviewed QA script/document paths and two Merchant test screenshot paths were redirected to the destination; shell, JavaScript and PowerShell syntax checks passed for the affected scripts. Some historical QA scripts still target fixed container names; their isolation and runtime prerequisites must be reviewed before execution. Legacy-name occurrences remain in active files and historical records. In particular, the Go module `grepmind-near/backend`, Dart/package identifiers, remote URL and data/authentication identifiers are retained pending a dependency-aware review; no blind replacement was made. Historical records and the original workspace remain intact.
+The root README and workspace instructions now identify Abashyaka Hub. Fifteen reviewed QA script/document paths and two Merchant test screenshot paths were redirected to the destination; shell, JavaScript and PowerShell syntax checks passed for the affected scripts. Some historical QA scripts still target fixed container names; their isolation and runtime prerequisites must be reviewed before execution. Legacy-name occurrences remain in active files and historical records. In particular, the Go module `abashyaka/backend`, Dart/package identifiers, remote URL and data/authentication identifiers are retained pending a dependency-aware review; no blind replacement was made. Historical records and the original workspace remain intact.
 
 ## Build and test results
 

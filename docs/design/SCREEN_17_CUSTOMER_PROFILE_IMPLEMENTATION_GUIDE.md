@@ -57,7 +57,7 @@ All styling must be derived from `AbashyakaColors` (`apps/mobile/lib/core/theme/
 | [Fluid Wave Header Backdrop (role_selection_background.webp)]          |
 |                                                                         |
 |  +-------------------------------------------------------------------+  |
-|  | (Avatar + Camera)    A Grepmind Customer                          |  |
+|  | (Avatar + Camera)    A Abashyaka Customer                          |  |
 |  |  [Key: photo_btn]    +919876543210 [✔ Verified]                  |  |
 |  |                      [CUSTOMER]                                   |  |
 |  +-------------------------------------------------------------------+  |
@@ -65,9 +65,9 @@ All styling must be derived from `AbashyakaColors` (`apps/mobile/lib/core/theme/
 |                                                                         |
 | +---------------------------------------------------------------------+ |
 | | CARD 1: Personal Details                                    [Edit]  | |
-| | - Full Name: A Grepmind Customer                                    | |
+| | - Full Name: A Abashyaka Customer                                    | |
 | | - Mobile Phone: +919876543210 [✔ Verified]                          | |
-| | - Email Address: user@grepmind.com                                  | |
+| | - Email Address: user@abashyaka.com                                  | |
 | | - Primary Address: Main Chowk, Chhatia, Cuttack                      | |
 | | - Language: English                                                 | |
 | | - Account ID: 12345678...9012 [Key: short_account_id] [Copy]        | |
@@ -142,13 +142,13 @@ Incorporate the approved asset:
 
 ### Step 1: Run the Targeted Unit/Widget Tests
 ```bash
-cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter test test/profile_screen_test.dart
+cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter test test/profile_screen_test.dart
 ```
 *Expected Result: `All 7 tests passed!`*
 
 ### Step 2: Build the Authoritative Validation APK
 ```bash
-cd /mnt/d/grepmind-near/apps/mobile && /home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
+cd /mnt/d/abashyaka/apps/mobile && /home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter build apk --debug --no-pub --flavor development --dart-define=API_BASE_URL=https://api.abashyaka.com --dart-define=FCM_TEST_OTP_ENABLED=true --dart-define=GOOGLE_SERVER_CLIENT_ID=666331814501-v2vtkg0t27b5ld6edavtqkm8dlkr94l3.apps.googleusercontent.com
 ```
 
 ### Step 3: Emulator Verification

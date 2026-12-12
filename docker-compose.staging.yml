@@ -1,4 +1,4 @@
-# Grepmind Near — Docker Compose Staging
+# Abashyaka — Docker Compose Staging
 # Used for staging environment deployment
 
 version: "3.8"
@@ -6,11 +6,11 @@ version: "3.8"
 services:
   postgres:
     image: postgis/postgis:16-3.4
-    container_name: grepmind_staging_postgres
+    container_name: abashyaka_staging_postgres
     environment:
-      POSTGRES_USER: grepmind_staging
+      POSTGRES_USER: abashyaka_staging
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: grepmind_near_staging
+      POSTGRES_DB: abashyaka_staging
       PGDATA: /var/lib/postgresql/data
     volumes:
       - staging_postgres_data:/var/lib/postgresql/data
@@ -18,12 +18,12 @@ services:
     ports:
       - "5432:5432"
     networks:
-      - grepmind_staging
+      - abashyaka_staging
     restart: unless-stopped
 
   minio:
     image: elestio/minio:latest
-    container_name: grepmind_staging_minio
+    container_name: abashyaka_staging_minio
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
@@ -33,14 +33,14 @@ services:
     volumes:
       - minio_data:/data
     networks:
-      - grepmind_staging
+      - abashyaka_staging
     restart: unless-stopped
 
   api:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: grepmind_staging_api
+    container_name: abashyaka_staging_api
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,10 +49,10 @@ services:
     environment:
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_USER: grepmind_staging
+      DB_USER: abashyaka_staging
       DB_PASSWORD: ${POSTGRES_PASSWORD}
-      DB_NAME: grepmind_near_staging
-      DATABASE_URL: postgres://grepmind_staging:${POSTGRES_PASSWORD}@postgres:5432/grepmind_near_staging?sslmode=disable
+      DB_NAME: abashyaka_staging
+      DATABASE_URL: postgres://abashyaka_staging:${POSTGRES_PASSWORD}@postgres:5432/abashyaka_staging?sslmode=disable
       JWT_SECRET: ${JWT_SECRET}
       OTP_PROVIDER: ${OTP_PROVIDER:-stub}
       OTP_TWILIO_SID: ${TWILIO_ACCOUNT_SID}
@@ -60,7 +60,7 @@ services:
       OTP_TWILIO_FROM: ${TWILIO_FROM_NUMBER}
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
-      S3_BUCKET: grepmind-near-staging
+      S3_BUCKET: abashyaka-staging
       S3_ACCESS_KEY: ${MINIO_ROOT_USER}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
       S3_USE_SSL: "false"
@@ -70,12 +70,12 @@ services:
     ports:
       - "8080:8080"
     networks:
-      - grepmind_staging
+      - abashyaka_staging
     restart: unless-stopped
 
   nginx:
     image: nginx:alpine
-    container_name: grepmind_staging_nginx
+    container_name: abashyaka_staging_nginx
     depends_on:
       - api
     volumes:
@@ -83,43 +83,43 @@ services:
     ports:
       - "80:80"
     networks:
-      - grepmind_staging
+      - abashyaka_staging
     restart: unless-stopped
 
   admin-web:
     build:
       context: ./apps/admin-web
       dockerfile: Dockerfile
-    container_name: grepmind_staging_admin_web
+    container_name: abashyaka_staging_admin_web
     depends_on:
       - api
     environment:
       NEXT_PUBLIC_API_BASE_URL: http://localhost:8080/api/v1
-      NEXT_PUBLIC_APP_NAME: Grepmind Near Admin (Staging)
+      NEXT_PUBLIC_APP_NAME: Abashyaka Admin (Staging)
     ports:
       - "3000:3000"
     networks:
-      - grepmind_staging
+      - abashyaka_staging
     restart: unless-stopped
 
   merchant-web:
     build:
       context: ./apps/merchant-web
       dockerfile: Dockerfile
-    container_name: grepmind_staging_merchant_web
+    container_name: abashyaka_staging_merchant_web
     depends_on:
       - api
     environment:
       NEXT_PUBLIC_API_BASE_URL: http://localhost:8080/api/v1
-      NEXT_PUBLIC_APP_NAME: Grepmind Near Merchant (Staging)
+      NEXT_PUBLIC_APP_NAME: Abashyaka Merchant (Staging)
     ports:
       - "3001:3000"
     networks:
-      - grepmind_staging
+      - abashyaka_staging
     restart: unless-stopped
 
 networks:
-  grepmind_staging:
+  abashyaka_staging:
     driver: bridge
 
 volumes:

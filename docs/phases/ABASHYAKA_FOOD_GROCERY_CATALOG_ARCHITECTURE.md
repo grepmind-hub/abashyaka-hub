@@ -23,7 +23,7 @@ Separating Food Delivery into an explicit **Merchant-First Restaurant Marketplac
 
 ## 2. Architectural Comparison: Merchant-Owned vs. Platform Catalog
 
-The Grepmind Near backend already possesses two mature catalog pipelines:
+The Abashyaka backend already possesses two mature catalog pipelines:
 
 | Architectural Dimension | Model A: Merchant-Owned Catalog (Food / Local Retail) | Model B: Platform Catalog (FMCG Grocery) |
 |---|---|---|

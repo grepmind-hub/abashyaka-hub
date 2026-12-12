@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-container_name="grepmind_3f_qa_$$"
-database_name="grepmind_3f_${$}_qa"
+container_name="abashyaka_3f_qa_$$"
+database_name="abashyaka_3f_${$}_qa"
 created=false
 keep_database="${PHASE3F_KEEP_QA_DB:-false}"
 

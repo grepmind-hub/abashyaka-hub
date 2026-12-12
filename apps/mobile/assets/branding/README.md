@@ -1,4 +1,4 @@
-# Grepmind Near launcher icon concepts
+# Abashyaka launcher icon concepts
 
 - `launcher_icon_concepts_v1.png`: original six shop and service discovery concepts.
 - `launcher_icon_concepts_abstract_gm.png`: six abstract, non-letterform GM-inspired concepts.

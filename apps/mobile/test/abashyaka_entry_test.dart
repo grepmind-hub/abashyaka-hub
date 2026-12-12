@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/onboarding_screen.dart';
-import 'package:grepmind_mobile/core/screens/splash_screen.dart';
-import 'package:grepmind_mobile/features/onboarding/introduction_preferences.dart';
-import 'package:grepmind_mobile/features/onboarding/introduction_screen.dart';
-import 'package:grepmind_mobile/main.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
+import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
+import 'package:abashyaka_mobile/features/onboarding/introduction_preferences.dart';
+import 'package:abashyaka_mobile/features/onboarding/introduction_screen.dart';
+import 'package:abashyaka_mobile/main.dart';
 
 class MemoryPreferences extends IntroductionPreferences {
   MemoryPreferences({this.seen = false, this.readFails = false});
@@ -152,7 +152,7 @@ void main() {
             MemoryPreferences(),
           ),
         ],
-        child: const GrepmindNearApp(),
+        child: const AbashyakaNearApp(),
       ),
     );
     await tester.pump(const Duration(seconds: 1));

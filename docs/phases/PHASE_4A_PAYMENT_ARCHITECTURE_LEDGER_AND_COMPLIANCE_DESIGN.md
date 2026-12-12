@@ -8,7 +8,7 @@
 
 The repository has a server-authoritative commerce foundation and an append-only rider compensation ledger, but it does **not** yet implement customer payment collection, COD, merchant payables, refunds, or merchant settlement. Phase 4 should establish these as separate financial domains and connect them through immutable, balanced accounting journals. The Go modular monolith remains the authority; provider callbacks and browser/app return screens are inputs, never proof of payment by themselves.
 
-The desired centralized UPI collection and merchant settlement model is a product decision, not evidence that Grepmind may hold or distribute third-party funds. Before live activation, counsel and a payment provider must confirm the seller-of-record, funds-flow, payment-aggregator/marketplace arrangement, escrow/settlement product, GST treatment, customer disclosures, refunds, and support obligations. Until then, development and QA use only sandbox providers and synthetic COD records.
+The desired centralized UPI collection and merchant settlement model is a product decision, not evidence that Abashyaka may hold or distribute third-party funds. Before live activation, counsel and a payment provider must confirm the seller-of-record, funds-flow, payment-aggregator/marketplace arrangement, escrow/settlement product, GST treatment, customer disclosures, refunds, and support obligations. Until then, development and QA use only sandbox providers and synthetic COD records.
 
 ## Repository audit — current behavior and evidence
 
@@ -41,7 +41,7 @@ The existing `customer_orders` / `customer_order_items` model and distinct order
 - Each retry is a new immutable payment attempt under the same order/payment intent; one order must not receive duplicate successful captures beyond the server-authorized due amount.
 - A late provider success after local expiry is not discarded or shown as a failure. It enters reconciliation as a verified late success, then an authorized policy resolves the order (for example, fulfill if still eligible or refund). Never silently create a second order or duplicate ledger posting.
 - Only server-verified provider status changes payment state. Deep-link/app return, client polling payload, screenshot, customer assertion, and unverified webhook are not proof.
-- `paid` means the provider has verified/captured the customer's payment obligation. It does **not** mean the provider has settled the gross/net funds into Grepmind's bank or an approved settlement account. Track provider capture and provider-to-Grepmind settlement as separate facts, references, timestamps, amounts, and reconciliation states.
+- `paid` means the provider has verified/captured the customer's payment obligation. It does **not** mean the provider has settled the gross/net funds into Abashyaka's bank or an approved settlement account. Track provider capture and provider-to-Abashyaka settlement as separate facts, references, timestamps, amounts, and reconciliation states.
 - An order can have no payment (existing `not_collected` path), one successful full payment, or a future explicitly designed partial-payment case. Partial payments are not enabled in the initial sandbox slice.
 - A verified payment webhook may append the provider event and payment-state/journal effect only. It must not accept, prepare, dispatch, pick up, deliver, or otherwise bypass the order/delivery state machines or inventory/custody rules. A separate transactionally guarded order-eligibility flow decides what happens when funds arrive for an order that is cancelled, returned, or otherwise no longer fulfillable; otherwise the verified capture remains a reconciliation/refund exception.
 
@@ -51,7 +51,7 @@ The existing `customer_orders` / `customer_order_items` model and distinct order
 
 - COD eligibility is an explicit server decision before order acceptance, based on approved locality, vertical, merchant/customer policy, value limits, and operations configuration. No default eligibility is assumed.
 - Cash due is snapshotted from the authoritative order total and may not be edited by Rider or client.
-- Rider records collection only through an authorized delivery action with idempotency and auditable evidence. The system records a liability to Grepmind's approved collection process, not rider earnings.
+- Rider records collection only through an authorized delivery action with idempotency and auditable evidence. The system records a liability to Abashyaka's approved collection process, not rider earnings.
 - Remittance is recorded against an identified receiver/bank/cash-office process and reconciled by an authorized finance/admin role. A rider cannot self-approve their remittance.
 - Phase 4C QA uses synthetic amounts and simulated receipt/remittance records only; no cash is exchanged.
 
@@ -62,7 +62,7 @@ The existing `customer_orders` / `customer_order_items` model and distinct order
 - Merchant payable: `accrued → eligible → batched → externally_confirmed`, with `held`, `adjusted`, and `reversed` states represented by separate events/entries rather than overwriting history.
 - Return disposition, cancellation eligibility, paid/unpaid state, and applicable merchant terms determine payable and refund effects. No payable is made externally settled by a database state change alone.
 - No commission, tax, delivery fee, refund allocation, or merchant share is hardcoded until the product/legal/accounting owners approve a versioned policy.
-- Do not assume partner payable equals customer selling price less a commission. Grepmind controls customer catalog price and partners fulfill mapped items; payable basis depends on whether the signed arrangement is a supplier purchase/supply price, marketplace agency/commission, or another approved structure. Seller-of-record and the specific contractual model must be resolved before payable calculations are activated.
+- Do not assume partner payable equals customer selling price less a commission. Abashyaka controls customer catalog price and partners fulfill mapped items; payable basis depends on whether the signed arrangement is a supplier purchase/supply price, marketplace agency/commission, or another approved structure. Seller-of-record and the specific contractual model must be resolved before payable calculations are activated.
 
 ## Target accounting architecture
 
@@ -73,7 +73,7 @@ The existing `customer_orders` / `customer_order_items` model and distinct order
 - Journal source, source event, and idempotency key are unique enough to prevent duplicate posting. Corrections use linked reversal/adjustment journals, never updates/deletes.
 - Separate account classes/control accounts for provider clearing, customer funds/receipts, merchant payable, platform fee/revenue, tax liabilities, refunds, rider cash liability, and rider compensation. Final account mapping needs the accountant's chart-of-accounts approval.
 - Reconciliation compares internal journals with provider settlement reports and cash-remittance evidence. It reports discrepancies and supports audited resolution; it does not silently repair balances.
-- Keep named records and statuses distinct for (a) provider-confirmed capture, (b) provider settlement into the approved Grepmind account, (c) internal merchant payable, and (d) external merchant transfer confirmation. Avoid one overloaded `settled` flag. A provider settlement statement must reconcile gross capture, provider fees/adjustments, net settled amount, currency and bank reference; it is not a merchant payout record.
+- Keep named records and statuses distinct for (a) provider-confirmed capture, (b) provider settlement into the approved Abashyaka account, (c) internal merchant payable, and (d) external merchant transfer confirmation. Avoid one overloaded `settled` flag. A provider settlement statement must reconcile gross capture, provider fees/adjustments, net settled amount, currency and bank reference; it is not a merchant payout record.
 - COD's rider-facing `cash_due_to_platform` is an operational subledger/control balance. Accounting classification must be approved by the accountant; for example, books may represent cash held by a rider as a due-from-rider/cash-in-transit asset. Do not assume the phrase “rider cash liability” is itself the final general-ledger account classification. It remains strictly separate from rider compensation earnings.
 
 ### Illustrative balanced journal flow (symbolic amounts only)
@@ -83,7 +83,7 @@ These entries show separation and balancing, not a final chart of accounts or ac
 | Event | Illustrative debit | Illustrative credit | Must remain separate |
 |---|---|---|---|
 | Provider confirms UPI capture `G` | Provider receivable / clearing `G` | Customer funds in transit / unapplied receipts `G` | Does not mark provider payout settled, merchant payable paid, or order delivered. |
-| Provider statement/bank confirms settlement | Bank/cash `N`; provider fee/adjustment expense or receivable `F` | Provider clearing `G` (where `G = N + F`; model other adjustments as explicit lines) | This is provider-to-Grepmind settlement, not merchant transfer. |
+| Provider statement/bank confirms settlement | Bank/cash `N`; provider fee/adjustment expense or receivable `F` | Provider clearing `G` (where `G = N + F`; model other adjustments as explicit lines) | This is provider-to-Abashyaka settlement, not merchant transfer. |
 | Contractual partner payable `M` accrues | Approved fulfillment cost/partner expense `M` (or applicable contract-specific account) | Merchant/partner payable `M` | Recognition trigger and basis depend on seller-of-record and contract; do not infer commission. |
 | COD collected by rider | Due-from-rider / cash-in-transit control `C` | Contract-specific collection clearing/payable/receivable counter-account `C` | Creates a rider cash custody balance, never rider earnings. The correct counterpart depends on who sold the goods and owns the receivable. |
 | Rider remits COD `C` | Bank/cash office asset `C` | Due-from-rider / cash-in-transit control `C` | Clears custody only after an authorized receiver/remittance record; does not create earnings. |
@@ -177,9 +177,9 @@ Phase 3H release hardening and pilot readiness remains deferred as directed. Pha
 
 ## Decisions still required before live activation
 
-1. Seller of record and contractual role of Grepmind versus each partner.
+1. Seller of record and contractual role of Abashyaka versus each partner.
 2. A gateway/marketplace settlement product and written confirmation of its supported funds flow, onboarding/KYC, refunds, disputes and settlement timing. No provider is selected in this design.
-3. Legal/accounting advice on whether Grepmind's proposed collection/holding/transfer flow requires a regulated Payment Aggregator arrangement or must remain entirely within an authorized provider's funds flow.
+3. Legal/accounting advice on whether Abashyaka's proposed collection/holding/transfer flow requires a regulated Payment Aggregator arrangement or must remain entirely within an authorized provider's funds flow.
 4. GST invoicing and any e-commerce operator collection/reporting obligations for the actual principal/agent and consideration model; tax rates and treatment must not be guessed in code.
 5. Approved merchant fee/commission and delivery-fee allocation, refund/chargeback loss allocation, reserve/hold rules and settlement calendar.
 6. COD eligibility, cash custody, insurance/security, maximum amount, receipt, failed handover, short/over cash, remittance location and escalation SLA.
@@ -217,7 +217,7 @@ These are professional-review and commercial-policy questions, not assumptions t
 
 ### Verification evidence
 
-- Command: `wsl bash -lc 'cd /mnt/d/grepmind-near && bash scripts/qa/phase4a_financial_foundation.sh'` — PASS. The script created an isolated PostGIS container with tmpfs storage, applied migrations 001–030 (including documented legacy bootstrap prerequisites), verified six Phase 4A foundation tables, ran `go test -count=1 ./...` with `TEST_DATABASE_DSN` pointed at that disposable database, and removed the container on exit.
+- Command: `wsl bash -lc 'cd /mnt/d/abashyaka && bash scripts/qa/phase4a_financial_foundation.sh'` — PASS. The script created an isolated PostGIS container with tmpfs storage, applied migrations 001–030 (including documented legacy bootstrap prerequisites), verified six Phase 4A foundation tables, ran `go test -count=1 ./...` with `TEST_DATABASE_DSN` pointed at that disposable database, and removed the container on exit.
 - The PostgreSQL integration test verifies all feature flags default off; disabled posting is rejected; UPI/COD/settlement/real-money flags cannot be enabled; self-approval is rejected; an ordinary customer and direct SQL cannot post; an authorized raw SQL unbalanced journal fails at commit; exact repeated posts return one journal; changed payload reuse is rejected; eight concurrent identical submissions produce one journal ID; reversal creates opposite entries and preserves the original; second reversal and update/delete of a posted journal are denied; grant revocation removes access and is audited; a QA historical `not_collected` order remains unchanged.
 - `gofmt` was run on the new Go package. Scoped `git diff --check` is recorded after final edits below. No emulator, portal, shared-development database, or production database was used.
 - The first disposable attempt exposed a PostgreSQL startup-readiness race in the new QA script; the script was corrected to wait for the final startup. The first integration attempt exposed a nullable memo scan and a raw-test actor omission; both were corrected. The final full migration and Go test run passed.

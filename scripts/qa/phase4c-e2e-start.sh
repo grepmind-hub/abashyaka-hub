@@ -2,15 +2,15 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-readonly api=grepmind_4c_qa_api
-readonly otp=grepmind_4c_qa_otp_inbox
-readonly minio=grepmind_4c_qa_minio
-readonly admin=grepmind_4c_qa_admin
-readonly merchant=grepmind_4c_qa_merchant
-readonly network=grepmind_3e_qa_net
-readonly db=grepmind_3e_qa_db
-readonly dbname=grepmind_3e_qa
-readonly qa_image=grepmind-near:phase4c-qa
+readonly api=abashyaka_4c_qa_api
+readonly otp=abashyaka_4c_qa_otp_inbox
+readonly minio=abashyaka_4c_qa_minio
+readonly admin=abashyaka_4c_qa_admin
+readonly merchant=abashyaka_4c_qa_merchant
+readonly network=abashyaka_3e_qa_net
+readonly db=abashyaka_3e_qa_db
+readonly dbname=abashyaka_3e_qa
+readonly qa_image=abashyaka:phase4c-qa
 
 for name in "$api" "$otp" "$minio" "$admin" "$merchant"; do
   if docker ps -a --format '{{.Names}}' | grep -Fxq "$name"; then
@@ -43,7 +43,7 @@ qa_otp_run_id="phase4c-$(openssl rand -hex 12)"
 qa_otp_writer_token="$(openssl rand -hex 32)"
 qa_otp_runner_id="codex-runner-$(openssl rand -hex 8)"
 qa_otp_runner_secret="$(openssl rand -hex 32)"
-qa_otp_env="${QA_OTP_RUN_ENV_FILE:-${TMPDIR:-/tmp}/grepmind-phase4c-qa-otp.env}"
+qa_otp_env="${QA_OTP_RUN_ENV_FILE:-${TMPDIR:-/tmp}/abashyaka-phase4c-qa-otp.env}"
 umask 077
 cat > "$qa_otp_env" <<EOF
 QA_OTP_READER_URL=http://127.0.0.1:18085
@@ -58,7 +58,7 @@ docker run -d --name "$minio" --network "$network" \
   elestio/minio:latest server /data --console-address :9001 >/dev/null
 
 docker build --target api -t "$qa_image" "$root/backend"
-docker build --target qa-otp-inbox -t grepmind-near:qa-otp-inbox "$root/backend"
+docker build --target qa-otp-inbox -t abashyaka:qa-otp-inbox "$root/backend"
 docker run -d --name "$otp" --network "$network" \
   --tmpfs /run/qa-otp:rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=0,gid=0 \
   -p 127.0.0.1:18085:8090 \
@@ -67,7 +67,7 @@ docker run -d --name "$otp" --network "$network" \
   -e QA_OTP_RUNNER_ID="$qa_otp_runner_id" -e QA_OTP_RUNNER_SECRET="$qa_otp_runner_secret" \
   -e QA_OTP_WRITER_SECRET="$qa_otp_writer_token" \
   -e QA_OTP_ALLOWLIST=+919990000171,+919990000172,+919990000173,+919990000174,+919990000175,+919990000176 \
-  grepmind-near:qa-otp-inbox >/dev/null
+  abashyaka:qa-otp-inbox >/dev/null
 docker run -d --name "$api" --network "$network" --network-alias api \
   -p 127.0.0.1:18083:8080 \
   -e APP_ENV=qa -e APP_PORT=8080 -e OTP_PROVIDER=qa_http \
@@ -81,19 +81,19 @@ docker run -d --name "$api" --network "$network" --network-alias api \
   -e DB_PASSWORD=qa3e_only_local -e DB_NAME="$dbname" -e DB_SSLMODE=disable \
   -e JWT_SECRET="$jwt_secret" \
   -e S3_ENDPOINT="http://$minio:9000" -e S3_ACCESS_KEY="$minio_user" \
-  -e S3_SECRET_KEY="$minio_password" -e S3_BUCKET=grepmind-near \
-  -e S3_PRIVATE_BUCKET=grepmind-near-private -e S3_USE_SSL=false \
+  -e S3_SECRET_KEY="$minio_password" -e S3_BUCKET=abashyaka \
+  -e S3_PRIVATE_BUCKET=abashyaka-private -e S3_USE_SSL=false \
   "$qa_image" >/dev/null
 
-docker build -t grepmind-near:phase4c-qa-merchant \
+docker build -t abashyaka:phase4c-qa-merchant \
   --build-arg API_PROXY_TARGET=http://api:8080/api/v1 "$root/apps/merchant-web"
 docker run -d --name "$merchant" --network "$network" \
-  -p 127.0.0.1:3301:3001 grepmind-near:phase4c-qa-merchant >/dev/null
+  -p 127.0.0.1:3301:3001 abashyaka:phase4c-qa-merchant >/dev/null
 
-docker build -t grepmind-near:phase4c-qa-admin "$root/apps/admin-web"
+docker build -t abashyaka:phase4c-qa-admin "$root/apps/admin-web"
 docker run -d --name "$admin" --network "$network" \
   -e API_PROXY_TARGET=http://api:8080/api/v1 \
-  -p 127.0.0.1:3302:3000 grepmind-near:phase4c-qa-admin >/dev/null
+  -p 127.0.0.1:3302:3000 abashyaka:phase4c-qa-admin >/dev/null
 
 for url in http://127.0.0.1:18083/healthz http://127.0.0.1:18085/healthz http://127.0.0.1:3301 http://127.0.0.1:3302/admin/login; do
   ready=false

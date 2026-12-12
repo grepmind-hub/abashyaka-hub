@@ -1,9 +1,9 @@
-# Grepmind Near — Phase 6: Automated E2E Testing & CI/CD Pipeline
+# Abashyaka — Phase 6: Automated E2E Testing & CI/CD Pipeline
 
 **Authoritative Documents:**
 - `AGENTS.md`
 - `AGENTS.md` (UI Showcase Milestone section — All 22 screens)
-- `Relevant product specification` (ref-image/`Grepmind Near UI_UX App Showcase.png`)
+- `Relevant product specification` (ref-image/`Abashyaka UI_UX App Showcase.png`)
 - `api/openapi.yaml`
 - `backend/migrations/` (001–008)
 - `backend/internal/` (auth, discovery, admin, etc.)
@@ -13,7 +13,7 @@
 
 ## Objective
 
-Build automated end-to-end integration testing and CI/CD pipeline for Grepmind Near — covering Flutter mobile, Go backend, and Next.js web portals — with end-to-end validation across the full stack.
+Build automated end-to-end integration testing and CI/CD pipeline for Abashyaka — covering Flutter mobile, Go backend, and Next.js web portals — with end-to-end validation across the full stack.
 
 ---
 
@@ -33,7 +33,7 @@ Build automated end-to-end integration testing and CI/CD pipeline for Grepmind N
 
 | # | Milestone Item | Status | Details |
 |---|---|---|---|
-| **Flutter Integration Tests** | ✅ Complete | `apps/mobile/integration_test/grepmind_e2e_test.dart` — OTP auth, search, service request, order history, merchant registration |
+| **Flutter Integration Tests** | ✅ Complete | `apps/mobile/integration_test/abashyaka_e2e_test.dart` — OTP auth, search, service request, order history, merchant registration |
 | **Go Backend Tests** | ✅ Complete | `backend/tests/auth_test.go` — JWT token issuance, expiry, invalid secret token validation (3 tests passing) |
 | **Next.js Web Portal Tests** | ✅ Complete | `apps/merchant-web/e2e/merchant.workspace.spec.ts` and `apps/admin-web/e2e/admin.workspace.spec.ts` — Playwright E2E |
 | **CI/CD Pipeline** | ✅ Complete | `.github/workflows/ci.yml` — Flutter, Go, Next.js automated testing |
@@ -80,7 +80,7 @@ Do not claim success unless checks were actually executed. If a check cannot run
 ### Summary of Changes
 
 - **Files Created:**
-  - `apps/mobile/integration_test/grepmind_e2e_test.dart` — OTP auth, search, service request, order history, merchant registration flows
+  - `apps/mobile/integration_test/abashyaka_e2e_test.dart` — OTP auth, search, service request, order history, merchant registration flows
   - `backend/tests/auth_test.go` — JWT token issuance, expiry, invalid secret token validation (3 tests passing)
   - `apps/merchant-web/e2e/merchant.workspace.spec.ts` — Merchant portal Playwright E2E tests
   - `apps/admin-web/e2e/admin.workspace.spec.ts` — Admin web portal E2E tests
@@ -95,7 +95,7 @@ Do not claim success unless checks were actually executed. If a check cannot run
 
 - **Go Backend Tests:** `backend/tests/auth_test.go` — 3 tests passing (JWT token issuance, expiry, invalid secret token validation)
 - **Flutter App:** `flutter analyze` — 100% clean with zero errors, zero warnings
-- **Flutter Integration Tests:** Defined in `apps/mobile/integration_test/grepmind_e2e_test.dart` — covers OTP auth, search, service request, order history, merchant registration
+- **Flutter Integration Tests:** Defined in `apps/mobile/integration_test/abashyaka_e2e_test.dart` — covers OTP auth, search, service request, order history, merchant registration
 - **Next.js Web Portal Tests:** Playwright E2E tests for merchant and admin portals
 - **CI/CD Pipeline:** `.github/workflows/ci.yml` — automated testing pipeline for Flutter, Go, and Next.js
 - **Security Scanning:** `.github/workflows/security.yml` — SAST (Trivy), DAST (OWASP ZAP), dependency scanning

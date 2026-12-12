@@ -3,9 +3,9 @@ set -euo pipefail
 
 # Read-only diagnosis for the isolated AUTH-OTP-02 QA reader. This never
 # requests, reads, or prints an OTP or any runner credential.
-api_container="grepmind_4c_qa_api"
-inbox_container="grepmind_4c_qa_otp_inbox"
-runner_env="/home/grepmind/.cache/grepmind/qa-otp-runs/auth-otp-8491aa850ef5d0303e4dd51186a06168.env"
+api_container="abashyaka_4c_qa_api"
+inbox_container="abashyaka_4c_qa_otp_inbox"
+runner_env="/home/abashyaka/.cache/abashyaka/qa-otp-runs/auth-otp-8491aa850ef5d0303e4dd51186a06168.env"
 
 container_state() {
   docker inspect --format '{{.State.Status}}' "$1" 2>/dev/null || printf 'missing'

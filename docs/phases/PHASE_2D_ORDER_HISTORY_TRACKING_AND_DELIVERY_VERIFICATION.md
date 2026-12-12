@@ -26,12 +26,12 @@
 
 ## Validation evidence
 
-- `go test -count=1 ./...` with `GREPMIND_TEST_DATABASE_URL` against an isolated PostgreSQL/PostGIS database — **PASS**. Covered customer order pagination and ownership, support report isolation/retry, cancellation retry and one-time stock restoration, and merchant status event publication.
+- `go test -count=1 ./...` with `ABASHYAKA_TEST_DATABASE_URL` against an isolated PostgreSQL/PostGIS database — **PASS**. Covered customer order pagination and ownership, support report isolation/retry, cancellation retry and one-time stock restoration, and merchant status event publication.
 - Isolated PostgreSQL migration execution for migration 020 — **PASS**. Development/production data was not used for that migration test.
 - `flutter test --no-pub` — **PASS, 66 tests**, including exact order detail, truthful timeline/no-rider claims, and Phase 2B/2C regression tests.
 - `flutter analyze --no-pub` — **118 diagnostics**, two fewer than the recorded 120 baseline. No errors; the command exits nonzero because the repository still has existing warnings/informational lints. `dart analyze lib/core/providers/customer_orders_provider.dart` — **PASS, no issues**.
 - `flutter test --no-pub` final rerun — **PASS, all 66 tests**.
-- Android emulator: final Phase 2D debug APK built, installed, and launched on Pixel_8/API 37. Home → Orders showed the real API-backed empty state for the signed-in QA customer; screenshot: `%TEMP%/grepmind-phase2d-final-orders.png`. A populated detail/cancellation/reorder/SSE flow was not run on-device because this local customer has no orders and there is no delivery-enabled QA business. No fake order data was inserted.
+- Android emulator: final Phase 2D debug APK built, installed, and launched on Pixel_8/API 37. Home → Orders showed the real API-backed empty state for the signed-in QA customer; screenshot: `%TEMP%/abashyaka-phase2d-final-orders.png`. A populated detail/cancellation/reorder/SSE flow was not run on-device because this local customer has no orders and there is no delivery-enabled QA business. No fake order data was inserted.
 - No production systems or data were used. No order/payment/rider OTP was fabricated or submitted.
 
 ## Remaining limits

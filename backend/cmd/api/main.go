@@ -652,7 +652,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 		}))
 	}
 
-	// Grepmind-owned catalog. These routes are separate from merchant-owned
+	// Abashyaka-owned catalog. These routes are separate from merchant-owned
 	// products and the existing customer_orders workflows.
 	mux.HandleFunc("GET /api/v1/catalog/locations", catalogSvc.ListDeliveryLocations)
 	mux.HandleFunc("GET /api/v1/serviceability/locations", catalogSvc.ListDeliveryLocations)
@@ -1393,7 +1393,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 		}
 		writeJSON(w, 200, res)
 	}))
-	mux.HandleFunc("POST /api/v1/payouts/webhooks/grepmind_qa_payout", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /api/v1/payouts/webhooks/abashyaka_qa_payout", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 		if err := payoutSvc.ProcessWebhook(r.Context(), r.Header, body); err != nil {
 			writeError(w, 400, "WEBHOOK_FAILED", err.Error())

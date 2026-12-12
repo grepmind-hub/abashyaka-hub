@@ -1,5 +1,5 @@
 -- Explicit synthetic actors and a single Food partner for isolated Phase 3E.
--- Apply only to grepmind_3e_qa after migrations 001-027.
+-- Apply only to abashyaka_3e_qa after migrations 001-027.
 INSERT INTO users(id,phone_e164,display_name,status) VALUES
  ('3e000000-0000-4000-8000-000000000001','+919990000171','Phase 3E QA Customer','active'),
  ('3e000000-0000-4000-8000-000000000002','+919990000172','Phase 3E QA Merchant','active'),

@@ -64,7 +64,7 @@ async function getToken(phone) {
 }
 
 function psql(query) {
-  const cmd = `docker exec grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
+  const cmd = `docker exec abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
   return execSync(cmd, { encoding: 'utf-8' }).trim();
 }
 
@@ -150,7 +150,7 @@ async function simulatePaymentSuccess(orderId, customerToken) {
 
 async function main() {
   console.log('================================================================');
-  console.log('  GREPMIND NEAR — PHASE 4E.3 CLOSURE CHECKS');
+  console.log('  ABASHYAKA NEAR — PHASE 4E.3 CLOSURE CHECKS');
   console.log('================================================================');
 
   const customerPhone = '+919990000181';

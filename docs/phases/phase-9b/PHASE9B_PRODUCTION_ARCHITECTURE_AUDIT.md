@@ -1,6 +1,6 @@
 # ABASHYAKA — PHASE 9B PRODUCTION ARCHITECTURE AUDIT
 
-**Repository:** `D:\grepmind-near` · **Baseline:** Phase 9A `433f2fc`→`707e721`/`4123d36` post-freeze fixes; 8C freeze `5dfac54`; 8B `77faf06`
+**Repository:** `D:\abashyaka` · **Baseline:** Phase 9A `433f2fc`→`707e721`/`4123d36` post-freeze fixes; 8C freeze `5dfac54`; 8B `77faf06`
 **Date:** 10 December 2026 · **Mode:** read-only architecture analysis (no source changes, no load tests, no purchases, no production mutations)
 **Decision sought:** founder approval of §16 roadmap before any 9B implementation stage
 

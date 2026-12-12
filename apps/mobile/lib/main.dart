@@ -2,27 +2,27 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:grepmind_mobile/core/constants/app_constants.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/screens/explore_screen.dart';
-import 'package:grepmind_mobile/core/screens/home_screen.dart';
-import 'package:grepmind_mobile/core/screens/profile_screen.dart';
-import 'package:grepmind_mobile/features/onboarding/introduction_screen.dart';
-import 'package:grepmind_mobile/core/screens/splash_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_platform_orders_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_earnings_screen.dart';
-import 'package:grepmind_mobile/core/screens/orders_tab_navigator.dart';
-import 'package:grepmind_mobile/core/screens/role_selection_screen.dart';
-import 'package:grepmind_mobile/core/screens/admin_portal_screen.dart';
-import 'package:grepmind_mobile/core/screens/rider_earnings_screen.dart';
-import 'package:grepmind_mobile/core/screens/rider_locality_hubs_screen.dart';
-import 'package:grepmind_mobile/core/screens/rider_workspace_screen.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/notifications/firebase_bootstrap.dart';
-import 'package:grepmind_mobile/core/notifications/notification_manager.dart';
+import 'package:abashyaka_mobile/core/constants/app_constants.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/screens/explore_screen.dart';
+import 'package:abashyaka_mobile/core/screens/home_screen.dart';
+import 'package:abashyaka_mobile/core/screens/profile_screen.dart';
+import 'package:abashyaka_mobile/features/onboarding/introduction_screen.dart';
+import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_platform_orders_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_earnings_screen.dart';
+import 'package:abashyaka_mobile/core/screens/orders_tab_navigator.dart';
+import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
+import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
+import 'package:abashyaka_mobile/core/screens/rider_earnings_screen.dart';
+import 'package:abashyaka_mobile/core/screens/rider_locality_hubs_screen.dart';
+import 'package:abashyaka_mobile/core/screens/rider_workspace_screen.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/notifications/firebase_bootstrap.dart';
+import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
@@ -39,17 +39,17 @@ void main() {
   }());
   // Initialize API client before running the app
   apiClient.init();
-  runApp(const ProviderScope(child: GrepmindNearApp()));
+  runApp(const ProviderScope(child: AbashyakaNearApp()));
 }
 
-class GrepmindNearApp extends ConsumerStatefulWidget {
-  const GrepmindNearApp({super.key});
+class AbashyakaNearApp extends ConsumerStatefulWidget {
+  const AbashyakaNearApp({super.key});
 
   @override
-  ConsumerState<GrepmindNearApp> createState() => _GrepmindNearAppState();
+  ConsumerState<AbashyakaNearApp> createState() => _AbashyakaNearAppState();
 }
 
-class _GrepmindNearAppState extends ConsumerState<GrepmindNearApp> {
+class _AbashyakaNearAppState extends ConsumerState<AbashyakaNearApp> {
   bool _splashComplete = false;
   bool _testFastTransition = false;
 

@@ -3,9 +3,9 @@ set -euo pipefail
 
 # Removes only the explicitly named Phase 3E disposable containers/network and
 # the QA-only image. No named or persistent volume is used.
-readonly containers=("grepmind_3e_qa_api" "grepmind_3e_qa_minio" "grepmind_3e_qa_db")
-readonly network="grepmind_3e_qa_net"
-readonly image="grepmind-near:phase3e-qa"
+readonly containers=("abashyaka_3e_qa_api" "abashyaka_3e_qa_minio" "abashyaka_3e_qa_db")
+readonly network="abashyaka_3e_qa_net"
+readonly image="abashyaka:phase3e-qa"
 
 for name in "${containers[@]}"; do
   if docker ps -a --format '{{.Names}}' | grep -Fxq "$name"; then

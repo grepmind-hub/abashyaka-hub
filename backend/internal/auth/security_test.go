@@ -42,7 +42,7 @@ func TestParseSessionTokenRejectsExpiredAndWrongAlgorithm(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			token, err := jwt.NewWithClaims(tc.method, sessionClaims{SessionID: "00000000-0000-4000-8000-000000000001", RegisteredClaims: jwt.RegisteredClaims{
-				Subject: "user-1", Issuer: "grepmind-near", IssuedAt: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(tc.exp),
+				Subject: "user-1", Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(tc.exp),
 			}}).SignedString([]byte(secret))
 			if err != nil {
 				t.Fatal(err)

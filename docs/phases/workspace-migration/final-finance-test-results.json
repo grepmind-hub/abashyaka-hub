@@ -3,14 +3,14 @@
     "scenario": "upi",
     "exit_code": 0,
     "summary": [
-      "ok  \tgrepmind-near/backend/tests\t1.164s"
+      "ok  \tabashyaka/backend/tests\t1.164s"
     ]
   },
   {
     "scenario": "cod",
     "exit_code": 0,
     "summary": [
-      "ok  \tgrepmind-near/backend/tests\t11.081s"
+      "ok  \tabashyaka/backend/tests\t11.081s"
     ]
   }
 ]

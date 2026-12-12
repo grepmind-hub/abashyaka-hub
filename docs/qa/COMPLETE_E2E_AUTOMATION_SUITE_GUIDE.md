@@ -1,12 +1,12 @@
-# Grepmind Near — Complete End-to-End UI & Platform Automation Suite Guide
+# Abashyaka — Complete End-to-End UI & Platform Automation Suite Guide
 
-This guide provides exhaustive operational and architectural documentation for the **Complete End-to-End UI & Platform Automation Suite** in Grepmind Near.
+This guide provides exhaustive operational and architectural documentation for the **Complete End-to-End UI & Platform Automation Suite** in Abashyaka.
 
 ---
 
 ## 1. Overview & Objectives
 
-The automation suite validates the entire Grepmind Near local commerce and delivery lifecycle across all primary roles (**Customer**, **Merchant**, **Rider**, and **Platform Admin**). It executes automated integration and UI validation covering the 5 core activities:
+The automation suite validates the entire Abashyaka local commerce and delivery lifecycle across all primary roles (**Customer**, **Merchant**, **Rider**, and **Platform Admin**). It executes automated integration and UI validation covering the 5 core activities:
 
 1. **Role Provisioning & Isolated OTP Authentication**: Secure OTP challenge reading and token caching across all platform roles.
 2. **Merchant Catalog Management**: Dynamic addition and verification of products (finite stock, pricing) and services (indicative rates).
@@ -23,8 +23,8 @@ The suite is composed of two primary orchestration files located in `scripts/qa/
 
 | File | Purpose |
 |---|---|
-| [`scripts/qa/run-complete-e2e-suite.ps1`](file:///d:/grepmind-near/scripts/qa/run-complete-e2e-suite.ps1) | **PowerShell Orchestrator**: Handles user CLI parameters, locates active QA environment files in WSL, configures environment variables, and launches the test engine. |
-| [`scripts/qa/run-complete-e2e-suite.mjs`](file:///d:/grepmind-near/scripts/qa/run-complete-e2e-suite.mjs) | **Node.js Test Engine**: Executes HTTP requests against isolated QA endpoints, queries PostgreSQL for state and invariants, drives dispatch state machines, and interfaces with ADB for emulator screencaps. |
+| [`scripts/qa/run-complete-e2e-suite.ps1`](file:///d:/abashyaka/scripts/qa/run-complete-e2e-suite.ps1) | **PowerShell Orchestrator**: Handles user CLI parameters, locates active QA environment files in WSL, configures environment variables, and launches the test engine. |
+| [`scripts/qa/run-complete-e2e-suite.mjs`](file:///d:/abashyaka/scripts/qa/run-complete-e2e-suite.mjs) | **Node.js Test Engine**: Executes HTTP requests against isolated QA endpoints, queries PostgreSQL for state and invariants, drives dispatch state machines, and interfaces with ADB for emulator screencaps. |
 | `reports/` | Output directory storing timestamped Markdown test execution reports (e.g. `reports/e2e-ui-automation-report-<timestamp>.md`). |
 | `reports/evidence/` | Directory storing live Android UI screencaps (`customer_live.png`, `merchant_live.png`, `rider_live.png`). |
 
@@ -46,9 +46,9 @@ The suite is composed of two primary orchestration files located in `scripts/qa/
 ### Prerequisites
 
 1. **Docker QA Containers Running**:
-   - `grepmind_4c_qa_api` on `http://127.0.0.1:18083`
-   - `grepmind_4c_qa_otp_inbox` on `http://127.0.0.1:18085`
-   - `grepmind_3e_qa_db` on `127.0.0.1:55432`
+   - `abashyaka_4c_qa_api` on `http://127.0.0.1:18083`
+   - `abashyaka_4c_qa_otp_inbox` on `http://127.0.0.1:18085`
+   - `abashyaka_3e_qa_db` on `127.0.0.1:55432`
 2. **Android Emulators**: Running and accessible via ADB (`adb devices -l`).
 
 ---
@@ -226,4 +226,4 @@ Upon test completion, a Markdown report is saved under `reports/`. Each report i
 
 ### Issue: Database connection failure in WSL
 - **Cause**: Docker service or QA PostgreSQL container stopped.
-- **Resolution**: Verify container status by running `docker ps`. Ensure `grepmind_3e_qa_db` is listening on port `55432`.
+- **Resolution**: Verify container status by running `docker ps`. Ensure `abashyaka_3e_qa_db` is listening on port `55432`.

@@ -51,7 +51,7 @@ Expanded conditional lifecycle per prompt Task 5 / audit §7.2. **Preserved exis
 | `TestServiceRequestRescheduleUsesDedicatedWorkflow` (regression) | **PASS** |
 | `TestServiceRequestPhase8BLifecycleTransitions` (new allowed/denied matrix) | **PASS** |
 | `go test ./...` (no DSN) | **all packages PASS** |
-| With `GREPMIND_TEST_DATABASE_URL` | same **4 pre-existing** failures as HEAD (`TestLocalRetailPickup`, `TestOwnershipAndTenantRoutes`, `TestPlatformCheckoutPartner…`, `TestPlatformFulfillmentIsolation…`); new lifecycle + category tests **PASS** |
+| With `ABASHYAKA_TEST_DATABASE_URL` | same **4 pre-existing** failures as HEAD (`TestLocalRetailPickup`, `TestOwnershipAndTenantRoutes`, `TestPlatformCheckoutPartner…`, `TestPlatformFulfillmentIsolation…`); new lifecycle + category tests **PASS** |
 
 Disposable DB `phase8b_096_check` dropped after validation. Shared `abashyaka` untouched.
 

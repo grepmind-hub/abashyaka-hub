@@ -54,7 +54,7 @@ func TestKeyRotationAndHistoricalDecryption(t *testing.T) {
 	}
 
 	// Step 2: Rotate key to V2
-	os.Setenv("PAYOUT_BENEFICIARY_ENCRYPTION_KEY_V2", "grepmind_qa_bene_aes_v2_key_32b_")
+	os.Setenv("PAYOUT_BENEFICIARY_ENCRYPTION_KEY_V2", "abashyaka_qa_bene_aes_v2_key_32b_")
 	defer os.Unsetenv("PAYOUT_BENEFICIARY_ENCRYPTION_KEY_V2")
 
 	// Step 3: New encryptions must use V2
@@ -109,11 +109,11 @@ func TestQAProviderWebhookVerification(t *testing.T) {
 	qp := NewIsolatedQAPayoutProvider(secret)
 	ctx := context.Background()
 
-	rawBody := []byte(`{"provider":"grepmind_qa_payout","event_id":"evt_1","status":"reversed"}`)
+	rawBody := []byte(`{"provider":"abashyaka_qa_payout","event_id":"evt_1","status":"reversed"}`)
 	sig := qp.SignWebhook(rawBody)
 
 	headers := http.Header{}
-	headers.Set("X-Grepmind-Payout-Signature", sig)
+	headers.Set("X-Abashyaka-Payout-Signature", sig)
 
 	evt, err := qp.VerifyWebhook(ctx, headers, rawBody)
 	if err != nil {
@@ -124,7 +124,7 @@ func TestQAProviderWebhookVerification(t *testing.T) {
 	}
 
 	// Invalid signature
-	headers.Set("X-Grepmind-Payout-Signature", "deadbeef0000111122223333444455556666777788889999aaaabbbbccccdddd")
+	headers.Set("X-Abashyaka-Payout-Signature", "deadbeef0000111122223333444455556666777788889999aaaabbbbccccdddd")
 	_, err = qp.VerifyWebhook(ctx, headers, rawBody)
 	if err == nil {
 		t.Error("Expected error for invalid signature, got nil")

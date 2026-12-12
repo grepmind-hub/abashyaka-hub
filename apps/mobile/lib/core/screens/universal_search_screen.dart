@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/customer_preferences.dart';
-import 'package:grepmind_mobile/core/l10n/service_strings.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/business_detail_screen.dart';
-import 'package:grepmind_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:grepmind_mobile/core/theme/abashyaka_palette.dart';
-import 'package:grepmind_mobile/core/widgets/premium_network_image.dart';
-import 'package:grepmind_mobile/core/widgets/skeleton_loader.dart';
+import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
+import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
+import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
 
 /// Phase 8C.2 universal search: one grouped experience across businesses,
 /// products, services, and verified doctors.

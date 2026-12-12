@@ -93,8 +93,8 @@ test('disposable QA finance overview matches populated PostgreSQL records', asyn
     expect(response.status()).toBe(200);
     const sql = `SELECT row_to_json(record) FROM (${projection.query}) AS record`;
     const lines = execFileSync('docker', [
-      'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'grepmind_5c_qa_db',
-      'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'grepmind_5c_qa', '-c', sql,
+      'exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'abashyaka_5c_qa_db',
+      'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-U', 'qa4d', '-d', 'abashyaka_5c_qa', '-c', sql,
     ], { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
     expect(lines, projection.title).toHaveLength(1);
     const expected: Record<string, string | number> = JSON.parse(lines[0]);

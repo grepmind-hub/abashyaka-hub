@@ -24,13 +24,13 @@ func TestAccessTokenClockBoundaries(t *testing.T) {
 		method          jwt.SigningMethod
 		valid           bool
 	}{
-		{"valid", now, now.Add(time.Hour), "grepmind-near", "test-user", jwt.SigningMethodHS256, true},
-		{"small issuance skew", now.Add(2 * time.Second), now.Add(time.Hour), "grepmind-near", "test-user", jwt.SigningMethodHS256, true},
-		{"future issuance", now.Add(time.Minute), now.Add(time.Hour), "grepmind-near", "test-user", jwt.SigningMethodHS256, false},
-		{"expired", now.Add(-time.Hour), now.Add(-time.Second), "grepmind-near", "test-user", jwt.SigningMethodHS256, false},
+		{"valid", now, now.Add(time.Hour), "abashyaka", "test-user", jwt.SigningMethodHS256, true},
+		{"small issuance skew", now.Add(2 * time.Second), now.Add(time.Hour), "abashyaka", "test-user", jwt.SigningMethodHS256, true},
+		{"future issuance", now.Add(time.Minute), now.Add(time.Hour), "abashyaka", "test-user", jwt.SigningMethodHS256, false},
+		{"expired", now.Add(-time.Hour), now.Add(-time.Second), "abashyaka", "test-user", jwt.SigningMethodHS256, false},
 		{"wrong issuer", now, now.Add(time.Hour), "other", "test-user", jwt.SigningMethodHS256, false},
-		{"empty subject", now, now.Add(time.Hour), "grepmind-near", "", jwt.SigningMethodHS256, false},
-		{"wrong algorithm", now, now.Add(time.Hour), "grepmind-near", "test-user", jwt.SigningMethodHS384, false},
+		{"empty subject", now, now.Add(time.Hour), "abashyaka", "", jwt.SigningMethodHS256, false},
+		{"wrong algorithm", now, now.Add(time.Hour), "abashyaka", "test-user", jwt.SigningMethodHS384, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			token, err := jwt.NewWithClaims(tc.method, jwt.RegisteredClaims{Subject: tc.subject, Issuer: tc.issuer, IssuedAt: jwt.NewNumericDate(tc.issued), ExpiresAt: jwt.NewNumericDate(tc.expires)}).SignedString([]byte(secret))

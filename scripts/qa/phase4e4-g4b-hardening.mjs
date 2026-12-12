@@ -9,7 +9,7 @@ const businessId = '4e300000-0000-4000-8000-000000000101'; // Kalinga Fresh Groc
 const riderUserId = '4e300000-0000-4000-8000-000000000003'; // Ashok Samal
 
 function psql(query) {
-  const cmd = `docker exec grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
+  const cmd = `docker exec abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
   return execSync(cmd, { encoding: 'utf-8' }).trim();
 }
 
@@ -194,7 +194,7 @@ async function fulfillPlatformOrder(orderId, customerToken, merchantToken, rider
 
 async function main() {
   console.log('================================================================');
-  console.log('  GREPMIND NEAR — PHASE 4E.4 GATE G4-B HARDENING SUITE');
+  console.log('  ABASHYAKA NEAR — PHASE 4E.4 GATE G4-B HARDENING SUITE');
   console.log('================================================================\n');
 
   const customerToken = await getAuthToken('+919990000181');
@@ -326,11 +326,11 @@ async function main() {
   async function sendSignedWebhook(payloadObj) {
     const raw = JSON.stringify(payloadObj);
     const sig = createHmac('sha256', webhookSecret).update(raw).digest('hex');
-    const res = await fetch(`${base}/payouts/webhooks/grepmind_qa_payout`, {
+    const res = await fetch(`${base}/payouts/webhooks/abashyaka_qa_payout`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Grepmind-Payout-Signature': sig,
+        'X-Abashyaka-Payout-Signature': sig,
       },
       body: raw,
     });
@@ -341,7 +341,7 @@ async function main() {
   console.log('Testing 2.1: Success followed by stale failure...');
   const staleFailEventId = `EVT_STALE_FAIL_${randomUUID().slice(0, 8)}`;
   await sendSignedWebhook({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: staleFailEventId,
     provider_transfer_id: `qa_tx_${winningTransferId.slice(0,8)}_1`,
     transfer_id: winningTransferId,
@@ -411,7 +411,7 @@ async function main() {
   // Now send contradictory late success webhook
   const lateSuccessEventId = `EVT_LATE_SUCC_${randomUUID().slice(0, 8)}`;
   await sendSignedWebhook({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: lateSuccessEventId,
     provider_transfer_id: `qa_tx_${failTransferId.slice(0,8)}_1`,
     transfer_id: failTransferId,
@@ -433,7 +433,7 @@ async function main() {
   // Reverse winningTransferId first
   const revEventId1 = `EVT_REV1_${randomUUID().slice(0, 8)}`;
   await sendSignedWebhook({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: revEventId1,
     provider_transfer_id: `qa_tx_${winningTransferId.slice(0,8)}_1`,
     transfer_id: winningTransferId,
@@ -449,7 +449,7 @@ async function main() {
   // Send duplicate reversal with fresh event ID
   const dupRevEventId = `EVT_REV2_${randomUUID().slice(0, 8)}`;
   await sendSignedWebhook({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: dupRevEventId,
     provider_transfer_id: `qa_tx_${winningTransferId.slice(0,8)}_1`,
     transfer_id: winningTransferId,
@@ -468,7 +468,7 @@ async function main() {
   console.log('Testing 2.4: Unknown Provider Event...');
   const unknownEventId = `EVT_UNK_${randomUUID().slice(0, 8)}`;
   await sendSignedWebhook({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: unknownEventId,
     provider_transfer_id: `qa_tx_${winningTransferId.slice(0,8)}_1`,
     transfer_id: winningTransferId,
@@ -535,7 +535,7 @@ async function main() {
   // Deliver delayed success webhook
   const delayedSuccEventId = `EVT_DELAYED_SUCC_${randomUUID().slice(0, 8)}`;
   await sendSignedWebhook({
-    provider: 'grepmind_qa_payout',
+    provider: 'abashyaka_qa_payout',
     event_id: delayedSuccEventId,
     provider_transfer_id: `qa_tx_${toTransferId.slice(0,8)}_1`,
     transfer_id: toTransferId,

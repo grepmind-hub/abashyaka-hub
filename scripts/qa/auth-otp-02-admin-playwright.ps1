@@ -74,9 +74,9 @@ function Invoke-WslBashScript {
 if ([string]::IsNullOrWhiteSpace($RunnerEnvFile)) {
   $discoverRunner = @'
 set -euo pipefail
-api=grepmind_4c_qa_api
-inbox=grepmind_4c_qa_otp_inbox
-runner_dir=/home/grepmind/.cache/grepmind/qa-otp-runs
+api=abashyaka_4c_qa_api
+inbox=abashyaka_4c_qa_otp_inbox
+runner_dir=/home/abashyaka/.cache/abashyaka/qa-otp-runs
 getenv() { printf "%s\n" "$1" | awk -F= -v key="$2" '$1==key {sub(/^[^=]*=/, ""); print; exit}'; }
 api_env=$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$api")
 inbox_env=$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$inbox")
@@ -119,7 +119,7 @@ printf 'RUNNER_ENV_FILE=%s\n' "${matches[0]}"
   }
   $RunnerEnvFile = $runnerPathLine[0].Substring('RUNNER_ENV_FILE='.Length)
 }
-if ($RunnerEnvFile -notmatch '^/home/grepmind/\.cache/grepmind/qa-otp-runs/[A-Za-z0-9._-]+\.env$') {
+if ($RunnerEnvFile -notmatch '^/home/abashyaka/\.cache/abashyaka/qa-otp-runs/[A-Za-z0-9._-]+\.env$') {
   throw 'RunnerEnvFile must be inside the protected isolated QA runner directory.'
 }
 $bash = @'
@@ -192,7 +192,7 @@ try {
   if ($KeepBrowserOpen -and $TestFile -eq 'auth-otp-02.admin.spec.ts') {
     $portal = [Uri]$BaseUrl
     $profileName = '{0}-{1}-{2}' -f $portal.Host, $portal.Port, $AdminPhone.TrimStart('+')
-    $env:QA_ADMIN_CHROME_PROFILE = Join-Path $env:LOCALAPPDATA (Join-Path 'Grepmind\Admin-QA-Chrome' $profileName)
+    $env:QA_ADMIN_CHROME_PROFILE = Join-Path $env:LOCALAPPDATA (Join-Path 'Abashyaka\Admin-QA-Chrome' $profileName)
   } else {
     Remove-Item Env:QA_ADMIN_CHROME_PROFILE -ErrorAction SilentlyContinue
   }

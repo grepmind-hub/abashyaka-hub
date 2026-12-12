@@ -4,7 +4,7 @@
 
 ## Repository protection
 
-The checkpoint is a verified two-archive set outside the checkout. The main archive and repair archive are under /mnt/d/Abashyaka-private-checkpoints with stem 00b-A-20261118T120636Z-HeCSj77o. The recovery key and RESTORE.md are in the owner-only WSL directory /home/grepmind/.local/state/abashyaka-checkpoints/00b-A-20261118T120636Z-HeCSj77o.
+The checkpoint is a verified two-archive set outside the checkout. The main archive and repair archive are under /mnt/d/Abashyaka-private-checkpoints with stem 00b-A-20261118T120636Z-HeCSj77o. The recovery key and RESTORE.md are in the owner-only WSL directory /home/abashyaka/.local/state/abashyaka-checkpoints/00b-A-20261118T120636Z-HeCSj77o.
 
 Sparse capture on the Windows mount restored 4,913 resident-file entries with missing data. The companion archive captures their actual bytes without sparse mode. Applying both archives yielded a byte-for-byte manifest match for all 58,844 entries, 14,562,008,687 logical file bytes. Path, type, permissions, sizes, SHA-256 values and link targets matched. Restored Git HEAD, complete porcelain status, index and fsck passed. APK hashes matched. Restore instructions require main archive followed by the repair.
 
@@ -29,7 +29,7 @@ Before branch creation the active 881-path candidate fingerprint was 9c1a9dbd483
 
 Launcher PNGs are in Android mipmap density folders. The adaptive foreground is drawable-nodpi/abashyaka_launcher_foreground.png. Its safe padding preserves the approved image under Android masking. Native Splash uses this asset. No full composite design board is packaged as a runtime image.
 
-The illustration was produced by the built-in imagegen tool, with the supplied Customer and Local Services showcases as style references, then proportionally reduced for runtime use. Original generation is retained at /home/grepmind/.codex/generated_images/01a1ee51-3963-7663-8bfd-463c1c1a6aad/exec-849c146d-b43f-492d-b739-b1ce84fe8a20.png.
+The illustration was produced by the built-in imagegen tool, with the supplied Customer and Local Services showcases as style references, then proportionally reduced for runtime use. Original generation is retained at /home/abashyaka/.codex/generated_images/01a1ee51-3963-7663-8bfd-463c1c1a6aad/exec-849c146d-b43f-492d-b739-b1ce84fe8a20.png.
 
 ### Generation prompt
 
@@ -56,7 +56,7 @@ The first new tests exposed a repeat preference-write window and scaled text ove
 
 ### Candidate installation and Customer AVD Acceptance
 
-APK path is `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`. Package is `local.grepmind.grepmind_mobile`, versionName `1.0.0`, versionCode `9101`, x86_64 debug, compile SDK 37 and target SDK 36. SHA-256 is **D413A6477415B5396C531DEA3E55D18F34866B1D704E3A49F3BFCA97E8085228**. The QA URL is isolated port 18083.
+APK path is `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`. Package is `local.abashyaka.abashyaka_mobile`, versionName `1.0.0`, versionCode `9101`, x86_64 debug, compile SDK 37 and target SDK 36. SHA-256 is **D413A6477415B5396C531DEA3E55D18F34866B1D704E3A49F3BFCA97E8085228**. The QA URL is isolated port 18083.
 
 | Role | Verified AVD and serial | Candidate acceptance |
 |---|---|---|

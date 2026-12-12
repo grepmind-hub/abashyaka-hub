@@ -2,14 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/providers/home_feed_provider.dart';
-import 'package:grepmind_mobile/core/screens/doctor_directory_screen.dart';
-import 'package:grepmind_mobile/core/screens/home_screen.dart';
-import 'package:grepmind_mobile/core/screens/local_transport_screen.dart';
-import 'package:grepmind_mobile/core/theme/abashyaka_palette.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
+import 'package:abashyaka_mobile/core/screens/doctor_directory_screen.dart';
+import 'package:abashyaka_mobile/core/screens/home_screen.dart';
+import 'package:abashyaka_mobile/core/screens/local_transport_screen.dart';
+import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 class _QuietCategoriesNotifier extends CategoriesNotifier {
   @override

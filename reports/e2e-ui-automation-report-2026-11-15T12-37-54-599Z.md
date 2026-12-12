@@ -1,4 +1,4 @@
-# Grepmind Near — End-to-End UI & Platform Automation Suite Report
+# Abashyaka — End-to-End UI & Platform Automation Suite Report
 
 **Execution Timestamp**: 2026-11-15T12:38:00.945Z  
 **Target API**: `http://127.0.0.1:18083/api/v1`  
@@ -29,7 +29,7 @@
 | **TC-03** | Food Platform Order with UPI Payment & Dual-Code Delivery | ❌ FAIL | 1.90s | UPI Handover failed: null |
 | **TC-04** | Grocery Platform Order with COD Payment & Dual-Code Delivery | ❌ FAIL | 1.78s | COD Handover failed: null |
 | **TC-05** | Rider COD Remittance & Settlement Double-Entry Ledger Verification | ❌ FAIL | 0.15s | Remit submission failed: {"error":{"code":"REMITTANCE_EXCEEDS_LIABILITY","message":"Submitted remittance exceeds unverified available rider liability."}} |
-| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 1.88s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/grepmind-near/reports/evidence` |
+| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 1.88s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/abashyaka/reports/evidence` |
 
 ---
 
@@ -91,7 +91,7 @@
 
 ## 5. Screen Capture Evidence
 
-Evidence captured under `/mnt/d/grepmind-near/reports/evidence`:
+Evidence captured under `/mnt/d/abashyaka/reports/evidence`:
 - `customer_live.png`: Customer Home / Orders view
 - `merchant_live.png`: Merchant Workspace & Catalog
 - `rider_live.png`: Rider Dashboard & Active Delivery view

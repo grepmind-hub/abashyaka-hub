@@ -2,8 +2,8 @@
 set -euo pipefail
 
 migrations_dir="/mnt/d/abashyaka-hub/backend/migrations"
-db="grepmind_3e_qa_db"
-dbname="grepmind_3e_qa"
+db="abashyaka_3e_qa_db"
+dbname="abashyaka_3e_qa"
 user="qa3e"
 
 for m in "$migrations_dir"/[0-9][0-9][0-9]_*.sql; do

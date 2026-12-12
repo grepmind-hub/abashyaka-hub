@@ -449,7 +449,7 @@ func (s *Service) AdminRecover(w http.ResponseWriter, r *http.Request, adminID s
 		}
 	}
 	if !replay {
-		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.recovery", "Delivery update", "Grepmind is resolving a delivery issue.")
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.recovery", "Delivery update", "Abashyaka is resolving a delivery issue.")
 	}
 	writeJSON(w, 200, map[string]any{"data": result})
 }

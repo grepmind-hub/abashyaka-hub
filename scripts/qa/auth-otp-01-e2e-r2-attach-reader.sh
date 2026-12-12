@@ -5,12 +5,12 @@ umask 077
 # Rebuilds only the known disposable Phase 4C API and adds an isolated OTP
 # helper. The existing tmpfs QA database and business/finance records remain.
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-readonly api=grepmind_4c_qa_api
-readonly db=grepmind_3e_qa_db
-readonly network=grepmind_3e_qa_net
-readonly inbox=grepmind_4c_qa_otp_inbox
-readonly image=grepmind-near:auth-otp-e2e-r2
-readonly inbox_image=grepmind-near:qa-otp-inbox
+readonly api=abashyaka_4c_qa_api
+readonly db=abashyaka_3e_qa_db
+readonly network=abashyaka_3e_qa_net
+readonly inbox=abashyaka_4c_qa_otp_inbox
+readonly image=abashyaka:auth-otp-e2e-r2
+readonly inbox_image=abashyaka:qa-otp-inbox
 readonly allowlist='+919990000171,+919990000172,+919990000173,+919990000174,+919990000175,+919990000176,+919990000177,+919990000181,+919990000182,+919990000183'
 readonly previous_allowlist='+919990000171,+919990000172,+919990000173,+919990000174,+919990000175,+919990000176,+919990000177'
 
@@ -25,7 +25,7 @@ done
 [[ "$(docker inspect -f '{{json .Mounts}}' "$api")" == '[]' ]] || { echo "Refusing an API container with mounted host data." >&2; exit 2; }
 [[ "$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$api" | grep -Fx 'APP_ENV=qa' || true)" == 'APP_ENV=qa' ]] || { echo "Refusing an API not explicitly configured for QA." >&2; exit 2; }
 [[ "$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$api" | grep -Fx "DB_HOST=$db" || true)" == "DB_HOST=$db" ]] || { echo "QA API database target does not match the isolated database." >&2; exit 2; }
-if docker network inspect "$network" -f '{{range $id, $container := .Containers}}{{println $container.Name}}{{end}}' | grep -Eq '^(grepmind_postgres|aayara-postgres)$'; then
+if docker network inspect "$network" -f '{{range $id, $container := .Containers}}{{println $container.Name}}{{end}}' | grep -Eq '^(abashyaka_postgres|aayara-postgres)$'; then
   echo "Shared PostgreSQL is attached to the QA network; refusing to continue." >&2; exit 2
 fi
 existing_inbox=false
@@ -53,11 +53,11 @@ if [[ -n "$published_readers" && ( "$existing_inbox" != true || "$published_read
 fi
 
 # Migration 036 must already be present. This script never alters the database.
-schema_ok="$(docker exec "$db" psql -v ON_ERROR_STOP=1 -U qa3e -d grepmind_3e_qa -Atc \
+schema_ok="$(docker exec "$db" psql -v ON_ERROR_STOP=1 -U qa3e -d abashyaka_3e_qa -Atc \
   "SELECT (SELECT count(*)=2 FROM information_schema.columns WHERE table_schema='public' AND table_name='otp_codes' AND column_name IN ('purpose','invalidated_at')) AND to_regclass('public.financial_access_grant_requests') IS NOT NULL")"
 [[ "$schema_ok" == t ]] || { echo "Disposable database must have migration 036 auth columns and Phase 4D migration 037; refusing to migrate here." >&2; exit 2; }
 
-cache_dir="${HOME}/.cache/grepmind/qa-otp-runs"
+cache_dir="${HOME}/.cache/abashyaka/qa-otp-runs"
 install -d -m 0700 "$cache_dir"
 run_id="auth-otp-$(openssl rand -hex 16)"
 runner_id="qa-runner-$(openssl rand -hex 8)"
@@ -99,7 +99,7 @@ if [[ -n "$allowlist_env" && "$allowlist_env" != "$allowlist" && "$allowlist_env
   echo "Existing QA OTP allowlist differs from the reviewed synthetic identities; refusing to change it." >&2; exit 2
 fi
 if grep -q '+910000000000' <<< "$allowlist"; then echo "Root superadmin must not be allowlisted." >&2; exit 2; fi
-docker exec "$db" psql -v ON_ERROR_STOP=1 -U qa3e -d grepmind_3e_qa -Atc \
+docker exec "$db" psql -v ON_ERROR_STOP=1 -U qa3e -d abashyaka_3e_qa -Atc \
   "SELECT count(DISTINCT phone_e164) FROM users WHERE phone_e164 = ANY (ARRAY['+919990000171','+919990000172','+919990000173','+919990000174','+919990000175','+919990000176','+919990000177','+919990000181','+919990000182','+919990000183'])" | grep -qx 10 || {
   echo "Expected synthetic QA identities are not all present; refusing to proceed." >&2; exit 2;
 }

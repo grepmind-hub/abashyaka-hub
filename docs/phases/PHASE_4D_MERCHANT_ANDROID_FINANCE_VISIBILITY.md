@@ -2,11 +2,11 @@
 
 **State: PASS — isolated QA (13 November 2026).**
 
-This is a separate mobile feature after the original Phase 4D settlement implementation. The original Phase 4D report recorded Merchant Web finance visibility and did not modify mobile code. Grepmind's current product architecture is mobile-first for Merchants: they must be able to inspect financial information in the Android workspace without using Merchant Web.
+This is a separate mobile feature after the original Phase 4D settlement implementation. The original Phase 4D report recorded Merchant Web finance visibility and did not modify mobile code. Abashyaka's current product architecture is mobile-first for Merchants: they must be able to inspect financial information in the Android workspace without using Merchant Web.
 
 ## Product roles and surfaces
 
-Grepmind Near has exactly four application roles: Customer, Merchant, Rider, and Admin. Finance is an Admin permission/workflow responsibility, not a fifth role or a separate portal. Merchant Android is the primary surface for Merchant orders, products, earnings, payable snapshots, and settlement visibility. Merchant Web remains complementary and is not required for finance visibility.
+Abashyaka has exactly four application roles: Customer, Merchant, Rider, and Admin. Finance is an Admin permission/workflow responsibility, not a fifth role or a separate portal. Merchant Android is the primary surface for Merchant orders, products, earnings, payable snapshots, and settlement visibility. Merchant Web remains complementary and is not required for finance visibility.
 
 The Merchant screen is read-only. It does not approve settlements or execute payouts. It clearly distinguishes payable snapshots, pending payable, simulated/reconciled settlements, and actual external payouts. It never labels a simulated amount as paid to bank, and does not claim an available withdrawal balance while real payouts are disabled.
 

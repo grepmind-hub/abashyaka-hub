@@ -7,10 +7,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:grepmind_mobile/core/constants/app_constants.dart';
-import 'package:grepmind_mobile/core/notifications/notification_channels.dart';
-import 'package:grepmind_mobile/core/notifications/notification_permission.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/constants/app_constants.dart';
+import 'package:abashyaka_mobile/core/notifications/notification_channels.dart';
+import 'package:abashyaka_mobile/core/notifications/notification_permission.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
 
 /// Payload of an FCM data message carrying an OTP code for test delivery.
 /// Data-only messages do not display on the lock screen; the app renders

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:grepmind_mobile/core/notifications/notification_permission.dart';
-import 'package:grepmind_mobile/core/widgets/premium_card.dart';
+import 'package:abashyaka_mobile/core/notifications/notification_permission.dart';
+import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
 
 class NotificationPermissionCard extends StatefulWidget {
   const NotificationPermissionCard({super.key});

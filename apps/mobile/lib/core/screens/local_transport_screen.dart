@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/data/category_listings_data.dart';
+import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/business_detail_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 class LocalTransportScreen extends ConsumerStatefulWidget {
   const LocalTransportScreen({super.key});

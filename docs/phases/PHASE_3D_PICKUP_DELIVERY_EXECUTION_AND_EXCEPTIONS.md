@@ -89,7 +89,7 @@ The retained screenshots show only synthetic QA order and workflow states. OTPs 
 
 ## Isolated QA and cleanup
 
-The disposable PostGIS database `grepmind_3d_acceptance_qa` and isolated API/Admin/Merchant/Nginx containers were used for the populated Kuanpal flow; migration 027 was applied only there. QA order `19911400-d0cf-45e5-a324-a2b6d9199a69` and job `d20528dd-44cc-45a5-86c3-95453af1a1b8` were verified across customer/rider Android UI, Merchant/Admin browser UI, authenticated API, and PostgreSQL before teardown. The QA containers, images, and network were removed, and temporary test scripts/fixture files were deleted. Shared development PostgreSQL/API/MinIO/portal services were not changed. Chhatia was not exercised in this acceptance run.
+The disposable PostGIS database `abashyaka_3d_acceptance_qa` and isolated API/Admin/Merchant/Nginx containers were used for the populated Kuanpal flow; migration 027 was applied only there. QA order `19911400-d0cf-45e5-a324-a2b6d9199a69` and job `d20528dd-44cc-45a5-86c3-95453af1a1b8` were verified across customer/rider Android UI, Merchant/Admin browser UI, authenticated API, and PostgreSQL before teardown. The QA containers, images, and network were removed, and temporary test scripts/fixture files were deleted. Shared development PostgreSQL/API/MinIO/portal services were not changed. Chhatia was not exercised in this acceptance run.
 
 No commit or push was created.
 

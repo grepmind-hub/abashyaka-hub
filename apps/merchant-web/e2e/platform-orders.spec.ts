@@ -22,8 +22,8 @@ test.describe('Merchant platform order fulfillment UI', () => {
     const qaOrder = order('qa-order-accept', 'QA-FULFILL-ACCEPT');
 
     await page.addInitScript(() => {
-      localStorage.setItem('grepmind_merchant_token', 'qa-browser-token');
-      localStorage.setItem('grepmind_merchant_web_session', JSON.stringify({
+      localStorage.setItem('abashyaka_merchant_token', 'qa-browser-token');
+      localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify({
         userId: 'qa-merchant-owner', name: 'QA Merchant', phone: '+919900000001', role: 'owner', token: 'qa-browser-token',
       }));
     });
@@ -79,8 +79,8 @@ test.describe('Merchant platform order fulfillment UI', () => {
   test('requires a meaningful rejection reason', async ({ page }) => {
     const qaOrder = { ...order('qa-order-reject', 'QA-FULFILL-REJECT'), payment_method: 'upi' };
     await page.addInitScript(() => {
-      localStorage.setItem('grepmind_merchant_token', 'qa-browser-token');
-      localStorage.setItem('grepmind_merchant_web_session', JSON.stringify({ userId: 'qa-merchant-owner', name: 'QA Merchant', phone: '+919900000001', role: 'owner', token: 'qa-browser-token' }));
+      localStorage.setItem('abashyaka_merchant_token', 'qa-browser-token');
+      localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify({ userId: 'qa-merchant-owner', name: 'QA Merchant', phone: '+919900000001', role: 'owner', token: 'qa-browser-token' }));
     });
     await page.route('**/api/v1/**', async route => {
       const path = new URL(route.request().url()).pathname.replace('/api/v1', '');

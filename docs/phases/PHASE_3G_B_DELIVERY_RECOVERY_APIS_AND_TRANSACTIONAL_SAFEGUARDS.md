@@ -61,7 +61,7 @@ The OpenAPI contract was updated, including the new role and `returned` order st
 
 ## Validation executed
 
-Commands ran through the approved Windows-host WSL path (`wsl`, project at `/mnt/d/grepmind-near`):
+Commands ran through the approved Windows-host WSL path (`wsl`, project at `/mnt/d/abashyaka`):
 
 - `go test -count=1 ./...` — PASS.
 - `bash scripts/qa/phase3g_recovery_acceptance.sh` — PASS. The script created a unique PostGIS container with PostgreSQL data on tmpfs, applied migrations 001–029, ran `TestChhatiaDeliveryTimelineAndLocalityIsolation`, `TestDispatchPrepareOfferAcceptAndIsolation`, and `TestAdminUserAccessRoleBoundaries`, then removed the container.
@@ -69,7 +69,7 @@ Commands ran through the approved Windows-host WSL path (`wsl`, project at `/mnt
 - `python3 -c "import yaml; yaml.safe_load(open('api/openapi.yaml'))"` — PASS; OpenAPI YAML parsed as 3.0.3.
 - `bash -n scripts/qa/phase3g_recovery_acceptance.sh` — PASS.
 - Targeted `git diff --check` — PASS (Git emitted only its existing LF/CRLF working-copy notices).
-- Cleanup check `docker ps -aq --filter name=grepmind_3gb_ | wc -l` — `0` containers remaining.
+- Cleanup check `docker ps -aq --filter name=abashyaka_3gb_ | wc -l` — `0` containers remaining.
 
 No Flutter tests, portal/browser tests, APK build, or emulator checks were run because this was a backend-only phase with no UI changes. No production or shared database was accessed.
 

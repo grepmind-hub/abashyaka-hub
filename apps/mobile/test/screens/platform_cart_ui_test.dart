@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/providers/platform_cart_provider.dart';
-import 'package:grepmind_mobile/core/screens/platform_cart_screen.dart';
-import 'package:grepmind_mobile/core/widgets/sticky_cart_summary_bar.dart';
+import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
+import 'package:abashyaka_mobile/core/screens/platform_cart_screen.dart';
+import 'package:abashyaka_mobile/core/widgets/sticky_cart_summary_bar.dart';
 
 class _FakeMemoryStorage implements PlatformCartStorage {
   final _data = <String, String>{};

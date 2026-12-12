@@ -1,6 +1,6 @@
 # Admin Web device PIN sign-in
 
-Admin Web can offer a six-digit Grepmind PIN after OTP authentication. Enrollment consumes proof from an active Admin session issued through OTP on the configured portal origin within the previous five minutes.
+Admin Web can offer a six-digit Abashyaka PIN after OTP authentication. Enrollment consumes proof from an active Admin session issued through OTP on the configured portal origin within the previous five minutes.
 
 Returning sign-in requires the PIN and the browser's random, secure, HTTP-only cookie. PostgreSQL stores a digest of the device credential and a bcrypt hash of the PIN combined with that credential. The backend checks the active Admin role at sign-in and issues the standard rotating session. A browser enrollment expires after 30 days. Five consecutive failures lock the enrollment. A fresh OTP login can replace it, including from another browser. Each Admin has one enrolled browser at a time.
 

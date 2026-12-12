@@ -30,7 +30,7 @@
 ### Migration
 
 - Added sequential additive migration `backend/migrations/019_customer_addresses_checkout.sql` for `customer_addresses`, `checkout_quotes`, order address snapshots, quote linkage, idempotency and payment-status fields/indexes.
-- The migration was applied to the local development database after creating `/tmp/grepmind-pre-phase2c.dump` inside the local PostgreSQL container. No existing migration was edited and no production database was accessed.
+- The migration was applied to the local development database after creating `/tmp/abashyaka-pre-phase2c.dump` inside the local PostgreSQL container. No existing migration was edited and no production database was accessed.
 - Migration 019 and the Phase 2C integration fixture were exercised on disposable PostgreSQL/PostGIS. A clean replay of the full historical chain still needs pre-seeding for known unrelated historical prerequisites: migration 005 references absent `fashion`, and migration 008 assumes a Spice Garden business. Those historical migrations were not changed.
 
 ## Flutter implementation
@@ -45,7 +45,7 @@
 
 ## Validation evidence
 
-- `go test -count=1 ./...` in WSL with `GREPMIND_TEST_DATABASE_URL` targeting the disposable PostGIS database — **PASS** (API, auth, discovery, operations, and remaining packages).
+- `go test -count=1 ./...` in WSL with `ABASHYAKA_TEST_DATABASE_URL` targeting the disposable PostGIS database — **PASS** (API, auth, discovery, operations, and remaining packages).
 - PostgreSQL-backed API authorization/checkout integration cases in `TestOwnershipAndTenantRoutes` — **PASS** in the full Go run. They cover address ownership, invalid/cross-customer address use, serviceability, stale/expired quote, price and availability changes, idempotency replay/conflict, payment remaining uncollected, saved-address deletion preserving order snapshot, and finite-stock contention/restock. No stock is changed by quote creation.
 - `flutter test --no-pub` in WSL — **PASS, 66 tests** after fixing the optional landmark validator. The final APK was rebuilt, installed, and launched after the display-only cleanup; Home and Profile → Saved addresses were checked on the emulator.
 - Final full `flutter analyze --no-pub` — **120 diagnostics**, equal to the Phase 2B reported baseline of 120; analyzer exits nonzero due to existing diagnostics. No new diagnostic was attributed to the Phase 2C edits in the output review.

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Read-only reconciliation against the disposable Phase 3E/PostGIS QA container.
-container="grepmind_3e_qa_db"
+container="abashyaka_3e_qa_db"
 job_id="46c8b827-e149-41db-b41f-c4a72912bc82"
 docker exec -i "$container" sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -A -F "|"' <<SQL
 SELECT 'database_clock', now()::text;

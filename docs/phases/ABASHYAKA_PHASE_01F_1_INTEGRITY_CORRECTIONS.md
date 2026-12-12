@@ -2,7 +2,7 @@
 
 **Phase:** Abashyaka Phase 01F.1  
 **Date:** 19 November 2026  
-**Repository:** `D:\grepmind-near`  
+**Repository:** `D:\abashyaka`  
 **Branch:** `abashyaka-dev-01`  
 **Status:** PASS (Isolated QA / Emulator Verification)  
 **APK Build Target:** `build/app/outputs/flutter-apk/app-debug.apk`  
@@ -144,14 +144,14 @@ Command: `go test ./internal/...`
 
 - **Emulator Serial**: `emulator-5554`
 - **AVD**: `Pixel_8` (Customer QA)
-- **Installed Package**: `local.grepmind.grepmind_mobile`
+- **Installed Package**: `local.abashyaka.abashyaka_mobile`
 - **APK SHA-256**: `708fd9205537e4da1fce5430200a9f19bab8f6b3f49c8c14cbb9e12e90b3279b`
 
 ### Visual Evidence
 
 | Screen | Evidence Image | Verified Truthful Behavior |
 |---|---|---|
-| **Home (Top)** | `docs/phases/evidence/abashyaka-01f1/phase01f1_home.png` | Category grid features **Clinics** tile; light-first theme; zero legacy Grepmind strings. |
+| **Home (Top)** | `docs/phases/evidence/abashyaka-01f1/phase01f1_home.png` | Category grid features **Clinics** tile; light-first theme; zero legacy Abashyaka strings. |
 | **Home (Sections)** | `docs/phases/evidence/abashyaka-01f1/phase01f1_home_sections.png` | Healthcare subtitle: *"Find registered clinics and healthcare centres"*; Transport subtitle: *"Registered auto-rickshaw and taxi directory"*. |
 | **Clinics & Medical Facilities** | `docs/phases/evidence/abashyaka-01f1/phase01f1_clinics.png` | Honest empty state (*"No clinics or medical facilities listed yet"*); truthful notice banner (*"Doctor consultation schedules are not available in this area yet..."*); zero fictional doctor cards. |
 | **Local Cab & Auto** | `docs/phases/evidence/abashyaka-01f1/phase01f1_transport.png` | Honest empty state (*"No local transport operators listed yet"*); truthful notice banner (*"Transport operator listings and direct booking will appear as verified drivers join."*); zero `Concept` badge; zero fake chips; zero fake booking. |

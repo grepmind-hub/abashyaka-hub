@@ -4,8 +4,8 @@
 
 ## Verified at runtime
 
-- Docker inspection showed `grepmind_4c_qa_api`, `grepmind_4c_qa_otp_inbox`, and `grepmind_3e_qa_db` on `grepmind_3e_qa_net`, with only those three endpoints attached. Their published ports were loopback-only (18083, 18085, and 55432).
-- PostgreSQL reported database `grepmind_3e_qa` and data directory `/var/lib/postgresql/data`. Docker reported a tmpfs at that destination and no persistent database mounts. API and OTP inbox health returned HTTP 200 and 204, respectively.
+- Docker inspection showed `abashyaka_4c_qa_api`, `abashyaka_4c_qa_otp_inbox`, and `abashyaka_3e_qa_db` on `abashyaka_3e_qa_net`, with only those three endpoints attached. Their published ports were loopback-only (18083, 18085, and 55432).
+- PostgreSQL reported database `abashyaka_3e_qa` and data directory `/var/lib/postgresql/data`. Docker reported a tmpfs at that destination and no persistent database mounts. API and OTP inbox health returned HTTP 200 and 204, respectively.
 - A read-only PostgreSQL transaction counted zero rows in `merchant_payable_snapshots`, `rider_earning_entries`, `cod_collections`, and `payout_transfers`. The preliminary connection using an assumed PostgreSQL role failed. The check succeeded using the container's configured role and database.
 - The API container used `APP_ENV=qa` and `OTP_PROVIDER=qa_http`. The first comparison used the identity list in the 5B.4B report. The follow-up below uses the executable plan in source. `timeout 5s adb devices -l` exited 124 with no device list, so no AVD mapping was established in this session.
 

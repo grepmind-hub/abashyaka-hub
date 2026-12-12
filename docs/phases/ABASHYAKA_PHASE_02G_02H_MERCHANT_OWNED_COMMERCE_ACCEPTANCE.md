@@ -1,7 +1,7 @@
 # ABASHYAKA — PHASE 02G & 02H ACCEPTANCE REPORT
 ## Merchant-Owned Food & Grocery Commerce Lifecycle & Discovery Ordering
 
-**Repository:** `D:\grepmind-near`  
+**Repository:** `D:\abashyaka`  
 **Branch:** `abashyaka-dev-01`  
 **Date:** 20 November 2026  
 **Status:** ✅ **PASS (Isolated QA & Multi-Emulator Verified)**  
@@ -13,7 +13,7 @@
 Following the accepted **Phase 02F Architecture & Compatibility Audit**, this phase unifies the platform commerce engine with local merchant-owned Food (Restaurants/Cafes) and Grocery (Kiranas/Supermarkets) commerce. It satisfies the user directive:
 > *"Order on Abashyaka screen can you list the food and meals first and bellow Fresh grocery list"*
 
-All 16 gates of the merchant-owned commerce lifecycle were implemented, verified, and proven through end-to-end automated testing (`scripts/qa/validate_merchant_owned_e2e.mjs`) against the isolated QA environment (`grepmind_3e_qa_db` on port 55432, `grepmind_4c_qa_api` on port 18083, and `grepmind_4c_qa_otp_inbox` on port 18085).
+All 16 gates of the merchant-owned commerce lifecycle were implemented, verified, and proven through end-to-end automated testing (`scripts/qa/validate_merchant_owned_e2e.mjs`) against the isolated QA environment (`abashyaka_3e_qa_db` on port 55432, `abashyaka_4c_qa_api` on port 18083, and `abashyaka_4c_qa_otp_inbox` on port 18085).
 
 ---
 
@@ -189,9 +189,9 @@ flutter test test/workspace_navigation_test.dart test/platform_catalog_test.dart
 
 ## 7. Deliverables Summary
 
-- **Migration**: [043_merchant_owned_commerce_unification.sql](file:///d:/grepmind-near/backend/migrations/043_merchant_owned_commerce_unification.sql)
-- **Validation Script**: [validate_merchant_owned_e2e.mjs](file:///d:/grepmind-near/scripts/qa/validate_merchant_owned_e2e.mjs)
-- **Mobile Client**: [order_shopping_hub_screen.dart](file:///d:/grepmind-near/apps/mobile/lib/core/screens/order_shopping_hub_screen.dart), [explore_screen.dart](file:///d:/grepmind-near/apps/mobile/lib/core/screens/explore_screen.dart), [business.dart](file:///d:/grepmind-near/apps/mobile/lib/core/models/business.dart)
-- **Backend**: [operations/service.go](file:///d:/grepmind-near/backend/internal/operations/service.go), [platformfulfillment/service.go](file:///d:/grepmind-near/backend/internal/platformfulfillment/service.go), [deliverydispatch/service.go](file:///d:/grepmind-near/backend/internal/deliverydispatch/service.go), [payments/service.go](file:///d:/grepmind-near/backend/internal/payments/service.go)
-- **Contract**: [api/openapi.yaml](file:///d:/grepmind-near/api/openapi.yaml)
-- **Acceptance Report**: [docs/phases/ABASHYAKA_PHASE_02G_02H_MERCHANT_OWNED_COMMERCE_ACCEPTANCE.md](file:///d:/grepmind-near/docs/phases/ABASHYAKA_PHASE_02G_02H_MERCHANT_OWNED_COMMERCE_ACCEPTANCE.md)
+- **Migration**: [043_merchant_owned_commerce_unification.sql](file:///d:/abashyaka/backend/migrations/043_merchant_owned_commerce_unification.sql)
+- **Validation Script**: [validate_merchant_owned_e2e.mjs](file:///d:/abashyaka/scripts/qa/validate_merchant_owned_e2e.mjs)
+- **Mobile Client**: [order_shopping_hub_screen.dart](file:///d:/abashyaka/apps/mobile/lib/core/screens/order_shopping_hub_screen.dart), [explore_screen.dart](file:///d:/abashyaka/apps/mobile/lib/core/screens/explore_screen.dart), [business.dart](file:///d:/abashyaka/apps/mobile/lib/core/models/business.dart)
+- **Backend**: [operations/service.go](file:///d:/abashyaka/backend/internal/operations/service.go), [platformfulfillment/service.go](file:///d:/abashyaka/backend/internal/platformfulfillment/service.go), [deliverydispatch/service.go](file:///d:/abashyaka/backend/internal/deliverydispatch/service.go), [payments/service.go](file:///d:/abashyaka/backend/internal/payments/service.go)
+- **Contract**: [api/openapi.yaml](file:///d:/abashyaka/api/openapi.yaml)
+- **Acceptance Report**: [docs/phases/ABASHYAKA_PHASE_02G_02H_MERCHANT_OWNED_COMMERCE_ACCEPTANCE.md](file:///d:/abashyaka/docs/phases/ABASHYAKA_PHASE_02G_02H_MERCHANT_OWNED_COMMERCE_ACCEPTANCE.md)

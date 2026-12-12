@@ -2,9 +2,9 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/../../backend"
-container=grepmind-phase2e-api-qa
-image=grepmind-phase2e-api-qa:latest
-network=grepmind-phase2e-qa-net
+container=abashyaka-phase2e-api-qa
+image=abashyaka-phase2e-api-qa:latest
+network=abashyaka-phase2e-qa-net
 env_file="$(mktemp /tmp/phase2e-api-env.XXXXXX)"
 old_image="$(docker inspect --format '{{.Image}}' "$container")"
 trap 'rm -f "$env_file"' EXIT

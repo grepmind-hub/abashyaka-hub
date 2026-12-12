@@ -27,7 +27,7 @@ Relevant source: `backend/internal/merchantfinance/service.go`, `backend/interna
 
 ## Run commands
 
-From `D:\grepmind-near\backend` in the user's interactive WSL shell:
+From `D:\abashyaka\backend` in the user's interactive WSL shell:
 
 ```sh
 APP_ENV=qa go run ./cmd/qa-fixture-orchestrator --dry-run --run-id phase5b-review-001

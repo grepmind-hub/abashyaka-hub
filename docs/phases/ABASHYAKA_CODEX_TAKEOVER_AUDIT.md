@@ -7,7 +7,7 @@ Source inspection confirmed why merchant-owned orders cannot display Customer de
 
 ## Repository and existing work
 
-- **VERIFIED** — `D:\grepmind-near` was on `abashyaka-dev-01` at `8d5eb0fec1e10417073c01419201ac1859c3e78c`, with no configured upstream and no staged, unstaged, or untracked files at audit time.
+- **VERIFIED** — `D:\abashyaka` was on `abashyaka-dev-01` at `8d5eb0fec1e10417073c01419201ac1859c3e78c`, with no configured upstream and no staged, unstaged, or untracked files at audit time.
 - **VERIFIED** — Antigravity's handoff is committed at `e9aa875`. The subsequent commit combines the Orders redesign with authentication, Nginx, API, and Admin Web changes.
 - **VERIFIED** — The audit reviewed the root instructions and README, phase index and acceptance reports, migration inventory, QA scripts, and the `design-reference` and `ref-image` directories. The approved Abashyaka palette and launcher mark are documented in the [design guidelines](../../design-reference/abashyaka/DESIGN_GUIDELINES.md).
 
@@ -18,7 +18,7 @@ Source inspection confirmed why merchant-owned orders cannot display Customer de
 | VERIFIED | Windows resolves ADB at `D:\emulator\android-sdk\platform-tools\adb.exe`. SDK platform tools, emulator tooling, build tools, and system images are present. |
 | BLOCKED | `adb devices -l` failed to start or connect to the daemon. Port 5037 was unreachable, so live AVD mapping, installed build identity, and role sessions remain unverified. |
 | PARTIAL | Windows resolves `wsl.exe`. Flutter, Dart, Go, and Docker did not resolve in the audit's Windows shell. The repository requires interactive host PowerShell for WSL checks. Ubuntu tool versions and Docker runtime remain unverified. |
-| VERIFIED | [Android Gradle](../../apps/mobile/android/app/build.gradle.kts) declares `local.grepmind.grepmind_mobile` and currently uses debug signing for release. The emulator URL defaults to `http://10.0.2.2:80` with the build-time `API_BASE_URL` override. |
+| VERIFIED | [Android Gradle](../../apps/mobile/android/app/build.gradle.kts) declares `local.abashyaka.abashyaka_mobile` and currently uses debug signing for release. The emulator URL defaults to `http://10.0.2.2:80` with the build-time `API_BASE_URL` override. |
 | VERIFIED | The existing local `app-debug.apk` has SHA-256 `91AF7143D90FBC659915D74A10AA8A0E7B9431D1BFA7213B97E1733D7712ECEE`. Its source revision and installed identity remain unverified. |
 
 The handover and Phase 02I report list Customer `5554`, Merchant `5556`, and Rider `5558`. The supplied repository instructions list Customer `5560`, Merchant `5558`, and Rider `5556`. Resolve actual serials by AVD name before installation or login: `Pixel_8`, `Pixel_8_Merchant_QA`, and `Pixel_8_Rider_QA`. Admin acceptance uses a browser.
@@ -63,7 +63,7 @@ Migration 043 falls back to the earliest active delivery locality when a merchan
 |---|---|
 | SECURITY RISK | [app_provider.dart](../../apps/mobile/lib/core/providers/app_provider.dart) defaults `QA_OTP_AUTOMATION` to true. The `kDebugMode` path emits challenge metadata. Server verification remains in place. Ordinary debug builds should require explicit opt-in to emit the metadata. |
 | SECURITY RISK | The Phase 02I report contains plaintext QA handover codes. Future evidence must redact them. Review the tracked report and QA output handling during the approved correction. |
-| SECURITY RISK | [Shared Nginx](../../infrastructure/docker/nginx/nginx.conf) changed the default host's `/api/` and `/` upstream from `api:8080` to `grepmind_4c_qa_api:8080`. The parent commit and [Compose](../../docker-compose.yml) identify the original shared API. Some named hosts still use the shared API, so requests can reach different backends by hostname if this file is loaded. |
+| SECURITY RISK | [Shared Nginx](../../infrastructure/docker/nginx/nginx.conf) changed the default host's `/api/` and `/` upstream from `api:8080` to `abashyaka_4c_qa_api:8080`. The parent commit and [Compose](../../docker-compose.yml) identify the original shared API. Some named hosts still use the shared API, so requests can reach different backends by hostname if this file is loaded. |
 | PARTIAL | The [QA startup script](../../scripts/qa/phase4c-e2e-start.sh) defines separate loopback QA services, and the repo has a dedicated QA proxy config. Active Nginx config, Docker network membership, database targets, and manual network attachments remain unverified. |
 
 ## Tests and validation gaps

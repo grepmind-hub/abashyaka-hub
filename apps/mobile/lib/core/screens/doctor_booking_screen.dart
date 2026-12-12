@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/l10n/healthcare_strings.dart';
-import 'package:grepmind_mobile/core/models/healthcare_models.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/screens/appointment_history_screen.dart';
-import 'package:grepmind_mobile/core/theme/abashyaka_colors.dart';
+import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
+import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
+import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
 
 class DoctorBookingScreen extends ConsumerStatefulWidget {
   final String doctorId;

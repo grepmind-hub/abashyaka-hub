@@ -135,9 +135,9 @@ func Load() *Config {
 
 		DBHost:     getenv("DB_HOST", "localhost"),
 		DBPort:     getenv("DB_PORT", "5432"),
-		DBUser:     getenv("DB_USER", "grepmind"),
-		DBPassword: getenv("DB_PASSWORD", "grepmind_dev"),
-		DBName:     getenv("DB_NAME", "grepmind_near"),
+		DBUser:     getenv("DB_USER", "abashyaka"),
+		DBPassword: getenv("DB_PASSWORD", "abashyaka_dev"),
+		DBName:     getenv("DB_NAME", "abashyaka"),
 		DBSSLMode:  getenv("DB_SSLMODE", "disable"),
 
 		JWTSecret:     getenv("JWT_SECRET", "replace-with-strong-secret-min-32-chars"),
@@ -148,7 +148,7 @@ func Load() *Config {
 		OTPResendCooldown:      parseDuration(getenv("OTP_RESEND_COOLDOWN", "60s")),
 		OTPMaxAttempts:         parseInt(getenv("OTP_MAX_ATTEMPTS", "5")),
 		OTPProvider:            otpProvider,
-		OTPFrom:                getenv("OTP_FROM", "Grepmind Near"),
+		OTPFrom:                getenv("OTP_FROM", "Abashyaka"),
 		Fast2SMSAPIKey:         getenv("FAST2SMS_API_KEY", ""),
 		Fast2SMSOTPTemplateID:  getenv("FAST2SMS_OTP_TEMPLATE_ID", ""),
 		Fast2SMSOTPVariables:   getenv("FAST2SMS_OTP_VARIABLES", ""),
@@ -164,12 +164,14 @@ func Load() *Config {
 
 		S3Endpoint:      getenv("S3_ENDPOINT", "http://localhost:9000"),
 		S3Region:        getenv("S3_REGION", "us-east-1"),
-		S3Bucket:        getenv("S3_BUCKET", "grepmind-near"),
-		S3PrivateBucket: getenv("S3_PRIVATE_BUCKET", "grepmind-near-private"),
+		S3Bucket:        getenv("S3_BUCKET", "abashyaka"),
+		S3PrivateBucket: getenv("S3_PRIVATE_BUCKET", "abashyaka-private"),
 		S3AccessKey:     getenv("S3_ACCESS_KEY", "minioadmin"),
 		S3SecretKey:     getenv("S3_SECRET_KEY", "minioadmin"),
 		S3UseSSL:        getenv("S3_USE_SSL", "false") == "true",
 
+		// External Firebase project identifier (Google Cloud project name,
+		// not branding) — must match the real Firebase project or push fails.
 		FCMProjectID: getenv("FCM_PROJECT_ID", "grepmind-near-dev"),
 
 		FCMServiceAccountPath: getenv("FCM_SERVICE_ACCOUNT_PATH", ""),
@@ -185,7 +187,7 @@ func Load() *Config {
 		RiderDispatchEnabled:   strings.EqualFold(getenv("RIDER_DISPATCH_ENABLED", "false"), "true"),
 		RiderOfferTimeout:      parseDuration(getenv("RIDER_OFFER_TIMEOUT", "60s")),
 		RiderAvailabilityLease: parseDuration(getenv("RIDER_AVAILABILITY_LEASE", "90s")),
-		// Compensation is fail-closed until Grepmind approves a commercial policy.
+		// Compensation is fail-closed until Abashyaka approves a commercial policy.
 		// Synthetic policies are accepted only in explicitly isolated QA stacks.
 		RiderEarningsPostingEnabled: postingRequested && (syntheticAllowed || policyApproved),
 		RiderEarningsAllowSynthetic: syntheticAllowed,
@@ -203,7 +205,7 @@ func Load() *Config {
 		RateLimitAuth: getenv("RATE_LIMIT_AUTH", "5/min"),
 		RateLimitAPI:  getenv("RATE_LIMIT_API", "100/min"),
 
-		AdminDefaultEmail:    getenv("ADMIN_DEFAULT_EMAIL", "admin@grepmind.local"),
+		AdminDefaultEmail:    getenv("ADMIN_DEFAULT_EMAIL", "admin@abashyaka.local"),
 		AdminDefaultPassword: getenv("ADMIN_DEFAULT_PASSWORD", "replace-me"),
 	}
 }

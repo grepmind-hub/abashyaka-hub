@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Grepmind Near — Complete End-to-End UI & Platform Automation Suite
+ * Abashyaka — Complete End-to-End UI & Platform Automation Suite
  *
  * Activities Covered:
  * 1. Provisioning & OTP Authentication for Customer, Merchant, Rider (Custom or Synthetic QA Phones)
@@ -55,7 +55,7 @@ const ADB_PATH = fs.existsSync('/mnt/d/emulator/android-sdk/platform-tools/adb.e
   : 'adb';
 
 function psql(query) {
-  const cmd = `docker exec grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
+  const cmd = `docker exec abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
   try {
     return execSync(cmd, { encoding: 'utf-8' }).trim();
   } catch (err) {
@@ -202,7 +202,7 @@ function recordResult(id, name, status, durationMs, details, error = null) {
 async function main() {
   const suiteStartTime = Date.now();
   console.log('\n========================================================================');
-  console.log('  GREPMIND NEAR — COMPLETE END-TO-END UI & PLATFORM AUTOMATION SUITE');
+  console.log('  ABASHYAKA NEAR — COMPLETE END-TO-END UI & PLATFORM AUTOMATION SUITE');
   console.log('========================================================================');
   console.log(`  Customer Phone:    ${CUSTOMER_PHONE}`);
   console.log(`  Merchant Phone:    ${MERCHANT_PHONE}`);
@@ -859,7 +859,7 @@ async function main() {
   console.log(`  AUTOMATION SUITE COMPLETED: ${overallStatus} (${passedTests}/${totalTests} Passed) in ${suiteTotalDuration}s`);
   console.log('========================================================================\n');
 
-  const reportMarkdown = `# Grepmind Near — End-to-End UI & Platform Automation Suite Report
+  const reportMarkdown = `# Abashyaka — End-to-End UI & Platform Automation Suite Report
 
 **Execution Timestamp**: ${new Date().toISOString()}  
 **Target API**: \`${base}\`  

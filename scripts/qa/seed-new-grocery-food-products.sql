@@ -1,4 +1,4 @@
--- Grepmind Near — Seed New Grocery & Food Products for E2E Lifecycle Testing
+-- Abashyaka — Seed New Grocery & Food Products for E2E Lifecycle Testing
 
 -- 1. Ensure Food Platform Standard Commission Policy exists and is approved
 INSERT INTO merchant_commission_policies(

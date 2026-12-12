@@ -17,7 +17,7 @@ func TestVerifyAuthoritativeIsolation_Valid(t *testing.T) {
 	if report == nil {
 		t.Fatal("expected non-nil isolation report")
 	}
-	if report.Database.DatabaseName != "grepmind_3e_qa" {
+	if report.Database.DatabaseName != "abashyaka_3e_qa" {
 		t.Fatalf("unexpected DB name: %s", report.Database.DatabaseName)
 	}
 }
@@ -26,11 +26,11 @@ func TestVerifyAuthoritativeIsolation_RejectsProductionAndSharedDB(t *testing.T)
 	ctx := context.Background()
 
 	badDBs := []string{
-		"grepmind_near",
-		"grepmind_prod",
-		"grepmind_production",
-		"grepmind_shared",
-		"grepmind_development",
+		"abashyaka",
+		"abashyaka_prod",
+		"abashyaka_production",
+		"abashyaka_shared",
+		"abashyaka_development",
 		"near_live",
 	}
 

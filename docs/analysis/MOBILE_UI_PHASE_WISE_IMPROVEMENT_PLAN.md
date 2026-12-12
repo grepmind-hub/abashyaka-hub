@@ -1,7 +1,7 @@
 # Abashyaka Mobile App — Phase-by-Phase UI/UX Improvement Plan
 
 > **Date:** 26 November 2026  
-> **Source Analysis:** [MOBILE_UI_ANALYSIS_REPORT.md](file:///d:/grepmind-near/docs/analysis/MOBILE_UI_ANALYSIS_REPORT.md)  
+> **Source Analysis:** [MOBILE_UI_ANALYSIS_REPORT.md](file:///d:/abashyaka/docs/analysis/MOBILE_UI_ANALYSIS_REPORT.md)  
 > **Target Branch:** `abashyaka-dev-4-analysis-fix` (branched from `abashyaka-dev-03`)  
 > **Scope:** `apps/mobile/lib/`  
 > **Baseline Rating:** `7.4 / 10` → **Projected Target:** `9.1 – 9.2 / 10`

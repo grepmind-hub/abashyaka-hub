@@ -64,7 +64,7 @@ try {
     $first = 6 + ($bytes[0] % 4)
     $digits = [string]$first + (($bytes[1..9] | ForEach-Object { [string]($_ % 10) }) -join '')
     $phone = "+91$digits"
-    $exists = (& wsl.exe --cd "$wslRepo" --exec docker compose exec -T postgres psql -U grepmind -d grepmind_near -Atqc "SELECT EXISTS(SELECT 1 FROM users WHERE phone_e164='$phone')")
+    $exists = (& wsl.exe --cd "$wslRepo" --exec docker compose exec -T postgres psql -U abashyaka -d abashyaka -Atqc "SELECT EXISTS(SELECT 1 FROM users WHERE phone_e164='$phone')")
     if ($LASTEXITCODE -ne 0) { throw 'Could not verify the generated phone against the local database.' }
   } while ("$exists".Trim() -eq 't')
   $rng.Dispose()
@@ -84,8 +84,8 @@ try {
   }
   if (-not $adbStarted) { throw 'Could not stabilize the Windows ADB server/emulator connection.' }
 
-  $flutter = '/home/grepmind/projects/flutter-setup/develop/flutter/bin/flutter'
-  $sdk = '/home/grepmind/Android/Sdk'
+  $flutter = '/home/abashyaka/projects/flutter-setup/develop/flutter/bin/flutter'
+  $sdk = '/home/abashyaka/Android/Sdk'
   $route = (& wsl.exe --exec ip route show default | Select-String 'default via (\S+)' | Select-Object -First 1)
   if (-not $route) { throw 'WSL Windows-host gateway could not be found for the emulator bridge.' }
   $gateway = $route.Matches[0].Groups[1].Value
@@ -107,7 +107,7 @@ try {
   $wslBridgePath = "$wslRepo/scripts/adb_bridge.py"
   $linuxBridge = Start-Process -FilePath (Get-Command wsl.exe).Source -ArgumentList @('--exec','python3',$wslBridgePath,'--bind-ip','127.0.0.1','--bind-port',$vmPort,'--target-ip',$gateway,'--target-port',$vmGatewayPort,'--stop-file',"$wslRepo/$stopName") -WindowStyle Hidden -PassThru
   $socket = "ADB_SERVER_SOCKET=tcp:${gateway}:$adbBridgePort"
-  $pathEnv = "PATH=/home/grepmind/projects/flutter-setup/develop/flutter/bin:$sdk/platform-tools:/usr/local/bin:/usr/bin:/bin"
+  $pathEnv = "PATH=/home/abashyaka/projects/flutter-setup/develop/flutter/bin:$sdk/platform-tools:/usr/local/bin:/usr/bin:/bin"
   $wslDevices = & wsl.exe --cd "$wslRepo/apps/mobile" --exec env $pathEnv $socket adb devices 2>&1
   if ($LASTEXITCODE -ne 0 -or -not ($wslDevices | Select-String '^localhost:5555\s+device$')) {
     throw "WSL cannot reach the configured Windows ADB server through its bridge. Device output: $($wslDevices -join ' ')"

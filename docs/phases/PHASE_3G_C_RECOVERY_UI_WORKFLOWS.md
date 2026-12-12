@@ -34,7 +34,7 @@ No migration was added in Phase 3G-C. Existing migration 029 was exercised only 
 
 ## Validation performed
 
-Commands were run through the approved Windows-host `wsl` path into `/mnt/d/grepmind-near`.
+Commands were run through the approved Windows-host `wsl` path into `/mnt/d/abashyaka`.
 
 - `go test -count=1 ./...` — PASS.
 - `bash scripts/qa/phase3g_recovery_acceptance.sh` — PASS against disposable tmpfs PostGIS with migrations 001–029; recovery queue and event-history assertions passed along with Chhatia isolation, dispatch and Admin role-boundary checks. The QA container was removed by the script.
@@ -58,7 +58,7 @@ The missing post-pickup transition was added to the Admin exception-resolution s
 ### Build and device evidence
 
 - Fresh debug APK built in the approved Ubuntu WSL environment using Flutter 3.47.8, Android SDK already installed in WSL, and `API_BASE_URL=http://10.0.2.2:8081` for the isolated API.
-- APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`; application ID `local.grepmind.grepmind_mobile`; SHA-256 `81028646C2D21CC21C9E8E0FCF6D05584FCE73C2DAE0873CB3F9479B04E5B4FC`.
+- APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`; application ID `local.abashyaka.abashyaka_mobile`; SHA-256 `81028646C2D21CC21C9E8E0FCF6D05584FCE73C2DAE0873CB3F9479B04E5B4FC`.
 - Windows ADB server port 5039 reported both devices online. `adb install -r` returned `Success` for `emulator-5554` (Rider A) and `emulator-5558` (Rider B). The installed `base.apk` digest matched the built APK on both devices. Each device showed the authenticated Rider workspace for its distinct QA account; both riders were online when dispatch/reassignment ran.
 - Sanitized screenshots are under `docs/phases/evidence/phase3gc_final/accepted/`. They show Rider A's recovery report and final no-active-delivery state, Rider B's assigned delivery, and Admin/Merchant pre-pickup recovery screens. Customer address/contact details were redacted. A separate Merchant return-disposition screenshot was not retained; the return/disposition actions and their committed API/database state were verified during the live portal run.
 
@@ -88,6 +88,6 @@ PostgreSQL showed order and delivery job `returned`, the rider assignment `relea
 
 ### QA cleanup and boundaries
 
-The isolated database used migrations 001–029 only. The final database reconciliation was captured before teardown. The QA DB/API/MinIO containers had no mounted persistent volumes and were attached only to `grepmind_3gc_final_net`; that stack and network were removed. Temporary Admin/Merchant portal processes were stopped. Both emulator app data stores were cleared after evidence capture. QA accounts, orders, test catalog/inventory, assignments, and media disappeared with the isolated database/containers. Shared development data and migration state are unchanged; migration 029 remains unapplied to shared development and production.
+The isolated database used migrations 001–029 only. The final database reconciliation was captured before teardown. The QA DB/API/MinIO containers had no mounted persistent volumes and were attached only to `abashyaka_3gc_final_net`; that stack and network were removed. Temporary Admin/Merchant portal processes were stopped. Both emulator app data stores were cleared after evidence capture. QA accounts, orders, test catalog/inventory, assignments, and media disappeared with the isolated database/containers. Shared development data and migration state are unchanged; migration 029 remains unapplied to shared development and production.
 
 **Phase 3G-C acceptance: PASS for isolated QA.** This does not authorize production recovery, shared migration rollout, GPS/ETA, customer payment/COD, rider payouts, or real compensation posting. Phase 3G-D has not started and requires separate approval.

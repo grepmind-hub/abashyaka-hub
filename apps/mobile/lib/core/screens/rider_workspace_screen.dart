@@ -8,14 +8,14 @@ import 'about_abashyaka_screen.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/rider_earnings_screen.dart';
-import 'package:grepmind_mobile/core/screens/rider_locality_hubs_screen.dart';
-import 'package:grepmind_mobile/core/screens/rider_map_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/rider_earnings_screen.dart';
+import 'package:abashyaka_mobile/core/screens/rider_locality_hubs_screen.dart';
+import 'package:abashyaka_mobile/core/screens/rider_map_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
 
 class RiderDashboardScreen extends StatefulWidget {
   const RiderDashboardScreen({super.key});

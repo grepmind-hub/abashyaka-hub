@@ -22,5 +22,5 @@ stopwords = [
   "test-secret-key-min-32-chars-long",
   "ci-test-secret-key-min-32-chars-long",
   "replace-with-strong-secret-min-32-chars",
-  "grepmind_test",
+  "abashyaka_test",
 ]

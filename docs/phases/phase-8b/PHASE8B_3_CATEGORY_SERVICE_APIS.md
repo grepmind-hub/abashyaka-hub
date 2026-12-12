@@ -49,9 +49,9 @@ Routes: `backend/cmd/api/main.go` (near `GET /categories`)
 |---|---|
 | `go build ./...` | **PASS** |
 | `go test ./cmd/api -run 'TestValidateServiceCategory\|TestServiceCategorySlug\|TestServicePricing'` | **PASS** (unit) |
-| `GREPMIND_TEST_DATABASE_URL=... go test ./cmd/api -run 'TestServiceCategory...'` | **PASS** (admin CRUD + public list + authz 401/403/409) |
+| `ABASHYAKA_TEST_DATABASE_URL=... go test ./cmd/api -run 'TestServiceCategory...'` | **PASS** (admin CRUD + public list + authz 401/403/409) |
 | `go test ./...` (no DSN) | **PASS** all packages |
-| `GREPMIND_TEST_DATABASE_URL=... go test ./...` | 4 `cmd/api` failures: `TestLocalRetailPickup`, `TestOwnershipAndTenantRoutes`, `TestPlatformCheckoutPartnerSelection…`, `TestPlatformFulfillmentIsolation…` |
+| `ABASHYAKA_TEST_DATABASE_URL=... go test ./...` | 4 `cmd/api` failures: `TestLocalRetailPickup`, `TestOwnershipAndTenantRoutes`, `TestPlatformCheckoutPartnerSelection…`, `TestPlatformFulfillmentIsolation…` |
 
 **Pre-existing failure proof:** same 4 tests fail on stashed HEAD (without 8B.3 changes) against the same disposable DB — **not introduced by this stage**. All other packages **ok** with DSN.
 

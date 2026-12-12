@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-container_name="grepmind_4bc_qa_$$"
-database_name="grepmind_4bc_${$}_qa"
+container_name="abashyaka_4bc_qa_$$"
+database_name="abashyaka_4bc_${$}_qa"
 created=false
 cleanup() {
   if [[ "$created" == true ]]; then

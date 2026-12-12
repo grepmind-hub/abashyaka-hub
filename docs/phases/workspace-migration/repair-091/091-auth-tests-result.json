@@ -1,10 +1,10 @@
 {
   "exit_code": 1,
   "summary": [
-    "ok  \tgrepmind-near/backend/internal/auth\t5.350s",
+    "ok  \tabashyaka/backend/internal/auth\t5.350s",
     "--- FAIL: TestOwnershipAndTenantRoutes (1.11s)",
     "FAIL",
-    "FAIL\tgrepmind-near/backend/cmd/api\t25.851s",
+    "FAIL\tabashyaka/backend/cmd/api\t25.851s",
     "FAIL"
   ],
   "tests": [

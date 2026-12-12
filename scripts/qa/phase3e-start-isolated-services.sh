@@ -5,11 +5,11 @@ set -euo pipefail
 # The database must first be created with phase3e-start-isolated.sh; it uses
 # tmpfs and is validated again here before any service is attached.
 readonly root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-readonly db="grepmind_3e_qa_db"
-readonly api="grepmind_3e_qa_api"
-readonly minio="grepmind_3e_qa_minio"
-readonly network="grepmind_3e_qa_net"
-readonly image="grepmind-near:phase3e-qa"
+readonly db="abashyaka_3e_qa_db"
+readonly api="abashyaka_3e_qa_api"
+readonly minio="abashyaka_3e_qa_minio"
+readonly network="abashyaka_3e_qa_net"
+readonly image="abashyaka:phase3e-qa"
 
 for name in "$api" "$minio"; do
   if docker ps -a --format '{{.Names}}' | grep -Fxq "$name"; then
@@ -27,10 +27,10 @@ docker network inspect "$network" >/dev/null
 [[ "$(docker inspect -f '{{json .HostConfig.Tmpfs}}' "$db")" == *"/var/lib/postgresql/data"* ]] || {
   echo "Refusing: Phase 3E database is not backed by tmpfs." >&2; exit 2;
 }
-docker exec "$db" psql -U qa3e -d grepmind_3e_qa -Atc \
+docker exec "$db" psql -U qa3e -d abashyaka_3e_qa -Atc \
   "SELECT 1 WHERE to_regclass('public.delivery_execution_events') IS NOT NULL" | grep -qx 1
 
-readonly minio_user="grepmindqa"
+readonly minio_user="abashyakaqa"
 minio_password="$(openssl rand -hex 24)"
 jwt_secret="$(openssl rand -hex 48)"
 
@@ -44,11 +44,11 @@ docker build --target api -t "$image" "$root/backend"
 docker run -d --name "$api" --network "$network" -p 18083:8080 \
   -e APP_ENV=local -e APP_PORT=8080 -e OTP_PROVIDER=stub \
   -e DB_HOST="$db" -e DB_PORT=5432 -e DB_USER=qa3e \
-  -e DB_PASSWORD=qa3e_only_local -e DB_NAME=grepmind_3e_qa -e DB_SSLMODE=disable \
+  -e DB_PASSWORD=qa3e_only_local -e DB_NAME=abashyaka_3e_qa -e DB_SSLMODE=disable \
   -e JWT_SECRET="$jwt_secret" -e RIDER_DISPATCH_ENABLED=true \
   -e S3_ENDPOINT="http://$minio:9000" -e S3_ACCESS_KEY="$minio_user" \
-  -e S3_SECRET_KEY="$minio_password" -e S3_BUCKET=grepmind-near \
-  -e S3_PRIVATE_BUCKET=grepmind-near-private -e S3_USE_SSL=false \
+  -e S3_SECRET_KEY="$minio_password" -e S3_BUCKET=abashyaka \
+  -e S3_PRIVATE_BUCKET=abashyaka-private -e S3_USE_SSL=false \
   "$image" >/dev/null
 
 for _ in $(seq 1 90); do

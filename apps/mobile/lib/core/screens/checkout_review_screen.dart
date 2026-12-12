@@ -4,12 +4,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/models/customer_address.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/cart_provider.dart';
-import 'package:grepmind_mobile/core/providers/customer_orders_provider.dart';
-import 'package:grepmind_mobile/core/screens/customer_addresses_screen.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/models/customer_address.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
+import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
+import 'package:abashyaka_mobile/core/screens/customer_addresses_screen.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 class CheckoutReviewScreen extends ConsumerStatefulWidget {
   const CheckoutReviewScreen({

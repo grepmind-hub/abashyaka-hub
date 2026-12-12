@@ -1,13 +1,13 @@
 # ABASHYAKA — BRANDING, FCM NOTIFICATIONS & RIDER WORKFLOW AUDIT
 
-**Repository:** `D:\grepmind-near`  
+**Repository:** `D:\abashyaka`  
 **Branch:** `abashyaka-dev-8-payment`  
 **Mode:** ANALYSIS ONLY (no source code, database, Firebase, or APK changes made)  
 
 ---
 
 ## 1. Understanding of Founder Requirements
-1. **Complete Abashyaka Branding:** Identify all user-facing `Grepmind` / `Grepmind Near` / `GrepMind` variations across mobile, web, backend messages, and notifications while preserving internal Go module (`grepmind-near`), Flutter package (`grepmind_mobile`), DB names, and historical `GN-` order/invoice records.
+1. **Complete Abashyaka Branding:** Identify all user-facing `Abashyaka` / `Abashyaka` / `Abashyaka` variations across mobile, web, backend messages, and notifications while preserving internal Go module (`abashyaka`), Flutter package (`abashyaka_mobile`), DB names, and historical `GN-` order/invoice records.
 2. **Customer FCM Reduction:** Reduce normal customer push notifications to **4 key events** (`Order Placed`, `Partner Accepted`, `Verified Payment Confirmation`, `Order Delivered`), while retaining exceptional alerts (`rejected`, `cancelled`, `payment failed`, `refund`, `delivery failed`, `OTP`) and keeping all intermediate statuses on SSE/API.
 3. **Merchant & Rider Rich Notifications:** Include readable order numbers, item counts/amounts/payment status (Merchant), and pickup/locality/earnings/COD collection (Rider) without exposing customer phone numbers, full addresses, or OTPs on lock screens.
 4. **Rider Order Number & Completed History:** Fix missing readable order numbers in Rider workspace and missing completed delivery history.
@@ -16,8 +16,8 @@
 ---
 
 ## 2. Old Branding Reference Inventory
-- **Mobile (`apps/mobile/lib/`):** `package:grepmind_mobile/...` is an internal Dart package identifier (keep to avoid breaking imports). User-facing notification channels (`notification_channels.dart`) and `strings.xml` already use `Abashyaka` / generic names.
-- **Backend (`backend/internal/`):** `"grepmind-near/backend/..."` is the internal Go module path (do not rename).
+- **Mobile (`apps/mobile/lib/`):** `package:abashyaka_mobile/...` is an internal Dart package identifier (keep to avoid breaking imports). User-facing notification channels (`notification_channels.dart`) and `strings.xml` already use `Abashyaka` / generic names.
+- **Backend (`backend/internal/`):** `"abashyaka/backend/..."` is the internal Go module path (do not rename).
 - **Order Number Prefix (`GN-` vs `AB-`):** Historical orders (`GN-62DD2476`, `GN-B188A695`, `GN-5C2620CF`) and invoices (`MRC-INV/2026-27/000003`, `000004`) must be preserved. Switching new orders to `AB-` is optional and requires founder decision (no compatibility break if order number is treated as an opaque string, but regex/search filters expecting `GN-` must be checked).
 
 ---

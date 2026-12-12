@@ -4,7 +4,7 @@
     "test": "^TestSettlementAllocationLifecycle062PostGIS$",
     "exit_code": 0,
     "summary": [
-      "ok  \tgrepmind-near/backend/tests\t2.190s"
+      "ok  \tabashyaka/backend/tests\t2.190s"
     ]
   },
   {
@@ -12,7 +12,7 @@
     "test": "^TestMixedOrderCODLifecyclePostGIS$",
     "exit_code": 0,
     "summary": [
-      "ok  \tgrepmind-near/backend/tests\t10.893s"
+      "ok  \tabashyaka/backend/tests\t10.893s"
     ]
   }
 ]

@@ -7,7 +7,7 @@ import { randomUUID } from "crypto";
 const base = process.env.QA_API_BASE || "http://127.0.0.1:18083/api/v1";
 
 function psql(query) {
-  const cmd = `docker exec grepmind_3e_qa_db psql -U qa3e -d grepmind_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
+  const cmd = `docker exec abashyaka_3e_qa_db psql -U qa3e -d abashyaka_3e_qa -t -A -c "${query.replace(/"/g, '\\"')}"`;
   return execSync(cmd, { encoding: "utf-8" }).trim();
 }
 

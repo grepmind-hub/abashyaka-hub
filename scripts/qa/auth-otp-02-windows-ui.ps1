@@ -40,9 +40,9 @@ function Resolve-RunnerEnvFile([string]$ExpectedPhone) {
   # matches the currently running isolated API and inbox before requesting OTP.
   $scriptText = @'
 set -uo pipefail
-api=grepmind_4c_qa_api
-inbox=grepmind_4c_qa_otp_inbox
-runner_dir=/home/grepmind/.cache/grepmind/qa-otp-runs
+api=abashyaka_4c_qa_api
+inbox=abashyaka_4c_qa_otp_inbox
+runner_dir=/home/abashyaka/.cache/abashyaka/qa-otp-runs
 expected_phone='__EXPECTED_PHONE__'
 getenv() { printf '%s\n' "$1" | awk -F= -v key="$2" '$1==key {sub(/^[^=]*=/, ""); print; exit}'; }
 api_state=$(docker inspect --format '{{.State.Status}}' "$api" 2>/dev/null || printf missing)
@@ -104,7 +104,7 @@ if (-not [string]::IsNullOrWhiteSpace($RunnerEnvFile) -and $RunnerEnvFile -ne $r
   throw 'The supplied runner file does not match the active isolated QA API and OTP inbox. No OTP was requested.'
 }
 $RunnerEnvFile = $resolvedRunnerEnvFile
-if ($RunnerEnvFile -notmatch '^/home/grepmind/\.cache/grepmind/qa-otp-runs/[A-Za-z0-9._-]+\.env$') {
+if ($RunnerEnvFile -notmatch '^/home/abashyaka/\.cache/abashyaka/qa-otp-runs/[A-Za-z0-9._-]+\.env$') {
   throw 'Resolved QA runner file is outside the protected runner directory.'
 }
 
@@ -306,7 +306,7 @@ for ($i = 0; $i -lt 20 -and ($null -eq $challenge -or -not $otpUiVisible); $i++)
 if ($null -eq $challenge) { throw 'No fresh challenge metadata appeared; no OTP reader call was made.' }
 if (-not $otpUiVisible) { throw 'The actual OTP input UI was not visible; the scoped reader was not called.' }
 
-$scopePath = Join-Path $env:TEMP ("grepmind-otp-scope-{0}.json" -f [guid]::NewGuid().ToString('N'))
+$scopePath = Join-Path $env:TEMP ("abashyaka-otp-scope-{0}.json" -f [guid]::NewGuid().ToString('N'))
 try {
   $scope = @{ challenge_id = $challenge.challenge_id; expires_at = $challenge.expires_at; phone_e164 = $target.Phone; purpose = 'login' }
   $scope | ConvertTo-Json -Compress | Set-Content -LiteralPath $scopePath -Encoding Ascii

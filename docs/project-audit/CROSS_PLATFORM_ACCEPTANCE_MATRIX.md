@@ -1,4 +1,4 @@
-# Grepmind Near — Cross-Platform Acceptance Matrix
+# Abashyaka — Cross-Platform Acceptance Matrix
 
 Audit date: 5 November 2026. This matrix distinguishes executed verification from source evidence and prior-turn results. “Not run” does not mean broken. Local database observations refer only to the Compose development database.
 

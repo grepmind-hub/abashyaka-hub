@@ -30,8 +30,8 @@ def run_psql(query, json_output=False):
     else:
         full_query = query
     cmd = [
-        "docker", "exec", "-i", "grepmind_postgres",
-        "psql", "-U", "grepmind", "-d", "grepmind_near", "-t", "-A", "-c", full_query
+        "docker", "exec", "-i", "abashyaka_postgres",
+        "psql", "-U", "abashyaka", "-d", "abashyaka", "-t", "-A", "-c", full_query
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:

@@ -31,7 +31,7 @@ The live test order itself contained **zero line items**. Therefore this accepta
 
 ## Validation actually executed
 
-- Full backend suite: `cd /mnt/d/grepmind-near/backend && gofmt -w internal/deliverydispatch/service.go internal/deliverydispatch/integration_test.go && go test -count=1 ./...` — **PASS**.
+- Full backend suite: `cd /mnt/d/abashyaka/backend && gofmt -w internal/deliverydispatch/service.go internal/deliverydispatch/integration_test.go && go test -count=1 ./...` — **PASS**.
 - PostgreSQL-backed dispatch flow against the disposable PostGIS database: `TEST_DATABASE_DSN=<isolated QA DSN> go test -count=1 ./internal/deliverydispatch -run TestDispatchPrepareOfferAcceptAndIsolation` — **PASS**. Covered job creation, sequential offers, acceptance, authorization/isolation, availability heartbeat, and populated offer item scanning.
 - Live Admin browser test: `PLAYWRIGHT_BASE_URL=http://localhost:3100 PHASE3C_QA_ADMIN_PHONE=... PHASE3C_QA_ORDER_REFERENCE=... PHASE3C_EXPECT_DISPATCH_STATE=assigned npx playwright test e2e/dispatch.acceptance.live.spec.ts --workers=1` — **PASS**, one test.
 - Live Merchant browser test: `PLAYWRIGHT_BASE_URL=http://localhost:3101/ PHASE3C_QA_MERCHANT_PHONE=... PHASE3C_QA_ORDER_REFERENCE=... npx playwright test e2e/dispatch.acceptance.live.spec.ts --workers=1` — **PASS**, one test.
@@ -50,7 +50,7 @@ Screenshots:
 
 The initial restricted command context returned `Wsl/Service/E_ACCESSDENIED`. From the Windows host, the approved elevated direct `wsl` command successfully entered the existing Ubuntu distribution and ran Docker/Go/Playwright commands. This is an execution-context permission distinction, not evidence of a broken WSL/Flutter installation. No SDK, signing, WSL, or persistent Android configuration was changed.
 
-Migrations 001–026 were applied only to the disposable `grepmind_3c_migration_qa` PostgreSQL/PostGIS QA database. Migration 026 remains unapplied to the shared development database. The live API and portals used QA-only credentials and data. The disposable database container and Phase 3C API/Admin/Merchant processes were stopped and removed after evidence capture; no shared development volumes or production services were changed. Temporary OTP screenshots and Playwright traces were removed. No commit was created.
+Migrations 001–026 were applied only to the disposable `abashyaka_3c_migration_qa` PostgreSQL/PostGIS QA database. Migration 026 remains unapplied to the shared development database. The live API and portals used QA-only credentials and data. The disposable database container and Phase 3C API/Admin/Merchant processes were stopped and removed after evidence capture; no shared development volumes or production services were changed. Temporary OTP screenshots and Playwright traces were removed. No commit was created.
 
 ## Boundaries and remaining risks
 

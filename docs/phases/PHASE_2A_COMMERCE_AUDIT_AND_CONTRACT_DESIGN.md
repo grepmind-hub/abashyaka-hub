@@ -127,7 +127,7 @@ Current implementation already has fulfillment states `placed`, `confirmed`, `pr
 - Customer Orders gets loading, empty, retryable error, pull-to-refresh, status/date/type and concise totals. Details load by exact order ID and show persisted fulfillment milestones, item/price snapshots, address, cancel eligibility, and payment-not-collected status.
 - A reorder action is offered only when the original seller remains approved/orderable and every item is currently published, available, and priced; otherwise present item-level reasons and let the customer rebuild the cart.
 - Keep Saved businesses in Profile and do not change the Phase 1 workspace navigation.
-- Use existing Grepmind Near tokens/components: light-first, blue `#2457D6`, teal `#0F766E`, Inter, 16px cards, accessible contrast, >=48dp targets, responsive text, and explicit loading/empty/error states.
+- Use existing Abashyaka tokens/components: light-first, blue `#2457D6`, teal `#0F766E`, Inter, 16px cards, accessible contrast, >=48dp targets, responsive text, and explicit loading/empty/error states.
 
 ## Security and performance acceptance criteria
 

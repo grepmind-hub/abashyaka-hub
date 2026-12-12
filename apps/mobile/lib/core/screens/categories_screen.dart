@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grepmind_mobile/core/data/category_listings_data.dart';
-import 'package:grepmind_mobile/core/models/business.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/providers/local_listings_provider.dart';
-import 'package:grepmind_mobile/core/screens/category_destination.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
-import 'package:grepmind_mobile/core/widgets/category_outline_icon.dart';
-import 'package:grepmind_mobile/core/widgets/discovery_controls.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:grepmind_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:grepmind_mobile/features/location/location_selection_sheet.dart';
+import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
+import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/providers/local_listings_provider.dart';
+import 'package:abashyaka_mobile/core/screens/category_destination.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/widgets/category_outline_icon.dart';
+import 'package:abashyaka_mobile/core/widgets/discovery_controls.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
 
 class CategoriesScreen extends ConsumerStatefulWidget {
   const CategoriesScreen({super.key});

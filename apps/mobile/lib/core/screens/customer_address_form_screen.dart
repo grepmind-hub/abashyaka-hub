@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grepmind_mobile/core/models/customer_address.dart';
-import 'package:grepmind_mobile/core/models/platform_catalog.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/theme/app_theme.dart';
+import 'package:abashyaka_mobile/core/models/customer_address.dart';
+import 'package:abashyaka_mobile/core/models/platform_catalog.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/theme/app_theme.dart';
 
 class CustomerAddressFormScreen extends StatefulWidget {
   const CustomerAddressFormScreen({super.key, this.address});

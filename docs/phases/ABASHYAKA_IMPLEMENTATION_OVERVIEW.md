@@ -7,7 +7,7 @@ This document provides a comprehensive breakdown of all screens, UI components, 
 ## 1. Screen-by-Screen Implementation Breakdown
 
 ### 📱 Screen 1: Splash Screen (`apps/mobile/lib/core/screens/splash_screen.dart`)
-* **Branding Migration**: Replaced legacy Grepmind Near identity with official **Abashyaka (ଆବଶ୍ୟକ)**.
+* **Branding Migration**: Replaced legacy Abashyaka identity with official **Abashyaka (ଆବଶ୍ୟକ)**.
 * **Emblem**: Flat 2D vector emblem with green `A`, white shopping bag, saffron location pin, speed dashes, and orbital swoosh.
 * **Dual-Language Identity**:
   * English: `Abashyaka` + `Everything You Need, Locally.`

@@ -1,6 +1,6 @@
 # Workspace stabilization, acceptance and controlled cutover
 
-Status: **PARTIAL; founder review required.** This document is a plan, not deployment authorization. The original `D:\grepmind-near` is preserved, and the running development stack remains on its existing deployment.
+Status: **PARTIAL; founder review required.** This document is a plan, not deployment authorization. The original `D:\abashyaka` is preserved, and the running development stack remains on its existing deployment.
 
 Current checks: the complete Go suite passed with networking disabled and no database DSN; database-gated tests were therefore skipped. The six focused Flutter payment tests passed. Customer Web lint and typecheck passed, and the OpenAPI YAML parsed. These checks do not establish authenticated browser or emulator acceptance. Earlier isolated lifecycle and same-order PDF evidence is retained; the latest tightened evidence query has not been rerun against restored lifecycle databases. The developer's removed reference files remain unstaged. `Customer_Experience/` and `LocalServices/` are absent from the hub but present in the protected original; neither was copied or modified during this review.
 

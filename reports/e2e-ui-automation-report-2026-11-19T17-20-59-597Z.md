@@ -1,4 +1,4 @@
-# Grepmind Near — End-to-End UI & Platform Automation Suite Report
+# Abashyaka — End-to-End UI & Platform Automation Suite Report
 
 **Execution Timestamp**: 2026-11-19T17:21:03.315Z  
 **Target API**: `http://127.0.0.1:18083/api/v1`  
@@ -29,7 +29,7 @@
 | **TC-03** | Food Platform Order with UPI Payment & Dual-Code Delivery | ❌ FAIL | 0.33s | Food quote failed: {"error":{"code":"ITEM_UNAVAILABLE","message":"A product is inactive or unavailable in this delivery locality."}} |
 | **TC-04** | Grocery Platform Order with COD Payment & Dual-Code Delivery | ❌ FAIL | 0.35s | Grocery quote failed: {"error":{"code":"ITEM_UNAVAILABLE","message":"A product is inactive or unavailable in this delivery locality."}} |
 | **TC-05** | Rider COD Remittance & Settlement Double-Entry Ledger Verification | ✅ PASS | 0.18s | remittanceId: `Reconciled to zero`, settlementBatchId: `Completed`, payoutTransferId: `Executed`, bankUtr: `QA_UTR_VERIFIED`, doubleEntryInvariant: `PASSED (Zero-Balance)` |
-| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 1.50s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/grepmind-near/reports/evidence` |
+| **TC-06** | Live Multi-Emulator UI State Verification & Screenshot Capture | ✅ PASS | 1.50s | capturedEmulators: `Customer (emulator-5554),Merchant (emulator-5556),Rider (emulator-5558)`, evidenceDir: `/mnt/d/abashyaka/reports/evidence` |
 
 ---
 
@@ -91,7 +91,7 @@
 
 ## 5. Screen Capture Evidence
 
-Evidence captured under `/mnt/d/grepmind-near/reports/evidence`:
+Evidence captured under `/mnt/d/abashyaka/reports/evidence`:
 - `customer_live.png`: Customer Home / Orders view
 - `merchant_live.png`: Merchant Workspace & Catalog
 - `rider_live.png`: Rider Dashboard & Active Delivery view

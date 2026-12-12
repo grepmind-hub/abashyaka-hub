@@ -1,4 +1,4 @@
-# Grepmind Near — Phase 4E Commerce Integration
+# Abashyaka — Phase 4E Commerce Integration
 
 **Current status (reconciled 16 November 2026):** Phase 4E.1 PASS (G1); Phase 4E.2 PASS for isolated QA (G2); Phase 4E.3 PASS for isolated QA (G3); Phase 4E.4 PASS for isolated QA through G4-B, including its hardening suite.
 **Production provider activation (G4-C):** Disabled and not authorized. No live payout or real-money movement is approved.
@@ -41,7 +41,7 @@ This table distinguishes documented isolated-QA acceptance from what was freshly
 
 | Capability | Existing source of truth / surface | Current behavior and compatibility note |
 |---|---|---|
-| Platform catalog and checkout | `platform_catalog_products`, quote/order service, `customer_orders`, `platform_customer_order_items`; Customer Android | Grepmind-owned price; quote selects one eligible partner; quote does not reserve inventory; submit revalidates and reserves atomically/idempotently. New platform orders start `payment_status='not_collected'`. Food and Grocery carts are separate. Legacy table/hotel/service orders remain in existing order tables. |
+| Platform catalog and checkout | `platform_catalog_products`, quote/order service, `customer_orders`, `platform_customer_order_items`; Customer Android | Abashyaka-owned price; quote selects one eligible partner; quote does not reserve inventory; submit revalidates and reserves atomically/idempotently. New platform orders start `payment_status='not_collected'`. Food and Grocery carts are separate. Legacy table/hotel/service orders remain in existing order tables. |
 | Partner fulfillment | `platformfulfillment` service, `customer_order_status_events`; Merchant Android and Web | Partner-scoped `accepted`, `preparing`, `ready_for_pickup`, `rejected` transitions; business membership enforced; rejection releases reserved inventory once. Merchant cannot edit customer price. |
 | UPI intent/session | `payment_intents`, `payment_attempts`; `/orders/{id}/payment-intents`, `/payment-intent`, `/payment-sessions`, `/payment`; Customer Android | Intent snapshots server price. Session is not payment. Feature gates default closed. Existing historical `not_collected` orders are not backfilled. |
 | Verified sandbox payment | `payment_provider_events`, `financial_journals` and postings; signed webhook plus QA-only deterministic outcome route | Exact-body signature/freshness verification, provider-event uniqueness, transactional attempt/order update and one idempotent balanced capture journal. Only verified backend evidence can project `customer_orders.payment_status='paid'`. Late success is retained; ineligible/cancelled/returned/delivered cases require reconciliation, not silent order reopening. |
@@ -204,9 +204,9 @@ Capture authenticated evidence with no OTP, token, personal address, or private 
 ## 11. Validation performed for 4E.1
 
 - Source/document review covered the 4A architecture roadmap, 4B-C payment/refund record, 4C COD record, 4D payable/settlement record, Merchant Android finance record, OpenAPI paths, migrations 031–035, payment/COD/delivery/fulfillment/merchant-finance source, and existing package tests.
-- Windows-host WSL command: `wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near/backend && go test ./internal/payments ./internal/codcash ./internal/merchantfinance ./internal/deliverydispatch ./internal/platformcommerce ./internal/platformfulfillment'` — PASS (payments, codcash, merchantfinance, deliverydispatch; platformcommerce and platformfulfillment report no test files). This result was cached.
-- Fresh Windows-host WSL command: `wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near/backend && go test -count=1 ./internal/payments ./internal/codcash ./internal/merchantfinance ./internal/deliverydispatch ./internal/platformcommerce ./internal/platformfulfillment'` — PASS (the four packages with tests passed; two have no test files). Database integration tests skipped because `TEST_DATABASE_DSN` was unset for this package-only run.
-- Fresh isolated Windows-host WSL/PostGIS command: `wsl.exe --exec bash -lc 'cd /mnt/d/grepmind-near && bash scripts/qa/phase4d_merchant_settlement_simulation.sh'` — PASS. The reviewed script created disposable tmpfs PostGIS container `grepmind_4d_qa_1340643`, applied migrations 001–037 (including 036's documented legacy prerequisites), unset shared database DSNs for the full `go test -p 1 -count=1 ./...`, then ran PostGIS-backed delivery-dispatch, merchant-finance, and financial-access tests. All passed; the script removed its own container on exit. No shared database was used or changed.
+- Windows-host WSL command: `wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka/backend && go test ./internal/payments ./internal/codcash ./internal/merchantfinance ./internal/deliverydispatch ./internal/platformcommerce ./internal/platformfulfillment'` — PASS (payments, codcash, merchantfinance, deliverydispatch; platformcommerce and platformfulfillment report no test files). This result was cached.
+- Fresh Windows-host WSL command: `wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka/backend && go test -count=1 ./internal/payments ./internal/codcash ./internal/merchantfinance ./internal/deliverydispatch ./internal/platformcommerce ./internal/platformfulfillment'` — PASS (the four packages with tests passed; two have no test files). Database integration tests skipped because `TEST_DATABASE_DSN` was unset for this package-only run.
+- Fresh isolated Windows-host WSL/PostGIS command: `wsl.exe --exec bash -lc 'cd /mnt/d/abashyaka && bash scripts/qa/phase4d_merchant_settlement_simulation.sh'` — PASS. The reviewed script created disposable tmpfs PostGIS container `abashyaka_4d_qa_1340643`, applied migrations 001–037 (including 036's documented legacy prerequisites), unset shared database DSNs for the full `go test -p 1 -count=1 ./...`, then ran PostGIS-backed delivery-dispatch, merchant-finance, and financial-access tests. All passed; the script removed its own container on exit. No shared database was used or changed.
 - No Flutter, portal, APK, emulator, OpenAPI, migration, or full `go test ./...` validation was needed or performed for this documentation-only gate.
 - No shared/production DB, API, Docker service, OTP, order, finance record, or settlement batch was modified.
 
@@ -238,10 +238,10 @@ Capture authenticated evidence with no OTP, token, personal address, or private 
 
 ### Test and device evidence
 
-- Full automated test suite passed: `bash scripts/qa/phase4e2_payment_fulfillment.sh` passed on a disposable tmpfs PostGIS container (`grepmind_4e2_qa_47856`): full Go suite `go test -p 1 -count=1 ./...` and focused unverified-UPI fulfillment and dispatch PostGIS tests passed. The script's disposable database container was cleanly self-removed on exit.
+- Full automated test suite passed: `bash scripts/qa/phase4e2_payment_fulfillment.sh` passed on a disposable tmpfs PostGIS container (`abashyaka_4e2_qa_47856`): full Go suite `go test -p 1 -count=1 ./...` and focused unverified-UPI fulfillment and dispatch PostGIS tests passed. The script's disposable database container was cleanly self-removed on exit.
 - Full Flutter test suite: 111 tests passed with 0 errors. Admin Web typecheck `tsc --noEmit` passed.
 - Flutter Analyzer: Ran full `flutter analyze` in 114.5s; reported 18 issues (3 warnings, 15 infos, 0 errors), exactly matching the pre-existing baseline with 0 diagnostics in modified files.
-- Debug APK (`local.grepmind.grepmind_mobile`, versionCode `8008`, versionName `1.0.0`, SHA-256 `46E2D48982F743170D41A05025A1F6A00FBC2445C9B415F50801FBD17FE20074`) verified on all three assigned emulators:
+- Debug APK (`local.abashyaka.abashyaka_mobile`, versionCode `8008`, versionName `1.0.0`, SHA-256 `46E2D48982F743170D41A05025A1F6A00FBC2445C9B415F50801FBD17FE20074`) verified on all three assigned emulators:
   - Customer (`Pixel_8` / `emulator-5554`)
   - Merchant (`Pixel_8_Merchant_QA` / `emulator-5556`)
   - Rider (`Pixel_8_Rider_QA` / `emulator-5558`)
@@ -265,9 +265,9 @@ Capture authenticated evidence with no OTP, token, personal address, or private 
     - UPI Journal `f05050ce-e810-4066-8441-bfe4a94e592d`: Debit `merchant_fulfillment_cost` 21000, Credit `merchant_payable_liability` 19950, Credit `platform_commission_clearing` 1050. Debit sum 21000 = Credit sum 21000.
   - `merchant_finance_audit_events`: 2 audit events logged with actor `3e000000-0000-4000-8000-000000000004` and event type `payable_accrued`.
 - QA Cleanup and Retention Inventory:
-  - Retained Isolated QA Containers: `grepmind_3e_qa_db` (tmpfs PostGIS, port 55432), `grepmind_4c_qa_api` (port 18083), `grepmind_4c_qa_otp_inbox` (port 18085), `grepmind_4c_qa_admin` (port 3302), `grepmind_4c_qa_merchant` (port 3301), `grepmind_4c_qa_minio` (port 9000).
-  - Stopped / Disposable Containers: `grepmind_4e2_runtime_api` (Exited 0), `grepmind_4c_qa_otp_inbox_stale_20261113` (Exited 2), `grepmind_4c_qa_api_previous` (Exited 0).
-  - Untouched Shared Development Services: `grepmind_api` (8080), `grepmind_postgres` (5432), `grepmind_admin_web` (3000), `grepmind_merchant_web` (3001), `grepmind_nginx` (80), `grepmind_minio` (9000-9001), `grepmind_worker`.
+  - Retained Isolated QA Containers: `abashyaka_3e_qa_db` (tmpfs PostGIS, port 55432), `abashyaka_4c_qa_api` (port 18083), `abashyaka_4c_qa_otp_inbox` (port 18085), `abashyaka_4c_qa_admin` (port 3302), `abashyaka_4c_qa_merchant` (port 3301), `abashyaka_4c_qa_minio` (port 9000).
+  - Stopped / Disposable Containers: `abashyaka_4e2_runtime_api` (Exited 0), `abashyaka_4c_qa_otp_inbox_stale_20261113` (Exited 2), `abashyaka_4c_qa_api_previous` (Exited 0).
+  - Untouched Shared Development Services: `abashyaka_api` (8080), `abashyaka_postgres` (5432), `abashyaka_admin_web` (3000), `abashyaka_merchant_web` (3001), `abashyaka_nginx` (80), `abashyaka_minio` (9000-9001), `abashyaka_worker`.
 - Explicitly Identified Untested Criteria:
   - Real-money payment gateway integration and bank transfers remain disabled.
   - Real merchant payout disbursement remains disabled.
@@ -289,7 +289,7 @@ Capture authenticated evidence with no OTP, token, personal address, or private 
 | No automatic merchant payable posting; Admin `finance.post` preserved | PASS — 0 rows in `merchant_payable_snapshots` at delivery completion; posting occurs strictly via explicit Admin `finance.post`. |
 | Admin `finance.post` authorization (permitted vs denied) | PASS — 4/4 denied attempts (Customer, Merchant, Rider, ungranted Admin) returned HTTP 403; permitted Admin posting returned HTTP 201; idempotent replay verified. |
 | Admin operational view and role/security checks | PASS — Playwright E2E passed in 2.9s; HMAC OTP and session scoping verified. |
-| All-three-emulator installation and APK identity | PASS — verified package `local.grepmind.grepmind_mobile`, versionCode `8008`, SHA-256 `46E2D48982F743170D41A05025A1F6A00FBC2445C9B415F50801FBD17FE20074`. |
+| All-three-emulator installation and APK identity | PASS — verified package `local.abashyaka.abashyaka_mobile`, versionCode `8008`, SHA-256 `46E2D48982F743170D41A05025A1F6A00FBC2445C9B415F50801FBD17FE20074`. |
 | Full Go/PostGIS, Flutter and focused final-copy tests | PASS — Go suite + PostGIS tests passed; 111 Flutter tests passed; 18 analyzer diagnostics matched baseline; Admin typecheck passed. |
 | Shared/production data unchanged and no real funds | PASS — no shared migration or real-money action was performed. |
 | QA runtime cleanup | PASS — disposable containers cleaned up; isolated QA inventory documented. |
@@ -355,7 +355,7 @@ Phase 4E.3 implements robust order lifecycle cancellation, custody-aware returns
 
 ## 16. Targeted Gate G3 Closure Verification Evidence (Executed 14 November 2026)
 
-All three targeted verification checks requested for final Gate G3 closure were executed against isolated QA (`grepmind_3e_qa_db` port 55432, `grepmind_4c_qa_api` port 18083) using the automated suite `scripts/qa/phase4e3-closure-checks.mjs`.
+All three targeted verification checks requested for final Gate G3 closure were executed against isolated QA (`abashyaka_3e_qa_db` port 55432, `abashyaka_4c_qa_api` port 18083) using the automated suite `scripts/qa/phase4e3-closure-checks.mjs`.
 
 ### Check 1: Migration 038 Authorization Boundary & Anti-Forgery
 - **Database Grants Verified**: PostgreSQL privileges on `payment_refunds` confirmed granted strictly to `qa3e` (`qa3e:INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER`); all anonymous/public access is revoked.
@@ -432,7 +432,7 @@ All three targeted verification checks requested for final Gate G3 closure were 
 - Rider earnings mapped exactly once to GL (`rider_earning_financial_mappings`), with COD cash collections strictly isolated from earnings.
 - Beneficiary storage secured with AES-256-GCM envelope encryption, keyed HMAC-SHA256, masked APIs, and penny-drop verification.
 - Dual-mode provider boundary implemented: `IsolatedQAPayoutProvider` with controllable simulation triggers; `DisabledProductionProvider` with fail-closed rejection.
-- Migrations 039 and 040 applied to isolated QA database (`grepmind_3e_qa_db`).
+- Migrations 039 and 040 applied to isolated QA database (`abashyaka_3e_qa_db`).
 
 ### Gate G4-B: Acceptance Test Suite Execution Evidence
 
@@ -553,8 +553,8 @@ All three targeted verification checks requested for final Gate G3 closure were 
    - Updating bank details automatically deactivated previous beneficiary (`status = 'deactivated'`).
    - AES-GCM envelope encryption key rotation (`v1:`, `v2:`) and historical ciphertext decryption verified (`TestKeyRotationAndHistoricalDecryption` PASS).
 5. **Check 5: Fresh Migration Reproducibility**:
-   - Applied migrations 001 to 040 sequentially on disposable database `grepmind_fresh_mig_test`.
-   - Exactly 108 tables matched `grepmind_3e_qa`. All indexes (`merchant_payable_active_allocation_idx`, `rider_earning_active_allocation_idx`) and triggers (`payout_provider_events_immutable`, `bank_beneficiary_audit_immutable`) verified. Database dropped cleanly.
+   - Applied migrations 001 to 040 sequentially on disposable database `abashyaka_fresh_mig_test`.
+   - Exactly 108 tables matched `abashyaka_3e_qa`. All indexes (`merchant_payable_active_allocation_idx`, `rider_earning_active_allocation_idx`) and triggers (`payout_provider_events_immutable`, `bank_beneficiary_audit_immutable`) verified. Database dropped cleanly.
 
 **Final Gate G4-B Hardening Status: FULL PASS.**  
 **Phase 4E.4 Gate G4-C (Production Provider Activation) remains strictly disabled and unauthorized pending explicit user approval.**

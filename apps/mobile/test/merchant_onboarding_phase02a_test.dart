@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grepmind_mobile/core/network/api_client.dart';
-import 'package:grepmind_mobile/core/providers/app_provider.dart';
-import 'package:grepmind_mobile/core/screens/merchant_welcome_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:grepmind_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:grepmind_mobile/core/screens/onboarding_screen.dart';
+import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_welcome_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
 
 class _FakeMerchantNotifier extends MerchantNotifier {
   @override

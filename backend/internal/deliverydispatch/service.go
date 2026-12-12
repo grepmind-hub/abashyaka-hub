@@ -62,7 +62,7 @@ func NewService(db *database.DB, hub *notifications.Hub, cfg *config.Config, com
 			lease = cfg.RiderAvailabilityLease
 		}
 	}
-	key := sha256.Sum256([]byte("grepmind-near/delivery-verification/v1:" + configSecret(cfg)))
+	key := sha256.Sum256([]byte("abashyaka/delivery-verification/v1:" + configSecret(cfg)))
 	s := &Service{db: db, hub: hub, enabled: enabled, offerTimeout: offerTimeout, availabilityLease: lease, verificationKey: key}
 	s.qaAccounting = cfg != nil && (cfg.Env == "qa" || cfg.Env == "test")
 	if len(completionRecorder) > 0 {
@@ -766,7 +766,7 @@ func (s *Service) RespondOffer(w http.ResponseWriter, r *http.Request, riderID, 
 		return
 	}
 	if decision == "decline" {
-		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_declined", "Rider declined offer", "The rider declined; Grepmind is checking the next eligible rider.")
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_declined", "Rider declined offer", "The rider declined; Abashyaka is checking the next eligible rider.")
 		if err := s.advanceJob(r.Context(), jobID); err != nil {
 			writeError(w, 500, "INTERNAL_ERROR", "The offer was declined, but dispatch could not be advanced.")
 			return
@@ -1074,7 +1074,7 @@ func (s *Service) CancelOffer(w http.ResponseWriter, r *http.Request, adminID st
 		writeFailure(w, err)
 		return
 	}
-	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_cancelled", "Rider offer cancelled", "An active rider offer was cancelled by Grepmind Admin.")
+	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_cancelled", "Rider offer cancelled", "An active rider offer was cancelled by Abashyaka Admin.")
 	if err := s.advanceJob(r.Context(), jobID); err != nil {
 		writeError(w, 500, "INTERNAL_ERROR", "The offer was cancelled, but dispatch could not be advanced.")
 		return

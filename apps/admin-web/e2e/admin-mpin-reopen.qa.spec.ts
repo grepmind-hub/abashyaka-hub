@@ -13,7 +13,7 @@ test('an enrolled browser profile signs in by PIN after closing and reopening', 
   );
   const phone = '+919990000200';
   const pin = String(randomInt(100000, 1000000));
-  const profile = await mkdtemp(join(tmpdir(), 'grepmind-admin-pin-'));
+  const profile = await mkdtemp(join(tmpdir(), 'abashyaka-admin-pin-'));
   try {
     const first = await chromium.launchPersistentContext(profile, { baseURL });
     try {

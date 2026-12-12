@@ -14,7 +14,7 @@ export function financeStatus(value: string | null) {
 }
 
 export function paymentClassification(provider?: string) {
-  return provider === 'grepmind_sandbox' ? 'Sandbox' : 'Classification unavailable';
+  return provider === 'abashyaka_sandbox' ? 'Sandbox' : 'Classification unavailable';
 }
 
 export function settlementClassification(mode?: string, simulatedAt?: string | null) {

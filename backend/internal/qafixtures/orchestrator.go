@@ -65,7 +65,7 @@ func BuildPlan(runID string) (Plan, error) {
 // IdempotencyKey gives a stable run/scenario key for a future authorized
 // executor. The raw run ID is not embedded in the returned key.
 func IdempotencyKey(runID, scenario string) string {
-	sum := sha256.Sum256([]byte("grepmind-near/phase5b-fixture/v1\x00" + runID + "\x00" + scenario))
+	sum := sha256.Sum256([]byte("abashyaka/phase5b-fixture/v1\x00" + runID + "\x00" + scenario))
 	return hex.EncodeToString(sum[:])
 }
 

@@ -4,11 +4,11 @@ set +x
 
 # Recreate only the disposable Phase 4D QA API. The PostgreSQL/PostGIS,
 # Merchant/Admin portal, MinIO, and shared Compose services are not touched.
-readonly api=grepmind_4c_qa_api
-readonly db=grepmind_3e_qa_db
-readonly dbname=grepmind_3e_qa
-readonly network=grepmind_3e_qa_net
-readonly image=grepmind-near:phase4c-qa
+readonly api=abashyaka_4c_qa_api
+readonly db=abashyaka_3e_qa_db
+readonly dbname=abashyaka_3e_qa
+readonly network=abashyaka_3e_qa_net
+readonly image=abashyaka:phase4c-qa
 
 [[ "$(docker inspect -f '{{.Name}}' "$db" 2>/dev/null || true)" == "/$db" ]] || {
   echo "Expected isolated tmpfs QA database is not running." >&2; exit 2;
