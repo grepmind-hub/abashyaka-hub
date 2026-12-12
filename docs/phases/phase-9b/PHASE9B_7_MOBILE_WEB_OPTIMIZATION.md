@@ -17,7 +17,12 @@ Production distribution should ship per-ABI splits (Play App Bundles supersede t
 
 **Build defect found + fixed:** a stale git-tracked `GeneratedPluginRegistrant.java` from a
 debug build broke release compilation (`integration_test` plugin package missing in release).
-Untracked the generated file + added it to `.gitignore`; release build then succeeded.
+Deleting + untracking it fixed the release build but broke subsequent `--no-pub` debug builds
+(engine crash: `ClassNotFoundException: GeneratedPluginRegistrant` — the tool only regenerates
+it during pub get / full builds). **Corrected:** registrant restored + re-tracked (force-added,
+`.gitignore` entry removed); debug APK rebuilt, installed on all three emulators, processes
+verified alive. Lesson recorded: with the authoritative `--no-pub` build command, the tracked
+registrant is load-bearing — regenerate via `flutter pub get` after dependency changes.
 (Release here uses the debug signing key — measurement only; production signing is a
 launch-gate item with the keystore kept off-repo.)
 
