@@ -42,6 +42,11 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
+      - name: Create DB extensions (migrations require postgis/trgm/pgcrypto)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          PGPASSWORD=grepmind_test psql -h localhost -U grepmind_test -d grepmind_near_test \
+            -c "CREATE EXTENSION IF NOT EXISTS postgis; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto;"
       - name: Vet
         working-directory: backend
         run: go vet ./...

@@ -5,7 +5,7 @@ name: Images
 
 on:
   push:
-    branches: [main, "dev-*"]
+    branches: [main, "abashyaka-dev-*"]
   workflow_dispatch:
 
 permissions:
