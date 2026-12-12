@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Product } from '@/lib/types';
 import { formatINR, useCart } from '@/lib/store';
 import { imageUrl } from './cards';
@@ -15,8 +16,7 @@ export function ProductCard({ product, businessName }: { product: Product; busin
       <Link href={`/businesses/${product.business_id}?product=${product.id}`} className="block">
         <div className="relative h-36 bg-teal-50 dark:bg-slate-800">
           {img ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={img} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
+            <Image src={img} alt={product.name} fill sizes="(max-width: 768px) 50vw, 320px" className="object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center text-3xl">🛍️</div>
           )}

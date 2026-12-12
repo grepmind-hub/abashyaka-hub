@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useParams, useSearchParams } from 'next/navigation';
 import { BadgeCheck, Clock3, MapPin, Phone, Star } from 'lucide-react';
 import { fetchBusinessDetail } from '@/lib/data';
@@ -86,8 +87,7 @@ function BusinessInner() {
     <div className="mx-auto max-w-6xl px-4 pb-16">
       <div className="relative -mx-4 h-56 overflow-hidden bg-teal-100 sm:h-72 dark:bg-slate-800">
         {cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover} alt={business.name} className="h-full w-full object-cover" />
+          <Image src={cover} alt={business.name} fill priority sizes="100vw" className="object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center text-5xl">🏪</div>
         )}
@@ -249,10 +249,9 @@ function BusinessInner() {
           highlighted ? 'border-teal ring-2 ring-teal/40' : 'border-teal-100 dark:border-slate-800'
         }`}
       >
-        <div className="h-32 bg-teal-50 dark:bg-slate-800">
+        <div className="relative h-32 bg-teal-50 dark:bg-slate-800">
           {img ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={img} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
+            <Image src={img} alt={product.name} fill sizes="(max-width: 768px) 50vw, 320px" className="object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center text-3xl">🛍️</div>
           )}

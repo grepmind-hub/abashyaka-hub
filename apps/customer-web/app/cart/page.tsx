@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
 import { api, apiErrorMessage, envelopeData, getAccessToken } from '@/lib/api';
 import { fetchBusinessProducts } from '@/lib/data';
@@ -172,10 +173,9 @@ export default function CartPage() {
             key={line.productId}
             className="flex items-center gap-3 rounded-card border border-teal-100 bg-white p-3 dark:border-slate-800 dark:bg-[#152232]"
           >
-            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-teal-50 dark:bg-slate-800">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-teal-50 dark:bg-slate-800">
               {line.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={line.imageUrl} alt={line.productName} className="h-full w-full object-cover" />
+                <Image src={line.imageUrl} alt={line.productName} width={56} height={56} className="h-full w-full object-cover" />
               ) : (
                 <div className="flex h-full items-center justify-center text-xl">🛍️</div>
               )}

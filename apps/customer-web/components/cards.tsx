@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { BadgeCheck, Clock3, MapPin, Star, Tag } from 'lucide-react';
 import type { Business, CatalogItem, Offer } from '@/lib/types';
 import { formatINR } from '@/lib/store';
@@ -32,8 +33,7 @@ export function ItemCard({ item }: { item: CatalogItem }) {
     >
       <div className="relative h-32 bg-teal-50 dark:bg-slate-800">
         {img ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt={item.name} className="h-full w-full object-cover" loading="lazy" />
+          <Image src={img} alt={item.name} fill sizes="(max-width: 768px) 50vw, 320px" className="object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center text-3xl">🛍️</div>
         )}
@@ -64,8 +64,7 @@ export function BusinessCard({ business }: { business: Business }) {
     >
       <div className="relative h-36 bg-teal-50 dark:bg-slate-800">
         {img ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt={business.name} className="h-full w-full object-cover" loading="lazy" />
+          <Image src={img} alt={business.name} fill sizes="(max-width: 768px) 50vw, 320px" className="object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center text-3xl">🏪</div>
         )}

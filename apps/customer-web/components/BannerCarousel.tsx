@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { HomeSlide } from '@/lib/types';
 
@@ -84,12 +85,13 @@ export default function BannerCarousel({ slides }: { slides: HomeSlide[] }) {
                 aria-label={slide.alt || 'Featured banner'}
               >
                 {img ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     src={img}
                     alt={slide.alt || ''}
-                    className="h-full w-full object-cover"
-                    loading={slides[0].id === slide.id ? 'eager' : 'lazy'}
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                    priority={slides[0].id === slide.id}
                   />
                 ) : (
                   <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-teal-ocean to-primary text-white">

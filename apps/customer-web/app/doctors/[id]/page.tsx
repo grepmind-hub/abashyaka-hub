@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { BadgeCheck, CalendarClock, MapPin, Phone } from 'lucide-react';
 import { api, envelopeData } from '@/lib/api';
@@ -79,8 +80,7 @@ export default function DoctorPage() {
       <div className="rounded-card bg-gradient-to-br from-teal-ocean to-teal-deep p-6 text-white">
         <div className="flex flex-wrap items-center gap-4">
           {photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo} alt={doctor.full_name} className="h-20 w-20 rounded-full bg-white object-cover p-0.5" />
+            <Image src={photo} alt={doctor.full_name} width={80} height={80} className="h-20 w-20 rounded-full bg-white object-cover p-0.5" />
           ) : (
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-3xl">🧑‍⚕️</span>
           )}

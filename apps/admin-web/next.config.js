@@ -12,16 +12,22 @@ const nextConfig = {
     ];
   },
   images: {
+    // 9B.7: restricted optimizer hosts (was wildcard '**' — an open proxy).
     remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: '**',
-      },
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
+      { protocol: 'https', hostname: 'api.abashyaka.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: '**.abashyaka.com' },
     ],
+  },
+  // 9B.7 indexation policy: noindex until production flip (see customer-web).
+  async headers() {
+    if (process.env.NEXT_PUBLIC_INDEXABLE === 'true') return [];
+    return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
   },
 }
 
