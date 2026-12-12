@@ -112,12 +112,14 @@ func main() {
 	startEngagementReminders(context.Background(), db, notifHub)
 
 	// FCM test OTP provider (Phase F4) - QA only, fail-closed in production.
-	// Phase 9A.2 Option A: when qa_http inbox delivery is explicitly enabled
-	// it takes precedence so browser QA logins can complete; the FCM test
-	// path still applies when qa_http is not configured.
+	// Phase 9A.2 Option A: qa_http inbox delivery serves browser QA logins.
+	// 9B.6 follow-up: when BOTH are enabled, a routing provider sends
+	// installation-scoped app requests via FCM (any number, code pushed only
+	// to that registered device) and no-installation browser requests via
+	// the scoped QA inbox (allowlisted numbers only). No silent fallback.
 	var fcmOTPProvider auth.OTPDeliveryProvider
 	qaHTTPActive := cfg.QAOTPDeliveryEnabled && strings.EqualFold(cfg.Env, "qa") && strings.EqualFold(cfg.OTPProvider, "qa_http")
-	if !qaHTTPActive && (cfg.FCMTestOTPEnabled || strings.EqualFold(os.Getenv("FCM_TEST_OTP_ENABLED"), "true")) {
+	if cfg.FCMTestOTPEnabled || strings.EqualFold(os.Getenv("FCM_TEST_OTP_ENABLED"), "true") {
 		fcmOTPProvider, err = auth.NewFCMOTPDeliveryProvider(auth.FCMOTPConfig{
 			DeviceService:  deviceSvc,
 			FCMService:     fcmSvc,
@@ -128,7 +130,14 @@ func main() {
 		if err != nil {
 			log.Fatal().Err(err).Msg("FCM test OTP provider configuration error")
 		}
-		// Rebuild auth service with the FCM OTP provider.
+	}
+	if qaHTTPActive && fcmOTPProvider != nil {
+		routingProvider, rerr := auth.NewRoutingOTPProvider(cfg, fcmOTPProvider)
+		if rerr != nil {
+			log.Fatal().Err(rerr).Msg("routing OTP provider configuration error")
+		}
+		authSvc.SetOTPProvider(routingProvider)
+	} else if fcmOTPProvider != nil {
 		authSvc.SetOTPProvider(fcmOTPProvider)
 	}
 

@@ -175,9 +175,9 @@ func Load() *Config {
 		S3SecretKey:     getenv("S3_SECRET_KEY", "minioadmin"),
 		S3UseSSL:        getenv("S3_USE_SSL", "false") == "true",
 
-		// External Firebase project identifier (Google Cloud project name,
-		// not branding) — must match the real Firebase project or push fails.
-		FCMProjectID: getenv("FCM_PROJECT_ID", "grepmind-near-dev"),
+		// Firebase project identifier — must match the service-account
+		// project (google-services.json project_id); not branding.
+		FCMProjectID: getenv("FCM_PROJECT_ID", "abashyaka"),
 
 		FCMServiceAccountPath: getenv("FCM_SERVICE_ACCOUNT_PATH", ""),
 		FCMHTTPTimeout:        parseDuration(getenv("FCM_HTTP_TIMEOUT", "10s")),
