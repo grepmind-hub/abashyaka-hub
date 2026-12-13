@@ -584,4 +584,93 @@ void main() {
       expect(checkout.initialDelivery, isFalse);
     },
   );
+  testWidgets('product tile shows description when present', (tester) async {
+    tester.view.physicalSize = const Size(420, 960);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final cart = CartNotifier(storage: _Storage());
+    apiClient.dio.interceptors
+      ..clear()
+      ..add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) {
+            if (request.path == '/grocery/products') {
+              handler.resolve(
+                Response(
+                  requestOptions: request,
+                  data: {
+                    'data': [
+                      {
+                        'product': {
+                          'id': 'rice-1',
+                          'business_id': 'shop-1',
+                          'name': 'Basmati Rice',
+                          'description':
+                              'Long-grain basmati rice for pulao and biryani.',
+                          'price': 99.97,
+                          'currency': 'INR',
+                          'is_published': true,
+                          'inventory_mode': 'finite',
+                          'available_quantity': 10,
+                          'stock_status': 'in_stock',
+                          'packs': [
+                            {
+                              'id': 'rice-1-pack',
+                              'business_id': 'shop-1',
+                              'name': 'Basmati Rice · 1 kg',
+                              'unit_label': '1 kg',
+                              'price': 99.97,
+                              'currency': 'INR',
+                              'is_published': true,
+                              'inventory_mode': 'finite',
+                              'available_quantity': 10,
+                              'stock_status': 'in_stock',
+                            },
+                          ],
+                        },
+                        'business_name': 'Local Market',
+                        'delivery_enabled': true,
+                        'ordering_enabled': true,
+                      },
+                    ],
+                    'meta': {
+                      'has_more': false,
+                      'next_offset': 1,
+                      'categories': <String>[],
+                    },
+                  },
+                ),
+              );
+            } else {
+              handler.reject(DioException(requestOptions: request));
+            }
+          },
+        ),
+      );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appLocationProvider.overrideWith((_) => _Chhatia()),
+          categoriesProvider.overrideWith((_) => _QuietCategories()),
+          localListingsProvider.overrideWith((_, _) async => []),
+          cartProvider.overrideWith((_) => cart),
+        ],
+        child: Builder(
+          builder: (context) => MaterialApp(
+            theme: AppTheme.lightTheme(context),
+            darkTheme: AppTheme.darkTheme(context),
+            home: const GroceryShoppingScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Basmati Rice'), findsOneWidget);
+    expect(
+      find.text('Long-grain basmati rice for pulao and biryani.'),
+      findsOneWidget,
+    );
+  });
+
 }

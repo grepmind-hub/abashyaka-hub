@@ -602,24 +602,34 @@ class _LocalProductRow extends StatelessWidget {
         .toList();
     final fromPrice = pricedPacks.isEmpty ? null : pricedPacks.reduce(math.min);
     return Card(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             InkWell(
               onTap: onDetails,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _LocalProductPhoto(product: product, width: 74, height: 74),
-                  const SizedBox(width: 12),
+                  _LocalProductPhoto(product: product, width: 104, height: 104),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(product.name, style: styles.titleMedium),
+                        Text(
+                          product.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: styles.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            height: 1.25,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
                         Text(
                           [
                             if (product.unitLabel?.trim().isNotEmpty == true)
@@ -628,14 +638,32 @@ class _LocalProductRow extends StatelessWidget {
                             if (item.orderingEnabled && !item.deliveryEnabled)
                               'Pickup',
                           ].join(' · '),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: styles.bodySmall?.copyWith(
                             color: context.abashyaka.textSecondary,
                           ),
                         ),
+                        if (product.description?.trim().isNotEmpty == true) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            product.description!.trim(),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: styles.bodySmall?.copyWith(
+                              color: context.abashyaka.textMuted,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 6),
                         if (product.packs.isNotEmpty && fromPrice != null)
                           Text(
                             'From ${_price((fromPrice * 100).round(), product.currency)}',
-                            style: styles.titleMedium,
+                            style: styles.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: context.abashyaka.accent,
+                            ),
                           )
                         else if (product.packs.isEmpty && product.price != null)
                           Text(
@@ -643,16 +671,18 @@ class _LocalProductRow extends StatelessWidget {
                               (product.price! * 100).round(),
                               product.currency,
                             ),
-                            style: styles.titleMedium,
+                            style: styles.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right),
+                  const Icon(Icons.chevron_right, size: 20),
                 ],
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: product.packs.isNotEmpty
@@ -884,7 +914,7 @@ class _LocalProductPhoto extends StatelessWidget {
       ),
     );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(14),
       child: SizedBox(
         width: width,
         height: height,
