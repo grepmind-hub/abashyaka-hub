@@ -18,6 +18,7 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
     required this.accent,
     required this.accentSoft,
     required this.accentSurface,
+    required this.priceHighlight,
     required this.navBackground,
     required this.navActivePill,
     required this.navActiveText,
@@ -34,6 +35,8 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
   final Color accent;
   final Color accentSoft;
   final Color accentSurface;
+  /// Brand orange for prices/CTAs (founder-specified #FF8000, both modes).
+  final Color priceHighlight;
   final Color navBackground;
   final Color navActivePill;
   final Color navActiveText;
@@ -59,6 +62,7 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
     accent: AbashyakaColors.metallicTeal,
     accentSoft: AbashyakaColors.luminousAqua,
     accentSurface: AbashyakaColors.iceAquaWhite,
+    priceHighlight: Color(0xFFFF8000),
     navBackground: AbashyakaColors.pureWhite,
     navActivePill: AbashyakaColors.iceAquaWhite,
     navActiveText: AbashyakaColors.metallicTeal,
@@ -77,6 +81,7 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
     accent: Color(0xFF00B3AE),
     accentSoft: Color(0xFF55D6CD),
     accentSurface: Color(0xFF12323B),
+    priceHighlight: Color(0xFFFF8000),
     navBackground: Color(0xFF152232),
     navActivePill: Color(0xFF163B45),
     navActiveText: Color(0xFF55D6CD),
@@ -95,6 +100,7 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
     Color? accent,
     Color? accentSoft,
     Color? accentSurface,
+    Color? priceHighlight,
     Color? navBackground,
     Color? navActivePill,
     Color? navActiveText,
@@ -111,6 +117,7 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
       accent: accent ?? this.accent,
       accentSoft: accentSoft ?? this.accentSoft,
       accentSurface: accentSurface ?? this.accentSurface,
+      priceHighlight: priceHighlight ?? this.priceHighlight,
       navBackground: navBackground ?? this.navBackground,
       navActivePill: navActivePill ?? this.navActivePill,
       navActiveText: navActiveText ?? this.navActiveText,
@@ -132,6 +139,7 @@ class AbashyakaPalette extends ThemeExtension<AbashyakaPalette> {
       accent: Color.lerp(accent, other.accent, t)!,
       accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
       accentSurface: Color.lerp(accentSurface, other.accentSurface, t)!,
+      priceHighlight: Color.lerp(priceHighlight, other.priceHighlight, t)!,
       navBackground: Color.lerp(navBackground, other.navBackground, t)!,
       navActivePill: Color.lerp(navActivePill, other.navActivePill, t)!,
       navActiveText: Color.lerp(navActiveText, other.navActiveText, t)!,

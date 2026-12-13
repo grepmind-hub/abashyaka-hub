@@ -601,6 +601,11 @@ class _LocalProductRow extends StatelessWidget {
         .whereType<double>()
         .toList();
     final fromPrice = pricedPacks.isEmpty ? null : pricedPacks.reduce(math.min);
+    final String? priceLabel = product.packs.isNotEmpty && fromPrice != null
+        ? 'From ${_price((fromPrice * 100).round(), product.currency)}'
+        : (product.packs.isEmpty && product.price != null
+              ? _price((product.price! * 100).round(), product.currency)
+              : null);
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
@@ -656,25 +661,6 @@ class _LocalProductRow extends StatelessWidget {
                             ),
                           ),
                         ],
-                        const SizedBox(height: 6),
-                        if (product.packs.isNotEmpty && fromPrice != null)
-                          Text(
-                            'From ${_price((fromPrice * 100).round(), product.currency)}',
-                            style: styles.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: context.abashyaka.accent,
-                            ),
-                          )
-                        else if (product.packs.isEmpty && product.price != null)
-                          Text(
-                            _price(
-                              (product.price! * 100).round(),
-                              product.currency,
-                            ),
-                            style: styles.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
                       ],
                     ),
                   ),
@@ -682,32 +668,72 @@ class _LocalProductRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: product.packs.isNotEmpty
-                  ? OutlinedButton(
-                      onPressed: onDetails,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(82, 48),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                if (priceLabel != null)
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 7,
                       ),
-                      child: const Text('Choose size'),
-                    )
-                  : _stockLimit(item) == 0 && quantity == 0
-                  ? Text(_availability(item))
-                  : quantity == 0
-                  ? OutlinedButton(
-                      onPressed: onAdd,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(82, 48),
+                      decoration: BoxDecoration(
+                        color: context.abashyaka.priceHighlight.withValues(
+                          alpha: 0.14,
+                        ),
+                        borderRadius: BorderRadius.circular(999),
                       ),
-                      child: const Text('Add'),
-                    )
-                  : _QuantityControl(
-                      quantity: quantity,
-                      onRemove: onRemove,
-                      onAdd: quantity < _stockLimit(item) ? onAdd : null,
+                      child: Text(
+                        priceLabel,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: styles.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          height: 1.2,
+                          color: context.abashyaka.priceHighlight,
+                        ),
+                      ),
                     ),
+                  )
+                else
+                  const SizedBox.shrink(),
+                const SizedBox(width: 12),
+                product.packs.isNotEmpty
+                    ? OutlinedButton(
+                        onPressed: onDetails,
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(118, 48),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          textStyle: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        child: const Text('Choose size'),
+                      )
+                    : _stockLimit(item) == 0 && quantity == 0
+                    ? Text(_availability(item))
+                    : quantity == 0
+                    ? OutlinedButton(
+                        onPressed: onAdd,
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(112, 48),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          textStyle: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        child: const Text('Add'),
+                      )
+                    : _QuantityControl(
+                        quantity: quantity,
+                        onRemove: onRemove,
+                        onAdd: quantity < _stockLimit(item) ? onAdd : null,
+                      ),
+              ],
             ),
           ],
         ),
